@@ -23,6 +23,10 @@
   };
   const criteriaFor = direction => data.geval.criterionOrder?.[direction] || ['scenario_plausibility','controlled_detail','perceptual_audio_quality','target_modality_success',direction==='a2s'?'expressive_delivery_fit':'contextual_acoustic_fit'];
   const contextCriterion = key => !['target_modality_success','perceptual_audio_quality'].includes(key);
+  const usesInput = (direction,key) => contextCriterion(key) || (direction==='a2s' && key==='target_modality_success');
+  function promptDisclosure(item,key){
+    return `<details class="prompt"><summary>Exact evaluation prompt</summary>${item?.prompt?`<p class="prompt-meta">${escape(item.promptVersion || data.geval.promptVersion)}<br>Judge: ${escape(item.judge || 'Not recorded')}</p><pre tabindex="0" aria-label="Exact prompt for ${escape(criterionNames[key])}">${escape(item.prompt)}</pre>`:'<p class="missing">The saved prompt is unavailable.</p>'}</details>`;
+  }
   const criterionShort = {target_modality_success:'MS',perceptual_audio_quality:'PQ',scenario_plausibility:'SP',controlled_detail:'CD',expressive_delivery_fit:'EF',contextual_acoustic_fit:'AF'};
   let tipIndex = 0;
   function metricTip(key) {
@@ -36,12 +40,12 @@
   $$('[data-results]').forEach(el=>el.innerHTML=renderResults(el.dataset.results));
   $$('[data-count]').forEach(el=>el.textContent=data.samples.length || '100');
   if ($('#metric-glossary')) $('#metric-glossary').innerHTML=glossaryOrder.map(key=>{const [name,arrow,definition]=metrics[key];return `<div><h3>${escape(name)} ${arrow}</h3><p>${escape(definition)}</p></div>`;}).join('');
-  if ($('#criteria-guide')) $('#criteria-guide').innerHTML=['a2s','s2a'].map(direction=>`<section><h3>${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</h3><ol class="criteria-guide">${criteriaFor(direction).map(key=>`<li><strong>${criterionNames[key]}</strong><span class="criterion-scope">${contextCriterion(key)?'Input + output':'Output only'}</span><p>${escape(data.geval.criteria[key])}</p></li>`).join('')}</ol></section>`).join('');
+  if ($('#criteria-guide')) $('#criteria-guide').innerHTML=['a2s','s2a'].map(direction=>`<section><h3>${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</h3><ol class="criteria-guide">${criteriaFor(direction).map(key=>`<li><strong>${criterionNames[key]}</strong><span class="criterion-scope">${usesInput(direction,key)?'Input + output':'Output only'}</span><p>${escape(data.geval.criteria[key])}</p></li>`).join('')}</ol></section>`).join('');
   function gevalSummary(direction){
     const block=data.geval.summary?.[direction];
     if(!block)return '<p class="missing">Build the release to load criterion-level results.</p>';
     const order=criteriaFor(direction);
-    return `<div class="table-scroll"><table class="geval-table"><caption class="sr-only">${direction==='a2s'?'Audio to speech':'Speech to audio'} v6 criterion means</caption><thead><tr><th scope="col">System</th>${order.map(key=>`<th scope="col"><abbr title="${escape(criterionNames[key])}">${criterionShort[key]}</abbr></th>`).join('')}<th scope="col">Overall</th></tr></thead><tbody>${block.systems.map(system=>`<tr><th scope="row">${escape(system.name)}</th>${order.map(key=>`<td>${score(system.criteria[key]?.mean)}</td>`).join('')}<td><strong>${score(system.mean)}</strong></td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="table-scroll"><table class="geval-table"><caption class="sr-only">${direction==='a2s'?'Audio to speech':'Speech to audio'} criterion means · submitted protocol</caption><thead><tr><th scope="col">System</th>${order.map(key=>`<th scope="col"><abbr title="${escape(criterionNames[key])}">${criterionShort[key]}</abbr></th>`).join('')}<th scope="col">Overall</th></tr></thead><tbody>${block.systems.map(system=>`<tr><th scope="row">${escape(system.name)}</th>${order.map(key=>`<td>${score(system.criteria[key]?.mean)}</td>`).join('')}<td><strong>${score(system.mean)}</strong></td></tr>`).join('')}</tbody></table></div>`;
   }
   for(const direction of ['a2s','s2a'])if($(`#geval-summary-${direction}`))$(`#geval-summary-${direction}`).innerHTML=gevalSummary(direction);
   function mismatchTable(direction){
@@ -59,13 +63,13 @@
   function demoCard(direction,key,row,label){
     const link=new URLSearchParams({direction,sample:row.sample.sample_id,view:'compare',system:row.system,criterion:key});
     const system=data.benchmarks[direction].systems.find(item=>item.id===row.system);
-    return `<article class="demo-card"><div class="demo-card-heading"><span class="small-label">${label}</span><strong>${row.item.score} / 5</strong></div><p>${escape(system?.name||row.system)} · ${escape(row.sample.sample_id)}</p><label>Input</label><audio controls preload="none" aria-label="Input for ${escape(row.sample.sample_id)}" src="${escape(row.input)}"></audio><label>Generated output</label><audio controls preload="none" aria-label="${escape(system?.name||row.system)} output for ${escape(row.sample.sample_id)}" src="${escape(row.output)}"></audio><details><summary>Judge feedback</summary><p>${escape(row.item.feedback||'Feedback unavailable.')}</p></details><a href="examples.html?${link}">Open all five scores and prompt ↗</a></article>`;
+    return `<article class="demo-card"><div class="demo-card-heading"><span class="small-label">${label}</span><strong>${row.item.score} / 5</strong></div><p>${escape(system?.name||row.system)} · ${escape(row.sample.sample_id)}</p><label>Input</label><audio controls preload="none" aria-label="Input for ${escape(row.sample.sample_id)}" src="${escape(row.input)}"></audio><label>Generated output</label><audio controls preload="none" aria-label="${escape(system?.name||row.system)} output for ${escape(row.sample.sample_id)}" src="${escape(row.output)}"></audio><details><summary>Judge feedback</summary><p>${escape(row.item.feedback||'Feedback unavailable.')}</p></details>${promptDisclosure(row.item,key)}<a href="examples.html?${link}">Open all five scores</a></article>`;
   }
   function demo(direction,key){
     const candidates=judgmentCandidates(direction,key).sort((a,b)=>a.item.score-b.item.score||a.sample.sample_id.localeCompare(b.sample.sample_id)||a.system.localeCompare(b.system));
     if(!candidates.length)return '';
     const lowest=candidates[0],highest=candidates[candidates.length-1];
-    return `<details class="criterion-demo"><summary><span><strong>${escape(criterionNames[key])}</strong><small>${direction==='a2s'?'Audio → Speech':'Speech → Audio'} · ${contextCriterion(key)?'Input + output':'Output only'}</small></span><span class="demo-range">${lowest.item.score}–${highest.item.score} / 5 <span aria-hidden="true">⌄</span></span></summary><div class="demo-pair">${demoCard(direction,key,highest,'HIGHEST IN SUBSET')}${demoCard(direction,key,lowest,'LOWEST IN SUBSET')}</div></details>`;
+    return `<details class="criterion-demo"><summary><span><strong>${escape(criterionNames[key])}</strong><small>${direction==='a2s'?'Audio → Speech':'Speech → Audio'} · ${usesInput(direction,key)?'Input + output':'Output only'}</small></span><span class="demo-range">${lowest.item.score}–${highest.item.score} / 5 <span aria-hidden="true">⌄</span></span></summary><div class="demo-pair">${demoCard(direction,key,highest,'HIGHEST IN SUBSET')}${demoCard(direction,key,lowest,'LOWEST IN SUBSET')}</div></details>`;
   }
   if($('#criterion-demos'))$('#criterion-demos').innerHTML=['a2s','s2a'].map(direction=>`<section class="demo-direction"><h3>${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</h3>${criteriaFor(direction).map(key=>demo(direction,key)).join('')||'<p class="missing">Build the release to load listening examples.</p>'}</section>`).join('');
   if($('#criterion-demos'))$$('#criterion-demos audio').forEach(a=>a.addEventListener('play',()=>$$('#criterion-demos audio').forEach(other=>{if(other!==a)other.pause();})));
@@ -104,7 +108,7 @@
   function ratingRows(judgment,system){
     return `<div class="ratings" aria-label="Five G-Eval criterion ratings">${criteriaFor(direction).map(key=>{
       const item=judgment?.criteria?.[key], valid=Number.isFinite(item?.score);
-      return `<details class="rating" data-criterion="${key}"${system===focusSystem&&key===focusCriterion?' open id="reviewed-criterion"':''}><summary><span class="rating-name">${criterionNames[key]}</span><span class="rating-value">${valid?`${item.score}<span> / 5</span>`:'—'}</span></summary><div class="verdict"><p class="small-label">JUDGE FEEDBACK</p><p>${escape(item?.feedback || 'Feedback unavailable in this snapshot.')}</p><details class="prompt"><summary>Exact evaluation prompt <span aria-hidden="true">↗</span></summary>${item?.prompt?`<p class="prompt-meta">${escape(item.promptVersion || data.geval.promptVersion)}<br>Judge: ${escape(item.judge || 'Not recorded')}</p><pre tabindex="0" aria-label="Exact prompt for ${escape(criterionNames[key])}">${escape(item.prompt)}</pre>`:'<p class="missing">The saved prompt is unavailable in this snapshot.</p>'}</details></div></details>`;
+      return `<details class="rating" data-criterion="${key}"${system===focusSystem&&key===focusCriterion?' open id="reviewed-criterion"':''}><summary><span class="rating-name">${criterionNames[key]}</span><span class="rating-value">${valid?`${item.score}<span> / 5</span>`:'—'}</span></summary><div class="verdict"><p class="small-label">JUDGE FEEDBACK</p><p>${escape(item?.feedback || 'Feedback unavailable in this snapshot.')}</p>${promptDisclosure(item,key)}</div></details>`;
     }).join('')}</div>`;
   }
   function stage(label,value){return `<li><strong>${label}</strong><p${value?'':' class="missing"'}>${escape(value || 'Awaiting saved stage output.')}</p></li>`;}
@@ -115,7 +119,7 @@
     const judgment=sample.judgments?.[direction]?.[system];
     const label=spec?.name || (system==='cascade'?'Text cascade':'SpeechAudioLM');
     const values=sample.scores?.[direction]?.[system]||{};
-    return `<article class="system-output" data-system="${system}"><header><span class="small-label">${system==='cascade'?'CASCADE':'DIRECT MODEL'}</span><h3>${escape(label)}</h3><p class="system-detail">${escape(spec?.detail)}</p></header>${audio(`${label} output for ${sample.sample_id}`,src)}<div class="judgment-heading"><span>G-Eval Audio <small>v6</small></span><strong>${score(judgment?.score)} <small>mean / 5</small></strong></div>${ratingRows(judgment,system)}<p class="rating-instruction">Open a criterion block to read its feedback.</p>${Object.keys(values).length?`<div class="individual-metrics">${Object.entries(values).map(([key,value])=>`<div>${metricTip(key)}<strong>${score(value)}</strong></div>`).join('')}</div>`:''}${system==='cascade'?cascade(sample):''}</article>`;
+    return `<article class="system-output" data-system="${system}"><header><span class="small-label">${system==='cascade'?'CASCADE':'DIRECT MODEL'}</span><h3>${escape(label)}</h3><p class="system-detail">${escape(spec?.detail)}</p></header>${audio(`${label} output for ${sample.sample_id}`,src)}<div class="judgment-heading"><span>G-Eval Audio</span><strong>${score(judgment?.score)} <small>mean / 5</small></strong></div>${ratingRows(judgment,system)}<p class="rating-instruction">Open a criterion block to read its feedback.</p>${Object.keys(values).length?`<div class="individual-metrics">${Object.entries(values).map(([key,value])=>`<div>${metricTip(key)}<strong>${score(value)}</strong></div>`).join('')}</div>`:''}${system==='cascade'?cascade(sample):''}</article>`;
   }
   function pairRecording(sample,isInput){
     const environmental=(direction==='a2s')===isInput;

@@ -14,15 +14,22 @@ Scene-group browsing is omitted because that field is not in the source
 manifest.
 
 Generated systems are compared side by side on wide screens. Each output has a
-compact block for all five G-Eval Audio v6 criterion scores. Open a score to
-read its feedback, then expand the saved evaluation prompt. The Results page
+compact block for all five G-Eval Audio criterion scores. Open a score to
+read its feedback, then expand the saved evaluation prompt. Scenario plausibility
+uses v8; controlled detail and expressive/acoustic fit use v9. Modality and
+quality retain the unchanged v6 prompts. Each score keeps its actual saved
+prompt and feedback. The Results page
 presents full-test objective metrics without repeating per-system coverage
 counts. The G-Eval page includes full-test criterion means, a matched/mismatched
-diagnostic, and highest-/lowest-scoring listening examples for each criterion.
+diagnostic (explicitly labeled original v6), and highest-/lowest-scoring
+listening examples with their saved prompts. Overall G-Eval scores average
+the five criterion means; the source data records criterion coverage.
 The Model page explains inference in both directions, staged renderer training,
 and the flat and hierarchical acoustic content LMs. Three editable vector
 figures have SVG, PDF and PNG downloads; the PDFs are sized at 174 mm width
-for paper use. The architecture page works without JavaScript.
+for paper use. The architecture page works without JavaScript. A training table lists trainable
+parameters, effective batch sizes, run lengths and selected-checkpoint update
+counts. Optimization settings are available in one expandable section.
 
 The old 50-example site was preserved as a legacy artifact before this release.
 The exporter, data checks and source templates live in the SALM-model repository;

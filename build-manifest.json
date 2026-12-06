@@ -2,6 +2,15 @@
   "examples": 100,
   "audio_files": 700,
   "selection": "first N rows of the fixed, curated seed-20260917 100-pair bundle",
-  "geval_prompt_version": "geval_audio_plausibility_v6",
+  "geval_prompt_version": "submitted_criterion_protocol",
+  "criterion_prompt_versions": {
+    "contextual_acoustic_fit": "geval_audio_plausibility_v9_criterion_evidence_boundaries",
+    "scenario_plausibility": "geval_audio_plausibility_v8_independent_anchor_coverage",
+    "controlled_detail": "geval_audio_plausibility_v9_criterion_evidence_boundaries",
+    "target_modality_success": "geval_audio_plausibility_v6",
+    "expressive_delivery_fit": "geval_audio_plausibility_v9_criterion_evidence_boundaries",
+    "perceptual_audio_quality": "geval_audio_plausibility_v6"
+  },
+  "control_prompt_version": "geval_audio_plausibility_v6",
   "missing_fields": 400
 }
