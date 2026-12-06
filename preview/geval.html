@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="G-Eval Audio: two evaluation pillars (output quality & cross-modal alignment), full-test criterion scores, matched vs mismatched controls, exact judge prompts, and high/low listening examples.">
+  <title>G-Eval Audio · SpeechAudioLM</title>
+  <link rel="stylesheet" href="style.css?v=20261206p1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="preview-banner">
+    <span><strong>Redesign Preview</strong> — G-Eval Audio deep-dive</span>
+    <a href="../geval.html">← View original G-Eval page</a>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">SpeechAudioLM<span>Contextual Audio–Speech Co-Synthesis</span></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Story</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="geval.html" aria-current="page">G-Eval Audio</a>
+      <a href="model.html">Models &amp; Results</a>
+      <a class="nav-cta" href="examples.html">Clustered Examples</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-hero">
+        <p class="eyebrow">02 / Evaluation · G-Eval Audio</p>
+        <h1>A listening judge, made transparent.</h1>
+        <p class="lead"><strong>Qwen3-Omni-30B-A3B-Instruct</strong> hears the raw audio directly — with no captions, transcripts, or pairing rationales — and scores five structured criteria spanning output quality and cross-modal alignment.</p>
+      </header>
+
+      <nav class="page-jumps" aria-label="On this page">
+        <a href="#pillars">Two evaluation pillars</a>
+        <a href="#scores">Full-test scores</a>
+        <a href="#mismatch">Matched vs. mismatched</a>
+        <a href="#prompts">Prompts &amp; rubrics</a>
+        <a href="#high-low">High vs. low samples</a>
+      </nav>
+
+      <!-- PILLARS -->
+      <section class="story-band" id="pillars">
+        <span class="eyebrow">Conceptual framework</span>
+        <h2>Two major dimensions, five focused questions</h2>
+        <p class="muted" style="max-width:780px">Separating intrinsic recording quality from contextual alignment prevents a clean but off-topic output — or a relevant but severely distorted clip — from hiding behind a single opaque number.</p>
+
+        <div class="pillars-grid">
+          <article class="pillar-card quality">
+            <div class="pillar-head">
+              <span class="eyebrow teal" style="margin:0">Pillar 1 · Output Quality</span>
+              <span class="scope-chip">Is the output good on its own?</span>
+            </div>
+            <ul class="pillar-list" style="margin-top:8px">
+              <li>
+                <strong><span class="crit-code">MS</span> Target Modality Success</strong>
+                <p>Did the system produce usable speech (A2S) or environmental audio (S2A) as requested? (Uses input+output in A2S, output-only in S2A.)</p>
+              </li>
+              <li>
+                <strong><span class="crit-code">PQ</span> Perceptual Audio Quality</strong>
+                <p>Does the output sound natural, coherent, and free of obvious artifacts? Always scored on the <strong>output alone</strong>.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="pillar-card alignment">
+            <div class="pillar-head">
+              <span class="eyebrow" style="margin:0">Pillar 2 · Cross-Modal Alignment</span>
+              <span class="scope-chip">Do input &amp; output genuinely fit?</span>
+            </div>
+            <ul class="pillar-list" style="margin-top:8px">
+              <li>
+                <strong><span class="crit-code">SP</span> Scenario Plausibility</strong>
+                <p>Do the independently heard input and output fit one believable, grounded situation?</p>
+              </li>
+              <li>
+                <strong><span class="crit-code">CD</span> Controlled Detail</strong>
+                <p>Does the output include helpful grounded detail without becoming vague or inventing unsupported specifics?</p>
+              </li>
+              <li>
+                <strong><span class="crit-code">EF / AF</span> Expressive Delivery (A2S) / Contextual Acoustic Fit (S2A)</strong>
+                <p>Do voice emotion, pace, and emphasis (A2S) or soundscape mood, intensity, and timing (S2A) fit the context?</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCORES -->
+      <section class="story-band" id="scores">
+        <span class="eyebrow">Full clean-v2 test splits</span>
+        <h2>Criterion-level means (1–5 scale, higher is better)</h2>
+        <p class="muted" style="max-width:820px">Overall is the unweighted mean of the five criterion means. Ground-truth test pairs are included as a reference point (note: clean-v2 ground truth passed dataset filtering, so it is a reference ceiling rather than an independent validation of the judge).</p>
+
+        <h3 style="margin-top:24px">Audio → Speech (2,197 test pairs)</h3>
+        <div id="geval-table-a2s"></div>
+
+        <h3 style="margin-top:28px">Speech → Audio (1,878 test pairs)</h3>
+        <div id="geval-table-s2a"></div>
+
+        <p class="small-note">Abbreviations: <strong>MS</strong> Target Modality · <strong>PQ</strong> Perceptual Quality · <strong>SP</strong> Scenario Plausibility · <strong>CD</strong> Controlled Detail · <strong>EF</strong> Expressive Delivery (A2S) · <strong>AF</strong> Contextual Acoustic Fit (S2A).</p>
+      </section>
+
+      <!-- MATCHED VS MISMATCHED -->
+      <section class="story-band" id="mismatch">
+        <span class="eyebrow">Pairing diagnostic</span>
+        <h2>Does the judge notice a wrong pairing?</h2>
+        <p class="muted" style="max-width:800px">We keep the exact same real ground-truth output recordings and pair 120 inputs per direction with either their <strong>matched</strong> partner or a class-disjoint <strong>mismatched</strong> partner. Cross-modal alignment criteria (SP, CD, EF/AF) drop sharply under mismatch, while output-only Perceptual Quality (PQ) remains stable.</p>
+
+        <div id="geval-mismatch-full"></div>
+
+        <p class="small-note" style="margin-top:14px">Note: This diagnostic tests whether context-dependent criteria respond to audio–speech pairing on strong class-disjoint negatives; it does not substitute for human-rater correlation.</p>
+      </section>
+
+      <!-- PROMPTS & RUBRICS -->
+      <section class="story-band" id="prompts">
+        <span class="eyebrow">Exact instructions</span>
+        <h2>Inspect every prompt &amp; 1–5 scoring rubric</h2>
+        <p class="muted" style="max-width:780px">Choose a direction and criterion to review the exact 1–5 scoring levels, or open the complete verbatim prompt sent to the judge.</p>
+
+        <div id="geval-prompt-explorer">
+          <p class="muted">Loading prompts…</p>
+        </div>
+      </section>
+
+      <!-- HIGH VS LOW LISTENING SAMPLES -->
+      <section class="story-band" id="high-low">
+        <span class="eyebrow">Hear the ratings</span>
+        <h2>High- vs. low-scoring examples for every criterion</h2>
+        <p class="muted" style="max-width:820px">Listen to the highest- and lowest-scoring generated outputs observed in the 100-clip listening subset for each criterion, alongside the judge's verbatim feedback and prompt. These illustrate how the judge reasons — including honest failures and edge cases.</p>
+
+        <div id="geval-criterion-demos">
+          <p class="muted">Loading high/low examples…</p>
+        </div>
+
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn primary" href="model.html">Next: Models &amp; full results →</a>
+          <a class="btn" href="examples.html?cluster=geval_failures">Hear low-scoring failure cluster →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="prompt-dialog" aria-labelledby="prompt-dialog-title">
+    <div class="dialog-head">
+      <h2 id="prompt-dialog-title">Evaluation prompt</h2>
+      <button type="button" class="btn subtle" id="close-prompt-dialog">Close</button>
+    </div>
+    <p class="small-note" style="margin:12px 0 0">Judge: <strong>Qwen3-Omni-30B-A3B-Instruct</strong> · Audio-only input (no captions or transcripts supplied).</p>
+    <pre id="prompt-dialog-text" tabindex="0"></pre>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>SpeechAudioLM · G-Eval Audio Protocol</span>
+    <span>Redesign preview · <a href="../geval.html">Original G-Eval page</a></span>
+  </footer>
+
+  <script src="../site-data.js?v=20261206b"></script>
+  <script src="app.js?v=20261206p1"></script>
+</body>
+</html>

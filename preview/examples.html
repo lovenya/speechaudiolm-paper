@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Clustered listening showcase for SpeechAudioLM: strong overall pairs, S2A E2E wins, A2S highlights, hierarchical vs flat contrasts, honest failures across G-Eval and UTMOS/DNSMOS, plus all 100 test pairs.">
+  <title>Clustered Examples · SpeechAudioLM</title>
+  <link rel="stylesheet" href="style.css?v=20261206p1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="preview-banner">
+    <span><strong>Redesign Preview</strong> — Clustered example explorer (strengths, contrasts &amp; failures)</span>
+    <a href="../examples.html">← View original examples page</a>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">SpeechAudioLM<span>Contextual Audio–Speech Co-Synthesis</span></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Story</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="geval.html">G-Eval Audio</a>
+      <a href="model.html">Models &amp; Results</a>
+      <a class="nav-cta" href="examples.html" aria-current="page">Clustered Examples</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container-wide">
+      <header class="page-hero" style="padding:36px 0 22px">
+        <p class="eyebrow">04 / Listen · Compare · Inspect</p>
+        <h1 style="margin-bottom:10px">Clustered listening explorer.</h1>
+        <p class="lead" style="margin-bottom:0">Browse examples grouped by what they actually demonstrate — strong bidirectional wins, direction-specific highlights, architectural contrasts, and honest low-scoring failures across G-Eval, UTMOS, and DNSMOS — or search all 100 shared test pairs.</p>
+      </header>
+
+      <div class="explorer-toolbar">
+        <div id="cluster-pills" class="pill-bar" style="margin:0" role="group" aria-label="Example clusters"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="segmented" role="group" aria-label="Direction">
+            <button type="button" data-ex-dir="a2s" aria-pressed="true">Audio → Speech</button>
+            <button type="button" data-ex-dir="s2a" aria-pressed="false">Speech → Audio</button>
+          </div>
+          <button type="button" class="btn subtle" id="pause-all-btn">Pause audio</button>
+        </div>
+      </div>
+
+      <div id="cluster-banner" class="cluster-banner"></div>
+
+      <div class="explorer-layout">
+        <aside class="sample-rail" aria-label="Examples in selected cluster">
+          <div class="rail-search">
+            <label class="sr-only" for="explorer-search">Filter examples</label>
+            <input type="search" id="explorer-search" placeholder="Search caption, transcript, or ID…">
+            <div class="rail-meta">
+              <span id="explorer-count" role="status" aria-live="polite"></span>
+              <button type="button" class="btn subtle" id="explorer-reset" style="min-height:26px;padding:2px 8px;font-size:11px">Reset</button>
+            </div>
+          </div>
+          <div id="explorer-rail-list" class="rail-list"></div>
+        </aside>
+
+        <section id="explorer-stage" aria-label="Selected example comparison">
+          <div class="stage-card"><p class="muted">Loading clustered examples…</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="prompt-dialog" aria-labelledby="prompt-dialog-title">
+    <div class="dialog-head">
+      <h2 id="prompt-dialog-title">Evaluation prompt</h2>
+      <button type="button" class="btn subtle" id="close-prompt-dialog">Close</button>
+    </div>
+    <p class="small-note" style="margin:12px 0 0">Judge: <strong>Qwen3-Omni-30B-A3B-Instruct</strong> · Audio-only input (no captions or transcripts supplied).</p>
+    <pre id="prompt-dialog-text" tabindex="0"></pre>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>SpeechAudioLM · 100 Shared Clean-v2 Test IDs (700 WAVs · 2,500 Saved Prompts)</span>
+    <span>Redesign preview · <a href="../examples.html">Original examples page</a></span>
+  </footer>
+
+  <script src="../site-data.js?v=20261206b"></script>
+  <script src="app.js?v=20261206p1"></script>
+</body>
+</html>

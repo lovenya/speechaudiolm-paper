@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Contextual Audio–Speech Co-Synthesis (SpeechAudioLM): bidirectional dataset, G-Eval Audio protocol, end-to-end vs cascaded models, and clustered listening examples.">
+  <title>SpeechAudioLM · Contextual Audio–Speech Co-Synthesis</title>
+  <link rel="stylesheet" href="style.css?v=20261206p1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="preview-banner">
+    <span><strong>Redesign Preview</strong> — Narrative story layout + clustered examples</span>
+    <a href="../index.html">← Back to current site</a>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">SpeechAudioLM<span>Contextual Audio–Speech Co-Synthesis</span></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Story</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="geval.html">G-Eval Audio</a>
+      <a href="model.html">Models &amp; Results</a>
+      <a class="nav-cta" href="examples.html">Clustered Examples</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO: BIDIRECTIONAL TASK -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Bidirectional Audio–Speech Generation</p>
+        <h1>Contextual Audio–Speech Co-Synthesis</h1>
+        <p class="lead">One bidirectional problem: given an environmental soundscape, speak a plausible situated utterance — or given situated speech, synthesize the acoustic scene around it.</p>
+
+        <div id="hero-task-pairs" class="pair-grid" aria-live="polite">
+          <p class="muted">Loading paired audio demonstrations…</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="examples.html">Explore clustered examples →</a>
+          <a class="btn" href="model.html#results">Full-test results</a>
+          <a class="btn" href="https://github.com/lovenya/SALM-model" target="_blank" rel="noopener">Model code ↗</a>
+          <a class="btn" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">Evaluation suite ↗</a>
+        </div>
+
+        <div class="hero-meta">
+          <p class="hero-authors">Lovenya Jain · Pooneh Mousavi · Yingzhi Wang · Mirco Ravanelli · Cem Subakan</p>
+          <div class="hero-links">
+            <a href="mailto:lovenya2002@gmail.com">lovenya2002@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="story-rail" aria-label="Walk through the paper">
+        <span class="rail-label">Walk through the story</span>
+        <a href="#story-dataset">01 · Dataset</a>
+        <a href="#story-geval">02 · G-Eval Audio</a>
+        <a href="#story-models">03 · Models &amp; Results</a>
+        <a href="#story-examples">04 · Clustered Examples</a>
+      </nav>
+    </div>
+
+    <!-- ACT 1: DATASET -->
+    <section class="story-band" id="story-dataset">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="eyebrow">01 / The Dataset · TTAS</span>
+            <h2>Two recordings, one plausible situation.</h2>
+            <p class="muted">Starting from AudioCaps environmental clips, we synthesize contextually grounded spoken utterances with Qwen3-32B + XTTS-v2 and clean each direction independently with G-Eval Audio — ensuring zero clip overlap across train, validation, and test splits.</p>
+          </div>
+          <a class="btn primary" href="dataset.html">Inspect dataset &amp; splits →</a>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-box">
+            <span class="stat-num">21,999</span>
+            <span class="stat-label">Audio → Speech pairs</span>
+            <span class="stat-sub">17,596 train · 2,206 val · 2,197 test</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">18,798</span>
+            <span class="stat-label">Speech → Audio pairs</span>
+            <span class="stat-sub">15,033 train · 1,887 val · 1,878 test</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Clip overlap across splits</span>
+            <span class="stat-sub">Verified disjoint train / val / test</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100</span>
+            <span class="stat-label">Shared listening test IDs</span>
+            <span class="stat-sub">50 female · 50 male · 7 WAVs each</span>
+          </div>
+        </div>
+
+        <div id="home-dataset-sample" class="stage-card" style="margin-top:20px">
+          <p class="muted">Loading dataset pair…</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn" href="dataset.html#pipeline">How we generated it</a>
+          <a class="btn" href="dataset.html#splits">Splits &amp; zero-overlap verification</a>
+          <a class="btn" href="dataset.html#pair-inspector">Listen to more dataset pairs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: G-EVAL AUDIO -->
+    <section class="story-band tinted" id="story-geval">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="eyebrow">02 / Evaluation · G-Eval Audio</span>
+            <h2>Two core questions behind every judgment.</h2>
+            <p class="muted">Because many different utterances or soundscapes can validly match the same input, reference-matching metrics alone are insufficient. G-Eval Audio uses an audio-native judge (<strong>Qwen3-Omni-30B-A3B-Instruct</strong>) listening directly to raw waveforms — without captions or transcripts — to score five criteria organized into two major pillars.</p>
+          </div>
+          <a class="btn primary" href="geval.html">Explore G-Eval &amp; scores →</a>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card quality">
+            <div class="pillar-head">
+              <span class="eyebrow teal" style="margin:0">Pillar 1 · Output Quality</span>
+              <span class="scope-chip">2 criteria</span>
+            </div>
+            <p class="pillar-question">Is the generated recording actually good on its own?</p>
+            <ul class="pillar-list">
+              <li>
+                <strong><span class="crit-code">MS</span> Target Modality Success</strong>
+                <p>Did the model produce usable speech (A2S) or environmental audio (S2A) in the requested modality?</p>
+              </li>
+              <li>
+                <strong><span class="crit-code">PQ</span> Perceptual Audio Quality</strong>
+                <p>Does the recording sound natural, clear, and free of severe distortion or vocoder artifacts? <em>(Output only.)</em></p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="pillar-card alignment">
+            <div class="pillar-head">
+              <span class="eyebrow" style="margin:0">Pillar 2 · Input–Output Alignment</span>
+              <span class="scope-chip">3 criteria · Input + Output</span>
+            </div>
+            <p class="pillar-question">Do the input and output belong to one plausible situation?</p>
+            <ul class="pillar-list">
+              <li>
+                <strong><span class="crit-code">SP</span> Scenario Plausibility</strong>
+                <p>Do the two independently heard recordings fit one believable, grounded real-world scene?</p>
+              </li>
+              <li>
+                <strong><span class="crit-code">CD</span> Controlled Detail</strong>
+                <p>Is the output specific enough to be grounded, without hallucinating unsupported details?</p>
+              </li>
+              <li>
+                <strong><span class="crit-code">EF / AF</span> Expressive Delivery (A2S) / Contextual Acoustic Fit (S2A)</strong>
+                <p>Do voice emotion &amp; pacing (A2S) or soundscape mood, timing &amp; intensity (S2A) match the input?</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 style="margin-top:32px;margin-bottom:6px">Sanity check: does the judge actually listen to the pairing?</h3>
+        <p class="muted" style="max-width:760px">When real ground-truth recordings are paired with a <em>mismatched</em> input, cross-modal alignment scores drop sharply (by up to <strong>−2.03</strong> points), while output-only Perceptual Quality remains steady.</p>
+        <div id="home-mismatch-preview"></div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="geval.html#prompts">View the prompts &amp; rubrics</a>
+          <a class="btn" href="geval.html#scores">Full criterion score tables</a>
+          <a class="btn" href="geval.html#high-low">Hear high vs. low-scoring samples</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: MODELS -->
+    <section class="story-band" id="story-models">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="eyebrow">03 / Models &amp; Results</span>
+            <h2>Direct end-to-end vs. text-mediated cascades.</h2>
+            <p class="muted">We compare our direct latent-diffusion models (<strong>SpeechAudioLM</strong>) against strong multi-stage cascades that route through a 70B LLM text bottleneck — testing whether waveform-to-waveform conditioning preserves acoustic context without transcription.</p>
+          </div>
+          <a class="btn primary" href="model.html">Inspect architecture &amp; training →</a>
+        </div>
+
+        <div class="compare-two">
+          <article class="paradigm-card e2e">
+            <span class="eyebrow" style="margin-bottom:6px">End-to-End Direct · SpeechAudioLM</span>
+            <h3>Condition latent diffusion directly on audio</h3>
+            <p class="muted" style="margin-bottom:8px">No ASR transcript or LLM rewrite in the loop. Both directions build on an AudioLDM-S latent-diffusion backbone.</p>
+
+            <div class="sub-path">
+              <h4>Speech → Audio (217.32M learned params)</h4>
+              <div class="flow-chips">
+                <span class="flow-chip">Whisper-v3 enc.</span><span class="flow-arrow">→</span>
+                <span class="flow-chip learned">Transformer Cond.</span><span class="flow-arrow">→</span>
+                <span class="flow-chip learned">AudioLDM U-Net</span><span class="flow-arrow">→</span>
+                <span class="flow-chip">Audio</span>
+              </div>
+              <p class="small-note" style="margin:0"><strong>Beats the 70B cascade</strong> on G-Eval Audio (<strong>4.287 vs 4.153</strong>) and FAD (<strong>1.581 vs 7.318</strong>).</p>
+            </div>
+
+            <div class="sub-path">
+              <h4>Audio → Speech · E2E base &amp; E2E hier. (245.0M learned params)</h4>
+              <div class="flow-chips">
+                <span class="flow-chip">CLAP enc.</span><span class="flow-arrow">→</span>
+                <span class="flow-chip learned">Acoustic Content LM</span><span class="flow-arrow">→</span>
+                <span class="flow-chip learned">AudioLDM U-Net</span><span class="flow-arrow">→</span>
+                <span class="flow-chip">Speech</span>
+              </div>
+              <p class="small-note" style="margin:0">Predicts discrete acoustic codes (K=2048) &amp; durations directly from scene frames; <strong>E2E hier.</strong> adds a coarse-to-fine prefix (<strong>3.998 vs 3.855</strong> G-Eval).</p>
+            </div>
+          </article>
+
+          <article class="paradigm-card cascade">
+            <span class="eyebrow teal" style="margin-bottom:6px">Cascaded Baselines · Text Bottleneck</span>
+            <h3>Transcribe or caption → 70B LLM → synthesize</h3>
+            <p class="muted" style="margin-bottom:8px">Combines specialized pretrained perception, a 70B text reasoning LLM, and dedicated neural generation models.</p>
+
+            <div class="sub-path">
+              <h4>Audio → Speech Cascade</h4>
+              <div class="flow-chips">
+                <span class="flow-chip">AF-Next (AF3)</span><span class="flow-arrow">→</span>
+                <span class="flow-chip">Llama 3.3 70B</span><span class="flow-arrow">→</span>
+                <span class="flow-chip">CosyVoice 3</span>
+              </div>
+              <p class="small-note" style="margin:0">Strongest A2S speech naturalness &amp; G-Eval (<strong>4.730</strong>) thanks to a 70B LLM + dedicated TTS, at much higher parameter/stage cost.</p>
+            </div>
+
+            <div class="sub-path">
+              <h4>Speech → Audio Cascade</h4>
+              <div class="flow-chips">
+                <span class="flow-chip">Whisper-v3</span><span class="flow-arrow">→</span>
+                <span class="flow-chip">Llama 3.3 70B</span><span class="flow-arrow">→</span>
+                <span class="flow-chip">Audio-Omni</span>
+              </div>
+              <p class="small-note" style="margin:0">Loses paralinguistic cues (emotion, urgency, whispers) at the text bottleneck — scoring lower than direct SpeechAudioLM on G-Eval, FAD, and KAD.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pair-grid" style="margin-top:28px">
+          <div>
+            <h3>Speech → Audio · Full Test (1,878 pairs)</h3>
+            <div id="home-results-s2a"></div>
+          </div>
+          <div>
+            <h3>Audio → Speech · Full Test (2,197 pairs)</h3>
+            <div id="home-results-a2s"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="model.html">View vector architecture diagrams</a>
+          <a class="btn" href="model.html#training">Staged training &amp; hyperparameters</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: CLUSTERED EXAMPLES -->
+    <section class="story-band tinted" id="story-examples">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="eyebrow">04 / Clustered Listening Showcase</span>
+            <h2>Organized by behavior — strengths, contrasts, and real failures.</h2>
+            <p class="muted">Instead of sifting through 100 unorganized examples, jump straight into curated behavioral clusters: bidirectional wins, direction-specific highlights, hierarchical-vs-flat contrasts, and low-scoring failures across both G-Eval and objective metrics (UTMOS / DNSMOS). All 100 test pairs remain searchable too.</p>
+          </div>
+          <a class="btn primary" href="examples.html">Open clustered explorer →</a>
+        </div>
+
+        <div id="home-cluster-grid" class="cluster-grid"></div>
+
+        <div class="btn-row">
+          <a class="btn" href="examples.html?cluster=all">Browse all 100 shared test pairs →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="prompt-dialog" aria-labelledby="prompt-dialog-title">
+    <div class="dialog-head">
+      <h2 id="prompt-dialog-title">Evaluation prompt</h2>
+      <button type="button" class="btn subtle" id="close-prompt-dialog">Close</button>
+    </div>
+    <p class="small-note" style="margin:12px 0 0">Judge: <strong>Qwen3-Omni-30B-A3B-Instruct</strong> · Audio-only input (no captions or transcripts supplied).</p>
+    <pre id="prompt-dialog-text" tabindex="0"></pre>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>SpeechAudioLM · Contextual Audio–Speech Co-Synthesis</span>
+    <span>Redesign preview · <a href="../index.html">Return to original layout</a></span>
+  </footer>
+
+  <script src="../site-data.js?v=20261206b"></script>
+  <script src="app.js?v=20261206p1"></script>
+</body>
+</html>
