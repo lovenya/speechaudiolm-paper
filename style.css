@@ -165,14 +165,47 @@ body{background:#fff}
 .model-detail code{font-size:12px;overflow-wrap:anywhere}
 .model-detail .field-list dt{color:var(--ink)}
 .model-detail .field-list>div:last-child{margin-bottom:0;border-bottom:0}
-.training-table{font-size:14px;min-width:750px}
+.training-table{font-size:16px;min-width:540px}
 .training-table th,.training-table td{text-align:left;padding:15px 16px;vertical-align:top}
 .training-table thead th{font-size:14px;background:#f7f7f9}
 .training-table tbody th{min-width:175px}
 .training-table td{white-space:nowrap}
 .model-section>p.training-note{font-size:14px}
-.demo-card .prompt pre{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-.demo-card .prompt-meta{overflow-wrap:anywhere}
+.model-size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0 15px}
+.model-size-grid article{padding:22px;border:1px solid var(--line);border-radius:7px}
+.model-size-grid h3{font-size:15px;line-height:1.5;min-height:45px;margin:0 0 12px}
+.parameter-total{display:block;font-size:32px;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.model-size-grid p{font-size:14px;line-height:1.8;color:var(--muted);margin:14px 0 0}
+#training-setup>h3{font-size:22px;margin-top:30px}
+#training-setup strong{color:var(--ink)}
+#training-setup .model-detail p{font-size:16px;line-height:1.75}
+.prompt-directions{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}
+.prompt-directions button,.prompt-choices button{min-height:44px;border:1px solid var(--line);border-radius:5px;padding:11px 16px;background:#fff;color:var(--ink);font-size:15px;line-height:1.5;text-align:left}
+.prompt-directions button[aria-pressed=true],.prompt-choices button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-light);color:var(--accent-dark);font-weight:650}
+.prompt-explorer{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:start}
+.prompt-choices{display:grid;gap:8px}
+.prompt-guide-panel{padding:25px;border:1px solid var(--line);border-radius:7px;min-width:0}
+.prompt-guide-panel h3{font-size:25px;line-height:1.35;margin:0 0 10px}
+.prompt-guide-panel h4{font-size:16px;margin:25px 0 12px}
+.prompt-guide-panel>p{font-size:16px;line-height:1.7}
+.prompt-guide-panel .prompt-scope{font-size:14px;color:var(--muted)}
+.score-guide{list-style:none;padding:0;margin:0 0 22px}
+.score-guide li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
+.score-guide li>strong{color:var(--accent-dark);font-size:18px}
+.prompt-button{display:inline-block;min-height:44px;border:1px solid var(--accent);border-radius:5px;background:#fff;color:var(--accent-dark);padding:10px 15px;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer}
+.prompt-button:hover{background:var(--accent-light)}
+.verdict .prompt-button{margin-top:3px}
+.demo-card .prompt-button{align-self:start;margin:8px 0}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#prompt-dialog{box-sizing:border-box;width:min(850px,calc(100% - 32px));max-height:85vh;max-height:85dvh;border:1px solid var(--line);border-radius:9px;padding:25px;color:var(--ink);background:#fff;overflow:auto}
+#prompt-dialog::backdrop{background:rgb(20 15 30 / .5)}
+.prompt-dialog-header{display:flex;justify-content:space-between;align-items:start;gap:20px;position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:1px solid var(--line);z-index:1}
+.prompt-dialog-header h2{font-size:25px;line-height:1.4;margin:0}
+#close-prompt-dialog{flex-shrink:0;min-height:44px;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:5px;font-size:15px;color:var(--ink)}
+.prompt-judge{font-size:14px;color:var(--muted);margin:16px 0}
+#prompt-dialog-text{font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:750px){.model-size-grid{grid-template-columns:1fr}.model-size-grid article{padding:20px}.model-size-grid h3{min-height:0}.prompt-explorer{grid-template-columns:1fr;gap:16px}.prompt-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.prompt-guide-panel{padding:20px}.prompt-choices button{font-size:14px;padding:10px 12px}}
+@media(max-width:450px){#prompt-dialog{padding:18px}.prompt-dialog-header h2{font-size:21px}.prompt-directions button{flex:1;font-size:14px;padding:10px 12px}.prompt-guide-panel{padding:18px}.training-table th,.training-table td{padding:12px}.score-guide li{font-size:15px}}
 .model-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:27px;list-style:none;margin:30px 0;padding:0}
 .model-stages li{border-top:2px solid #e2d6ee;padding-top:20px}
 .model-stages h3{font-size:19px}

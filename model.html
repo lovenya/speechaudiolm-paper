@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SpeechAudioLM architecture: waveform generation in both directions, staged diffusion training, and flat and hierarchical acoustic content language models."><title>Model · SpeechAudioLM</title><link rel="stylesheet" href="style.css?v=20261206a"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SpeechAudioLM architecture: waveform generation in both directions, staged diffusion training, and flat and hierarchical acoustic content language models."><title>Model · SpeechAudioLM</title><link rel="stylesheet" href="style.css?v=20261206b"></head>
 <body class="page-model">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="wordmark" href="index.html">SpeechAudioLM<span>Research supplement</span></a><nav aria-label="Main navigation"><a href="dataset.html">Dataset</a><a href="geval.html">G-Eval Audio</a><a href="model.html" aria-current="page">Model</a><a href="results.html">Results</a><a href="examples.html">Explore examples</a></nav></header>
@@ -18,24 +18,28 @@
 <details class="model-detail"><summary>Objectives and the training–inference handoff</summary><div><dl class="field-list"><div><dt>Diffusion renderers</dt><dd>Noise-prediction MSE plus cosine alignment, with alignment weight 1. S2A aligns the source condition to the target environmental audio's CLAP embedding. A2S aligns the scene condition to the paired transcript's CLAP text embedding.</dd></div><div><dt>Content LM</dt><dd>Next-code cross-entropy plus duration cross-entropy, with duration weight 1. The hierarchical code loss covers the coarse prefix, separator, fine codes and EOS; duration supervision applies only to the fine codes.</dd></div><div><dt>Frozen components</dt><dd>Whisper, CLAP, the AudioLDM VAE and vocoder remain fixed. After speech-content preparation, the CTC encoder and codebook remain fixed too. The renderer is fixed during content-LM training.</dd></div><div><dt>Content supplied to A2S</dt><dd>Renderer training uses continuous features from the target speech. Inference uses codebook centroids selected by the content LM, expanded onto the same 256-frame grid. This is a training–inference difference; target speech is not read during generation.</dd></div></dl></div></details>
 </section>
 <section class="section model-section" id="training-setup">
-<h2>Training settings</h2>
-<p>The table lists the learned components and the checkpoints used for the reported results. Parameter counts exclude frozen backbones. Batch size is the effective number of examples per optimizer update.</p>
+<h2>Model size and training</h2>
+<div class="model-size-grid" aria-label="Total learned parameters">
+<article><h3>Speech → audio</h3><strong class="parameter-total">217.32M</strong><p>Conditioner <strong>32.28M</strong><br>U-Net <strong>185.04M</strong></p></article>
+<article><h3>Audio → speech · E2E base</h3><strong class="parameter-total">245.01M</strong><p>Renderer <strong>216.87M</strong><br>Content LM <strong>28.15M</strong></p></article>
+<article><h3>Audio → speech · E2E hier.</h3><strong class="parameter-total">245.02M</strong><p>Renderer <strong>216.87M</strong><br>Content LM <strong>28.15M</strong></p></article>
+</div>
+<p class="training-note">Total learned parameters, summed before rounding. Frozen pretrained encoders, the VAE and vocoder are excluded. Both A2S variants use the same renderer.</p>
+<h3>Training settings</h3>
+<p>Settings at the reported checkpoints. Batch size is the number of examples per optimizer update.</p>
 <div class="table-scroll" role="region" aria-label="Training settings" tabindex="0"><table class="training-table">
-<caption class="sr-only">Training runs and selected checkpoints. Epoch numbers start at one.</caption>
-<thead><tr><th scope="col">Component</th><th scope="col">Trainable parameters</th><th scope="col">Batch size</th><th scope="col">Training run</th><th scope="col">Checkpoint used</th></tr></thead>
+<caption class="sr-only">Batch sizes, epochs and optimizer updates at the reported checkpoints.</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Batch size</th><th scope="col">Epochs</th><th scope="col">Updates</th></tr></thead>
 <tbody>
-<tr><th scope="row">Speech → audio</th><td>217.32M</td><td>128</td><td>70 epochs*</td><td>Epoch 70<br>8,175 updates</td></tr>
-<tr><th scope="row">Audio → speech renderer</th><td>216.87M</td><td>256</td><td>200 epochs</td><td>Epoch 200<br>13,600 updates</td></tr>
-<tr><th scope="row">Flat content LM</th><td>28.15M</td><td>64</td><td>100 epochs</td><td>Epoch 11<br>3,014 updates</td></tr>
-<tr><th scope="row">Hierarchical content LM</th><td>28.15M</td><td>64</td><td>100 epochs</td><td>Epoch 12<br>3,288 updates</td></tr>
-<tr><th scope="row">CTC speech encoder</th><td>2.39M</td><td>64</td><td>60 epochs</td><td>Epoch 48<br>13,152 updates</td></tr>
+<tr><th scope="row">Speech → audio</th><td><strong>128</strong></td><td><strong>70</strong></td><td><strong>8,175</strong></td></tr>
+<tr><th scope="row">Audio → speech renderer</th><td><strong>256</strong></td><td><strong>200</strong></td><td><strong>13,600</strong></td></tr>
+<tr><th scope="row">E2E base content LM</th><td><strong>64</strong></td><td><strong>11</strong></td><td><strong>3,014</strong></td></tr>
+<tr><th scope="row">E2E hier. content LM</th><td><strong>64</strong></td><td><strong>12</strong></td><td><strong>3,288</strong></td></tr>
+<tr><th scope="row">CTC speech encoder</th><td><strong>64</strong></td><td><strong>48</strong></td><td><strong>13,152</strong></td></tr>
 </tbody></table></div>
-<p class="training-note">*Speech-to-audio stopped during epoch 70 on a 100-epoch learning-rate schedule. All epoch numbers here start at one. The content LMs and CTC encoder use the checkpoint with the lowest validation loss or word error rate; renderer checkpoints were selected by listening.</p>
 <details class="model-detail"><summary>Optimization and batch sizes</summary><div>
-<p>All stages use AdamW. The diffusion renderers use learning rates of 0.0001 for the conditioner and content projector, and 0.00001 for the U-Net, with 300 warmup updates, cosine decay and weight decay 0.01. The content LMs use a one-cycle schedule peaking at 0.0003, weight decay 0.01 and dropout 0.1. The CTC encoder uses a peak learning rate of 0.0003, 300 warmup updates and cosine decay.</p>
-<p>Both diffusion renderers train on two GPUs with 64 examples per GPU. Speech-to-audio updates after each batch (128 examples total); audio-to-speech accumulates two batches (256 total). The content LMs and CTC encoder each train on one GPU with batches of 64.</p>
-<p>The speech-to-audio model learns a 32.28M-parameter conditioner and a 185.04M-parameter U-Net. The audio-to-speech renderer learns a 31.76M-parameter conditioner, a 185.05M-parameter U-Net and a 65,536-parameter content projector. Flat and hierarchical LMs share this renderer. The CTC count includes its training-only character head.</p>
-<p>Training uses 15,033 speech-to-audio pairs and 17,596 audio-to-speech pairs, with separate validation sets of 1,887 and 2,206 pairs. The acoustic codebook is fitted once with 2,048 centroids, then held fixed.</p>
+<p>We use <strong>AdamW</strong> with weight decay <strong>0.01</strong>. Renderer learning rates are <strong>10⁻⁴</strong> for the conditioner/projector and <strong>10⁻⁵</strong> for the U-Net, with <strong>300</strong> warmup updates and cosine decay. Content LMs use a one-cycle schedule peaking at <strong>3 × 10⁻⁴</strong>; the CTC encoder uses <strong>3 × 10⁻⁴</strong> with warmup and cosine decay.</p>
+<p>Renderers use <strong>2 GPUs × 64 examples</strong>. A2S accumulates <strong>2 batches</strong> per update. Content LMs and the <strong>2.39M</strong>-parameter CTC encoder each use <strong>1 GPU × 64 examples</strong>.</p>
 </div></details>
 </section>
 <section class="section model-section" id="content-lm"><p class="eyebrow">03 / Acoustic content</p><h2>A sequence model for speech units.</h2><p>“Content” here means acoustic hidden-state codes, rather than words, characters or a readable transcript. The flat and hierarchical variants share the same codebook, duration representation and speech renderer.</p>

@@ -24,8 +24,22 @@
   const criteriaFor = direction => data.geval.criterionOrder?.[direction] || ['scenario_plausibility','controlled_detail','perceptual_audio_quality','target_modality_success',direction==='a2s'?'expressive_delivery_fit':'contextual_acoustic_fit'];
   const contextCriterion = key => !['target_modality_success','perceptual_audio_quality'].includes(key);
   const usesInput = (direction,key) => contextCriterion(key) || (direction==='a2s' && key==='target_modality_success');
-  function promptDisclosure(item,key){
-    return `<details class="prompt"><summary>Exact evaluation prompt</summary>${item?.prompt?`<p class="prompt-meta">${escape(item.promptVersion || data.geval.promptVersion)}<br>Judge: ${escape(item.judge || 'Not recorded')}</p><pre tabindex="0" aria-label="Exact prompt for ${escape(criterionNames[key])}">${escape(item.prompt)}</pre>`:'<p class="missing">The saved prompt is unavailable.</p>'}</details>`;
+  function promptButton(direction,key,sample='',system=''){
+    return `<button type="button" class="prompt-button" data-open-prompt="${key}" data-prompt-direction="${direction}" data-prompt-sample="${escape(sample)}" data-prompt-system="${system}">Read full prompt</button>`;
+  }
+  const promptDialog=$('#prompt-dialog');
+  if(promptDialog){
+    $('#close-prompt-dialog').addEventListener('click',()=>promptDialog.close());
+    document.addEventListener('click',event=>{
+      const button=event.target.closest('[data-open-prompt]');
+      if(!button)return;
+      const {openPrompt:key,promptDirection:direction,promptSample:sampleId,promptSystem:system}=button.dataset;
+      const item=sampleId?data.samples.find(s=>s.sample_id===sampleId)?.judgments?.[direction]?.[system]?.criteria?.[key]:data.geval.prompts?.[direction]?.[key];
+      if(!item?.prompt&&!item?.text)return;
+      $('#prompt-dialog-title').textContent=criterionNames[key];
+      $('#prompt-dialog-text').textContent=item.prompt||item.text;
+      promptDialog.showModal();
+    });
   }
   const criterionShort = {target_modality_success:'MS',perceptual_audio_quality:'PQ',scenario_plausibility:'SP',controlled_detail:'CD',expressive_delivery_fit:'EF',contextual_acoustic_fit:'AF'};
   let tipIndex = 0;
@@ -40,12 +54,33 @@
   $$('[data-results]').forEach(el=>el.innerHTML=renderResults(el.dataset.results));
   $$('[data-count]').forEach(el=>el.textContent=data.samples.length || '100');
   if ($('#metric-glossary')) $('#metric-glossary').innerHTML=glossaryOrder.map(key=>{const [name,arrow,definition]=metrics[key];return `<div><h3>${escape(name)} ${arrow}</h3><p>${escape(definition)}</p></div>`;}).join('');
-  if ($('#criteria-guide')) $('#criteria-guide').innerHTML=['a2s','s2a'].map(direction=>`<section><h3>${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</h3><ol class="criteria-guide">${criteriaFor(direction).map(key=>`<li><strong>${criterionNames[key]}</strong><span class="criterion-scope">${usesInput(direction,key)?'Input + output':'Output only'}</span><p>${escape(data.geval.criteria[key])}</p></li>`).join('')}</ol></section>`).join('');
+  if($('#criteria-guide')){
+    const query=new URLSearchParams(location.search);
+    let guideDirection=query.get('direction')==='s2a'?'s2a':'a2s';
+    let guideCriterion=criteriaFor(guideDirection).includes(query.get('criterion'))?query.get('criterion'):'scenario_plausibility';
+    function renderGuide(){
+      const item=data.geval.prompts?.[guideDirection]?.[guideCriterion];
+      const rubric=[...(item?.text||'').matchAll(/^Score ([1-5]): (.+)$/gm)];
+      $('#criteria-guide').innerHTML=`<div class="prompt-directions" role="group" aria-label="Evaluation direction">${['a2s','s2a'].map(direction=>`<button type="button" data-guide-direction="${direction}" aria-pressed="${direction===guideDirection}">${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</button>`).join('')}</div><div class="prompt-explorer"><nav class="prompt-choices" aria-label="Evaluation criteria">${criteriaFor(guideDirection).map(key=>`<button type="button" data-guide-criterion="${key}" aria-pressed="${key===guideCriterion}" aria-controls="prompt-guide-panel">${criterionNames[key]}</button>`).join('')}</nav><article class="prompt-guide-panel" id="prompt-guide-panel" aria-labelledby="prompt-guide-title"><h3 id="prompt-guide-title">${criterionNames[guideCriterion]}</h3><p class="prompt-scope">Judge hears: <strong>${usesInput(guideDirection,guideCriterion)?'input + output':'output only'}</strong></p><p>${escape(data.geval.criteria[guideCriterion])}</p><h4>Scoring guide</h4><ol class="score-guide">${rubric.map(([,score,text])=>`<li><strong>${score}</strong><span>${escape(text)}</span></li>`).join('')}</ol>${promptButton(guideDirection,guideCriterion)}</article></div>`;
+      $$('[data-guide-direction]').forEach(button=>button.addEventListener('click',()=>{
+        const index=criteriaFor(guideDirection).indexOf(guideCriterion);
+        guideDirection=button.dataset.guideDirection;
+        guideCriterion=criteriaFor(guideDirection)[index];
+        renderGuide();
+        $(`[data-guide-direction="${guideDirection}"]`).focus();
+      }));
+      $$('[data-guide-criterion]').forEach(button=>button.addEventListener('click',()=>{
+        guideCriterion=button.dataset.guideCriterion;renderGuide();
+        $(`[data-guide-criterion="${guideCriterion}"]`).focus();
+      }));
+    }
+    renderGuide();
+  }
   function gevalSummary(direction){
     const block=data.geval.summary?.[direction];
     if(!block)return '<p class="missing">Build the release to load criterion-level results.</p>';
     const order=criteriaFor(direction);
-    return `<div class="table-scroll"><table class="geval-table"><caption class="sr-only">${direction==='a2s'?'Audio to speech':'Speech to audio'} criterion means · submitted protocol</caption><thead><tr><th scope="col">System</th>${order.map(key=>`<th scope="col"><abbr title="${escape(criterionNames[key])}">${criterionShort[key]}</abbr></th>`).join('')}<th scope="col">Overall</th></tr></thead><tbody>${block.systems.map(system=>`<tr><th scope="row">${escape(system.name)}</th>${order.map(key=>`<td>${score(system.criteria[key]?.mean)}</td>`).join('')}<td><strong>${score(system.mean)}</strong></td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="table-scroll"><table class="geval-table"><caption class="sr-only">${direction==='a2s'?'Audio to speech':'Speech to audio'} criterion means</caption><thead><tr><th scope="col">System</th>${order.map(key=>`<th scope="col"><abbr title="${escape(criterionNames[key])}">${criterionShort[key]}</abbr></th>`).join('')}<th scope="col">Overall</th></tr></thead><tbody>${block.systems.map(system=>`<tr><th scope="row">${escape(system.name)}</th>${order.map(key=>`<td>${score(system.criteria[key]?.mean)}</td>`).join('')}<td><strong>${score(system.mean)}</strong></td></tr>`).join('')}</tbody></table></div>`;
   }
   for(const direction of ['a2s','s2a'])if($(`#geval-summary-${direction}`))$(`#geval-summary-${direction}`).innerHTML=gevalSummary(direction);
   function mismatchTable(direction){
@@ -53,7 +88,7 @@
     if(!block)return '<p class="missing">Build the release to load matched/mismatched scores.</p>';
     const order=criteriaFor(direction).filter(contextCriterion);
     const names={matched:'Matched ground truth',mismatched:'Mismatched ground truth'};
-    return `<section class="mismatch-block"><h3>${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</h3><div class="table-scroll"><table class="geval-table"><caption class="sr-only">${direction} matched versus mismatched v6 context criterion means</caption><thead><tr><th scope="col">Pairing</th>${order.map(key=>`<th scope="col"><abbr title="${escape(criterionNames[key])}">${criterionShort[key]}</abbr></th>`).join('')}</tr></thead><tbody>${['matched','mismatched'].map(kind=>`<tr><th scope="row">${names[kind]}</th>${order.map(key=>`<td>${score(block.scores[kind][key])}</td>`).join('')}</tr>`).join('')}<tr class="delta-row"><th scope="row">Matched − mismatched</th>${order.map(key=>`<td>+${score(block.scores.matched[key]-block.scores.mismatched[key])}</td>`).join('')}</tr></tbody></table></div></section>`;
+    return `<section class="mismatch-block"><h3>${direction==='a2s'?'Audio → Speech':'Speech → Audio'}</h3><div class="table-scroll"><table class="geval-table"><caption class="sr-only">${direction} matched versus mismatched context criterion means</caption><thead><tr><th scope="col">Pairing</th>${order.map(key=>`<th scope="col"><abbr title="${escape(criterionNames[key])}">${criterionShort[key]}</abbr></th>`).join('')}</tr></thead><tbody>${['matched','mismatched'].map(kind=>`<tr><th scope="row">${names[kind]}</th>${order.map(key=>`<td>${score(block.scores[kind][key])}</td>`).join('')}</tr>`).join('')}<tr class="delta-row"><th scope="row">Matched − mismatched</th>${order.map(key=>`<td>+${score(block.scores.matched[key]-block.scores.mismatched[key])}</td>`).join('')}</tr></tbody></table></div></section>`;
   }
   if($('#mismatch-results'))$('#mismatch-results').innerHTML=['a2s','s2a'].map(mismatchTable).join('');
   function judgmentCandidates(direction,key){
@@ -63,7 +98,7 @@
   function demoCard(direction,key,row,label){
     const link=new URLSearchParams({direction,sample:row.sample.sample_id,view:'compare',system:row.system,criterion:key});
     const system=data.benchmarks[direction].systems.find(item=>item.id===row.system);
-    return `<article class="demo-card"><div class="demo-card-heading"><span class="small-label">${label}</span><strong>${row.item.score} / 5</strong></div><p>${escape(system?.name||row.system)} · ${escape(row.sample.sample_id)}</p><label>Input</label><audio controls preload="none" aria-label="Input for ${escape(row.sample.sample_id)}" src="${escape(row.input)}"></audio><label>Generated output</label><audio controls preload="none" aria-label="${escape(system?.name||row.system)} output for ${escape(row.sample.sample_id)}" src="${escape(row.output)}"></audio><details><summary>Judge feedback</summary><p>${escape(row.item.feedback||'Feedback unavailable.')}</p></details>${promptDisclosure(row.item,key)}<a href="examples.html?${link}">Open all five scores</a></article>`;
+    return `<article class="demo-card"><div class="demo-card-heading"><span class="small-label">${label}</span><strong>${row.item.score} / 5</strong></div><p>${escape(system?.name||row.system)} · ${escape(row.sample.sample_id)}</p><label>Input</label><audio controls preload="none" aria-label="Input for ${escape(row.sample.sample_id)}" src="${escape(row.input)}"></audio><label>Generated output</label><audio controls preload="none" aria-label="${escape(system?.name||row.system)} output for ${escape(row.sample.sample_id)}" src="${escape(row.output)}"></audio><details><summary>Judge feedback</summary><p>${escape(row.item.feedback||'Feedback unavailable.')}</p></details>${promptButton(direction,key,row.sample.sample_id,row.system)}<a href="examples.html?${link}">Open all five scores</a></article>`;
   }
   function demo(direction,key){
     const candidates=judgmentCandidates(direction,key).sort((a,b)=>a.item.score-b.item.score||a.sample.sample_id.localeCompare(b.sample.sample_id)||a.system.localeCompare(b.system));
@@ -108,7 +143,7 @@
   function ratingRows(judgment,system){
     return `<div class="ratings" aria-label="Five G-Eval criterion ratings">${criteriaFor(direction).map(key=>{
       const item=judgment?.criteria?.[key], valid=Number.isFinite(item?.score);
-      return `<details class="rating" data-criterion="${key}"${system===focusSystem&&key===focusCriterion?' open id="reviewed-criterion"':''}><summary><span class="rating-name">${criterionNames[key]}</span><span class="rating-value">${valid?`${item.score}<span> / 5</span>`:'—'}</span></summary><div class="verdict"><p class="small-label">JUDGE FEEDBACK</p><p>${escape(item?.feedback || 'Feedback unavailable in this snapshot.')}</p>${promptDisclosure(item,key)}</div></details>`;
+      return `<details class="rating" data-criterion="${key}"${system===focusSystem&&key===focusCriterion?' open id="reviewed-criterion"':''}><summary><span class="rating-name">${criterionNames[key]}</span><span class="rating-value">${valid?`${item.score}<span> / 5</span>`:'—'}</span></summary><div class="verdict"><p class="small-label">JUDGE FEEDBACK</p><p>${escape(item?.feedback || 'Feedback unavailable in this snapshot.')}</p>${item?.prompt?promptButton(direction,key,selectedId,system):''}</div></details>`;
     }).join('')}</div>`;
   }
   function stage(label,value){return `<li><strong>${label}</strong><p${value?'':' class="missing"'}>${escape(value || 'Awaiting saved stage output.')}</p></li>`;}
