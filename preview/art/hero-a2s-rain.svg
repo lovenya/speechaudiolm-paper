@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Audio to Speech illustration: rainstorm triggering a natural spoken reaction</title>
+  <desc id="d1">A stormy sky with falling rain outside a warmly lit window sends sound waves across to a person speaking in response.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#273A47"/>
+      <stop offset="100%" stop-color="#3E5C6B"/>
+    </linearGradient>
+    <linearGradient id="warmRoom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3E8"/>
+      <stop offset="100%" stop-color="#F2E4D2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft outer card background -->
+  <rect width="560" height="210" rx="12" fill="url(#warmRoom)"/>
+
+  <!-- LEFT PANEL: Rainstorm Scene -->
+  <g transform="translate(18, 18)">
+    <rect width="210" height="174" rx="10" fill="url(#sky)"/>
+    <!-- Clouds -->
+    <g fill="#5B7888" opacity="0.9">
+      <circle cx="54" cy="46" r="22"/>
+      <circle cx="80" cy="40" r="27"/>
+      <circle cx="112" cy="44" r="23"/>
+      <circle cx="144" cy="48" r="19"/>
+      <rect x="44" y="46" width="108" height="22" rx="10"/>
+    </g>
+    <!-- Lightning bolt -->
+    <polygon points="104,58 94,84 104,84 96,108 118,77 107,77 114,58" fill="#F2C166"/>
+    <!-- Falling rain streaks -->
+    <g stroke="#B8D4DF" stroke-width="2" stroke-linecap="round" opacity="0.75">
+      <line x1="36" y1="78" x2="28" y2="98"/>
+      <line x1="58" y1="84" x2="50" y2="104"/>
+      <line x1="80" y1="76" x2="72" y2="96"/>
+      <line x1="138" y1="78" x2="130" y2="98"/>
+      <line x1="164" y1="72" x2="156" y2="92"/>
+      <line x1="184" y1="86" x2="176" y2="106"/>
+      <line x1="42" y1="116" x2="34" y2="136"/>
+      <line x1="72" y1="114" x2="64" y2="134"/>
+      <line x1="154" y1="112" x2="146" y2="132"/>
+      <line x1="180" y1="120" x2="172" y2="140"/>
+    </g>
+    <!-- Cozy lit house silhouette below -->
+    <polygon points="118,128 158,104 198,128" fill="#232B33"/>
+    <rect x="126" y="128" width="64" height="46" fill="#2B353F"/>
+    <!-- Glowing window -->
+    <rect x="144" y="138" width="28" height="24" rx="2" fill="#F4C77B"/>
+    <line x1="158" y1="138" x2="158" y2="162" stroke="#2B353F" stroke-width="2"/>
+    <line x1="144" y1="150" x2="172" y2="150" stroke="#2B353F" stroke-width="2"/>
+    <!-- Label -->
+    <rect x="10" y="144" width="96" height="20" rx="10" fill="rgba(255,253,249,0.16)"/>
+    <text x="58" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#F4EFE6">HEAR THE SCENE</text>
+  </g>
+
+  <!-- CENTER: Acoustic waveform bridge -->
+  <g transform="translate(238, 78)">
+    <line x1="0" y1="26" x2="78" y2="26" stroke="#D5C7B6" stroke-width="2" stroke-dasharray="3 4"/>
+    <!-- Sound wave bars -->
+    <g fill="#B84A2E">
+      <rect x="8" y="18" width="4" height="16" rx="2"/>
+      <rect x="17" y="10" width="4" height="32" rx="2"/>
+      <rect x="26" y="15" width="4" height="22" rx="2"/>
+      <rect x="35" y="6" width="4" height="40" rx="2"/>
+      <rect x="44" y="13" width="4" height="26" rx="2"/>
+      <rect x="53" y="18" width="4" height="16" rx="2"/>
+    </g>
+    <polygon points="68,18 82,26 68,34" fill="#B84A2E"/>
+    <text x="41" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#8C4936">DIRECT AUDIO</text>
+  </g>
+
+  <!-- RIGHT PANEL: Human speaker reacting -->
+  <g transform="translate(330, 18)">
+    <rect width="212" height="174" rx="10" fill="#FFFDF9" stroke="#E2D7C7" stroke-width="1.5"/>
+    <!-- Speech bubble -->
+    <rect x="14" y="16" width="184" height="68" rx="12" fill="#F9EAE3" stroke="#E7C2B4" stroke-width="1.2"/>
+    <polygon points="56,84 68,96 76,84" fill="#F9EAE3"/>
+    <text x="26" y="39" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#46251C">“Check the window again,</text>
+    <text x="26" y="57" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#46251C">this wind is getting</text>
+    <text x="26" y="74" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#46251C">really strong!”</text>
+    <!-- Friendly warm speaker silhouette -->
+    <circle cx="52" cy="118" r="15" fill="#B84A2E"/>
+    <path d="M26,162 C26,143 38,136 52,136 C66,136 78,143 78,162 Z" fill="#C9654B"/>
+    <!-- Voice ripples -->
+    <path d="M78,113 Q85,118 78,123" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round"/>
+    <path d="M84,108 Q95,118 84,128" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M91,103 Q105,118 91,133" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+    <!-- Badge -->
+    <rect x="108" y="138" width="90" height="22" rx="11" fill="#F6E5DD"/>
+    <text x="153" y="153" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#963820">SPEAK IN CONTEXT</text>
+  </g>
+</svg>

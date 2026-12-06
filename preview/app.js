@@ -11,12 +11,12 @@
   const mediaSrc = rel => rel ? `../${rel.replace(/^\.?\//, '')}` : '';
 
   const METRICS = {
-    geval_audio_plausibility: ['G-Eval Audio', '↑', 'Listening judge mean across 5 criteria (1–5 scale) covering output quality and cross-modal alignment.'],
-    utmos: ['UTMOS', '↑', 'Reference-free neural MOS predictor for speech naturalness (model score, not human listening).'],
-    dnsmos: ['DNSMOS', '↑', 'Reference-free neural speech perceptual quality predictor (P.808/P.835 family).'],
-    fad: ['FAD', '↓', 'Fréchet Audio Distance between reference and generated audio feature distributions across the test corpus.'],
-    kad: ['KAD', '↓', 'Kernel Audio Distance between reference and generated audio distributions across the test corpus.'],
-    inception_score: ['Inception Score', '↑', 'PANNs classifier confidence and semantic class diversity across generated environmental audio.'],
+    geval_audio_plausibility: ['G-Eval Audio', '↑', 'Mean score (1–5) from our audio-native judge across all five quality and alignment criteria.'],
+    utmos: ['UTMOS', '↑', 'Automatic neural score estimating speech naturalness from the waveform (not a human listening score).'],
+    dnsmos: ['DNSMOS', '↑', 'Automatic neural score estimating overall speech quality without needing a reference clip.'],
+    fad: ['FAD', '↓', 'Fréchet Audio Distance comparing the distribution of generated scenes against real reference audio.'],
+    kad: ['KAD', '↓', 'Kernel Audio Distance comparing generated and reference audio distributions across the test set.'],
+    inception_score: ['Inception Score', '↑', 'Measures how clear and varied the generated environmental sounds are across the test set.'],
   };
   const METRIC_ORDER = {
     a2s: ['geval_audio_plausibility', 'utmos', 'dnsmos'],
@@ -44,55 +44,55 @@
   const criteriaFor = dir => data.geval.criterionOrder?.[dir] || [...QUALITY_CRITS, ...ALIGN_CRITS(dir)];
   const usesInput = (dir, key) => !['perceptual_audio_quality'].includes(key) && !(dir === 's2a' && key === 'target_modality_success');
 
-  // Hand-verified, data-backed listening clusters (every ID verified in site-data.js)
+  // Hand-picked listening clusters backed by actual test scores
   const CLUSTERS = [
     {
       id: 'strong_both',
-      label: 'Strong Overall',
+      label: 'Works Both Ways',
       tone: 'strong',
       defaultDirection: 'a2s',
-      tagline: 'End-to-end succeeds in both directions',
-      description: 'Pairs where direct SpeechAudioLM achieves 4.8–5.0 / 5 G-Eval in BOTH Audio→Speech and Speech→Audio — showing coherent bidirectional generation without intermediate text.',
+      tagline: 'End-to-end gets both directions right',
+      description: 'Test pairs where our direct model scores 4.8 to 5.0 in both Audio→Speech and Speech→Audio. A good place to start if you want to hear the task working cleanly end to end.',
       items: [
-        { id: '35r9Zwy0XX0', note: 'Horse trotting — 5.00 in both A2S (hier.) and S2A.' },
-        { id: 'EyiYrffEcac', note: 'Loud snoring — 5.00 in both directions; beats S2A cascade (2.20) & A2S flat (3.00).' },
-        { id: 'dtKtO5rBadE', note: 'Bus accelerating & horn — 5.00 in both directions; beats A2S cascade (4.60), DNSMOS 3.41.' },
-        { id: '2ubvt7wMIug', note: 'Heavy drilling — 5.00 in both directions; beats A2S cascade (4.40), DNSMOS 3.40.' },
-        { id: 'Zr6dRBDOlv8', note: 'Pigeons cooing outdoors — 4.80 A2S hier. and 5.00 S2A.' },
-        { id: 'SwT4dEXX96g', note: 'Duck quacking continuously — 4.80 A2S hier. and 5.00 S2A.' },
+        { id: '1lMN9N4DBOc', note: 'Thunderstorm and rain: A2S hier. 4.40, S2A direct 5.00 (beats cascade 4.60).' },
+        { id: '35r9Zwy0XX0', note: 'Horse trotting: 5.00 in both A2S (hier.) and S2A.' },
+        { id: 'EyiYrffEcac', note: 'Loud snoring: 5.00 in both directions, beating S2A cascade (2.20) and A2S flat (3.00).' },
+        { id: 'dtKtO5rBadE', note: 'Bus accelerating with horn: 5.00 both ways, beating A2S cascade (4.60) with 3.41 DNSMOS.' },
+        { id: '2ubvt7wMIug', note: 'Drilling and heavy machinery: 5.00 both ways, beating A2S cascade (4.40).' },
+        { id: 'SwT4dEXX96g', note: 'Duck quacking outdoors: 4.80 A2S hier. and 5.00 S2A.' },
       ],
     },
     {
       id: 's2a_wins',
-      label: 'S2A · E2E Wins',
+      label: 'Speech→Audio Wins',
       tone: 'teal',
       defaultDirection: 's2a',
-      tagline: 'Direct Speech→Audio beats the 70B text cascade',
-      description: 'Examples where direct acoustic conditioning preserves paralinguistic cues (tone, pacing, urgency) and realistic environmental acoustics better than Whisper → Llama 3.3 70B → Audio-Omni.',
+      tagline: 'Where direct audio beats the 70B text cascade',
+      description: 'Cases where conditioning straight on speech audio preserves tone, urgency, and atmosphere that get lost when a cascade turns speech into plain text first.',
       items: [
-        { id: 'hdPITacP_pg', note: 'Direct 5.00 vs Cascade 1.20 (+3.80) — quiet clock ticking while trying to sleep.' },
-        { id: 'ZU23IexLPSk', note: 'Direct 5.00 vs Cascade 2.20 (+2.80) — bathroom / freshening up scene.' },
-        { id: 'EyiYrffEcac', note: 'Direct 5.00 vs Cascade 2.20 (+2.80) — annoyed speaker asking someone to stop snoring.' },
-        { id: '4eRNFP10zjk', note: 'Direct 5.00 vs Cascade 2.20 (+2.80) — buzzing fly interrupting piano playing.' },
-        { id: 'uTOrHGJQfqQ', note: 'Direct 3.80 vs Cascade 1.60 (+2.20) — parent comforting a crying child.' },
-        { id: 'HFJOa3zkozI', note: 'Direct 4.20 vs Cascade 1.80 (+2.40) — waiting beside a steady ticking machine.' },
-        { id: 'audddexOQXE', note: 'Direct 4.20 vs Cascade 2.20 (+2.00) — kitchen scene with soup boiling.' },
+        { id: 'hdPITacP_pg', note: 'Direct 5.00 vs Cascade 1.20 (+3.80). Quiet voice trying to sleep beside a ticking clock.' },
+        { id: 'ZU23IexLPSk', note: 'Direct 5.00 vs Cascade 2.20 (+2.80). Freshening up indoors before heading downstairs.' },
+        { id: 'EyiYrffEcac', note: 'Direct 5.00 vs Cascade 2.20 (+2.80). Frustrated speaker trying to sleep over snoring.' },
+        { id: '4eRNFP10zjk', note: 'Direct 5.00 vs Cascade 2.20 (+2.80). Fly buzzing while someone tries to play piano.' },
+        { id: 'uTOrHGJQfqQ', note: 'Direct 3.80 vs Cascade 1.60 (+2.20). Parent gently soothing a coughing baby.' },
+        { id: 'HFJOa3zkozI', note: 'Direct 4.20 vs Cascade 1.80 (+2.40). Waiting impatiently beside a ticking machine.' },
+        { id: 'audddexOQXE', note: 'Direct 4.20 vs Cascade 2.20 (+2.00). Casual kitchen chatter near boiling soup.' },
       ],
     },
     {
       id: 'a2s_strong',
-      label: 'A2S · E2E Highlights',
+      label: 'Audio→Speech Highlights',
       tone: 'strong',
       defaultDirection: 'a2s',
-      tagline: 'Grounded, clear speech directly from ambient scenes',
-      description: 'Audio→Speech clips where the direct model (CLAP → Acoustic Content LM → AudioLDM) produces situated, responsive speech with top G-Eval (5.00) and strong DNSMOS (3.29–3.41).',
+      tagline: 'Clear, situated speech generated straight from a scene',
+      description: 'Ambient sounds where our direct Audio→Speech model responds with clear, relevant English speech without any captioner or LLM in between.',
       items: [
-        { id: 'dtKtO5rBadE', note: 'E2E hier. 5.00 (UTMOS 2.15, DNSMOS 3.41) — bus accelerating and horn blowing.' },
-        { id: '1knxbrHS1xI', note: 'E2E hier. 5.00 (UTMOS 2.34, DNSMOS 3.32) — beeping followed by silence.' },
-        { id: '5sua5l4L19Y', note: 'E2E hier. 5.00 (UTMOS 1.99, DNSMOS 3.29) — wind and crashing waves.' },
-        { id: 'CFbSuZdATdM', note: 'E2E hier. 5.00 & flat 5.00 (DNSMOS 3.35) — high-action soundscape.' },
-        { id: 'Fdb3UCmDXI4', note: 'E2E hier. 5.00 & flat 4.80 (DNSMOS 3.30) — railroad track and train horn.' },
-        { id: '4AaY8e2SDgE', note: 'E2E hier. 5.00 (DNSMOS 3.33) — car racing away with skidding tires.' },
+        { id: 'dtKtO5rBadE', note: 'E2E hier. 5.00 (UTMOS 2.15, DNSMOS 3.41). Bus accelerating and blowing its horn.' },
+        { id: '1knxbrHS1xI', note: 'E2E hier. 5.00 (UTMOS 2.34, DNSMOS 3.32). Beeping followed by silence.' },
+        { id: 'fSXROtIY4vM', note: 'E2E hier. 5.00 (DNSMOS 3.17). Emergency siren passing by.' },
+        { id: '5sua5l4L19Y', note: 'E2E hier. 5.00 (UTMOS 1.99, DNSMOS 3.29). Strong wind and crashing waves.' },
+        { id: 'CFbSuZdATdM', note: 'Both E2E hier. and flat score 5.00 (DNSMOS 3.35) on a loud action scene.' },
+        { id: 'Fdb3UCmDXI4', note: 'E2E hier. 5.00, flat 4.80 (DNSMOS 3.30). Railroad track noise and train horn.' },
       ],
     },
     {
@@ -100,63 +100,61 @@
       label: 'Hier. vs Flat (A2S)',
       tone: 'strong',
       defaultDirection: 'a2s',
-      tagline: 'Audible impact of coarse-to-fine planning',
-      description: 'Side-by-side contrasts between hierarchical (E2E hier.) and flat (E2E base) acoustic content LMs on the same renderer — including one honest reverse case where flat wins.',
+      tagline: 'Hearing what coarse-to-fine planning actually changes',
+      description: 'Compare our hierarchical and flat A2S models on the same inputs. Most clips show why planning a coarse sketch helps, and the last clip shows an honest case where flat wins instead.',
       items: [
-        { id: 'Nx7jrBIvxw4', note: 'Hier. 4.40 (SP 5) vs Flat 2.20 (SP 1) — gentle water splashing & baby breathing.' },
-        { id: 'WgVp4p_LwLY', note: 'Hier. 4.60 (SP 5) vs Flat 2.40 (SP 2) — bell sounding off.' },
-        { id: '0CPR0THxzhk', note: 'Hier. 4.80 (SP 5) vs Flat 2.80 (SP 2) — small motor humming.' },
-        { id: 'EyiYrffEcac', note: 'Hier. 5.00 (SP 5) vs Flat 3.00 (SP 1) — loud snoring scene.' },
-        { id: 'HIn9yehxHUA', note: 'Hier. 4.20 vs Flat 2.40 — creaking door closing.' },
-        { id: '4eRNFP10zjk', note: 'Reverse case: Flat 5.00 beats Hier. 2.40 — loud buzzing with piano music.' },
+        { id: 'Nx7jrBIvxw4', note: 'Hier. 4.40 (SP 5) vs Flat 2.20 (SP 1). Gentle water splashing and a baby breathing.' },
+        { id: 'WgVp4p_LwLY', note: 'Hier. 4.60 (SP 5) vs Flat 2.40 (SP 2). A bell ringing out.' },
+        { id: '0CPR0THxzhk', note: 'Hier. 4.80 (SP 5) vs Flat 2.80 (SP 2). Small motor humming.' },
+        { id: 'EyiYrffEcac', note: 'Hier. 5.00 (SP 5) vs Flat 3.00 (SP 1). Loud snoring scene.' },
+        { id: 'HIn9yehxHUA', note: 'Hier. 4.20 vs Flat 2.40. Creaking door closing.' },
+        { id: '4eRNFP10zjk', note: 'Reverse case: Flat scores 5.00 while Hier. drops to 2.40 (buzzing with piano).' },
       ],
     },
     {
       id: 'geval_failures',
-      label: 'Low G-Eval / Failures',
+      label: 'Bad Examples · G-Eval',
       tone: 'low',
       defaultDirection: 'a2s',
-      tagline: 'Context mismatches, weak delivery & honest failures',
-      description: 'Low-scoring outputs across both directions — showing where direct E2E misreads the scene, lacks expressive fit, or where even the 70B cascade struggles. Switch A2S/S2A to inspect both.',
+      tagline: 'Wrong situations, flat delivery, and real mistakes',
+      description: 'Examples that scored poorly in G-Eval across both directions: off-topic reactions, awkward tone, or soundscapes that miss the scene completely. Switch directions to inspect both.',
       items: [
-        { id: 'tcXMUE7Yw0Y', note: 'A2S both E2E low (hier. 2.40, flat 2.40; SP 2, EF 2) — subtle crumpling sound.' },
-        { id: 'aSheN1oz4Io', note: 'A2S hier. 2.60 (SP 1, EF 2) — applause clapping; weak contextual grounding.' },
-        { id: 'MZEM-5KUbVc', dir: 's2a', note: 'S2A direct fails (1.60, SP 1) while Cascade succeeds (4.40, SP 5) — party scene.' },
-        { id: '0z5TRiOKlX4', dir: 's2a', note: 'S2A both systems fail (Direct 2.00, Cascade 1.80; SP 1) — ambiguous speech.' },
-        { id: 'HFJOa3zkozI', note: 'A2S hier. 2.40 (SP 2, EF 2) — ticking machine (note: S2A direct scores 4.20!).' },
-        { id: 'cr01mzKDgBY', note: 'A2S hier. 2.80 (SP 2, EF 2) — splashing & pig oinking.' },
+        { id: 'tcXMUE7Yw0Y', note: 'Both A2S direct models struggle (hier. 2.40, flat 2.40; SP 2, EF 2) on quiet crumpling.' },
+        { id: 'aSheN1oz4Io', note: 'A2S hier. misses the applause context (2.60 overall, SP 1, EF 2).' },
+        { id: 'MZEM-5KUbVc', dir: 's2a', note: 'S2A direct fails badly (1.60, SP 1) while the cascade gets the party scene right (4.40).' },
+        { id: '0z5TRiOKlX4', dir: 's2a', note: 'Hard clip for everyone: both direct (2.00) and cascade (1.80) miss the scene.' },
+        { id: 'HFJOa3zkozI', note: 'A2S hier. scores 2.40 on a ticking machine (even though S2A direct scores 4.20).' },
+        { id: 'cr01mzKDgBY', note: 'A2S hier. scores 2.80 (SP 2, EF 2) on splashing and pig oinking.' },
       ],
     },
     {
       id: 'objective_low',
-      label: 'Low UTMOS / DNSMOS',
+      label: 'Bad Scores · UTMOS & DNSMOS',
       tone: 'low',
       defaultDirection: 'a2s',
-      tagline: 'Failures & metric tensions beyond G-Eval',
-      description: 'A2S outputs with the lowest objective speech quality scores (UTMOS down to 0.78, DNSMOS down to 2.66) — illustrating vocoder artifacts, trailing silence effects on UTMOS, and where objective metrics diverge from G-Eval.',
+      tagline: 'Low acoustic quality and metric disagreements',
+      description: 'Clips with the lowest UTMOS and DNSMOS scores in the subset. Some sound genuinely rough; others sound decent to G-Eval while UTMOS penalizes them heavily.',
       items: [
-        { id: '2AQ4CPltrT8', note: 'Lowest UTMOS (0.78) & low DNSMOS (2.87), G-Eval 3.20 — multiple bells ringing.' },
-        { id: 'NH8idzV1xA8', note: 'Lowest DNSMOS (2.66) & low UTMOS (1.05), G-Eval 3.40 — basketball & yelling.' },
-        { id: '7tVFGG5Z2dA', note: 'Metric tension: UTMOS 0.90 & DNSMOS 2.70 despite G-Eval 5.00 — dog barking.' },
-        { id: 'Zr6dRBDOlv8', note: 'Low DNSMOS (2.73) & UTMOS (1.14) despite strong G-Eval (4.80) — pigeons cooing.' },
-        { id: 'HIn9yehxHUA', note: 'Low DNSMOS (2.86) & UTMOS (1.13), G-Eval 4.20 — creaking door.' },
+        { id: '2AQ4CPltrT8', note: 'Lowest UTMOS (0.78) and low DNSMOS (2.87), G-Eval 3.20. Multiple bells ringing.' },
+        { id: 'NH8idzV1xA8', note: 'Lowest DNSMOS (2.66) and low UTMOS (1.05), G-Eval 3.40. Basketball dribbling and yelling.' },
+        { id: '7tVFGG5Z2dA', note: 'Sharp disagreement: UTMOS is 0.90 and DNSMOS is 2.70, yet G-Eval gives 5.00.' },
+        { id: 'Zr6dRBDOlv8', note: 'Low DNSMOS (2.73) and UTMOS (1.14) despite strong G-Eval (4.80).' },
+        { id: 'HIn9yehxHUA', note: 'Low DNSMOS (2.86) and UTMOS (1.13) on creaking door, G-Eval 4.20.' },
       ],
     },
     {
       id: 'all',
-      label: 'All 100 Pairs',
+      label: 'All 100 Clips',
       tone: 'neutral',
       defaultDirection: 'a2s',
-      tagline: 'Complete searchable test subset',
-      description: 'Every one of the 100 shared clean-v2 test IDs (50 female / 50 male reference speakers, 7 recordings per ID, 2,500 saved judge prompts). Search by caption, transcript, or ID.',
+      tagline: 'Search the full listening subset',
+      description: 'Every one of the 100 shared test pairs (50 female / 50 male reference voices, 7 recordings per pair). Search by caption, transcript, or clip ID.',
       items: [],
     },
   ];
 
-  // Global single-audio playback guard
   function bindExclusiveAudio(root = document) {
-    const players = [...root.querySelectorAll('audio')];
-    players.forEach(a => {
+    [...root.querySelectorAll('audio')].forEach(a => {
       if (a.dataset.boundAudio) return;
       a.dataset.boundAudio = '1';
       a.addEventListener('play', () => {
@@ -165,7 +163,6 @@
     });
   }
 
-  // Prompt modal helper
   const dialog = $('#prompt-dialog');
   if (dialog) {
     $('#close-prompt-dialog')?.addEventListener('click', () => dialog.close());
@@ -179,13 +176,13 @@
         : data.geval.prompts?.[dir]?.[key];
       const text = item?.prompt || item?.text;
       if (!text) return;
-      $('#prompt-dialog-title').textContent = `${CRIT_NAMES[key] || key} · ${dir === 'a2s' ? 'Audio → Speech' : 'Speech → Audio'}`;
+      $('#prompt-dialog-title').textContent = `${CRIT_NAMES[key] || key} (${dir === 'a2s' ? 'Audio → Speech' : 'Speech → Audio'})`;
       $('#prompt-dialog-text').textContent = text;
       dialog.showModal();
     });
   }
 
-  function promptBtn(dir, key, sid = '', sys = '', label = 'View full prompt') {
+  function promptBtn(dir, key, sid = '', sys = '', label = 'Read full prompt') {
     return `<button type="button" class="btn subtle" data-open-prompt="${key}" data-prompt-dir="${dir}" data-prompt-sample="${esc(sid)}" data-prompt-sys="${sys}">${label}</button>`;
   }
 
@@ -232,76 +229,102 @@
     const pqM = block.scores.matched.perceptual_audio_quality;
     const pqMis = block.scores.mismatched.perceptual_audio_quality;
     return `<div class="bar-card">
-      <div class="task-card-top" style="margin-bottom:12px">
+      <div class="task-card-top" style="margin-bottom:14px">
         <span class="dir-pill ${dir === 's2a' ? 's2a' : ''}">${dir === 'a2s' ? 'Audio → Speech' : 'Speech → Audio'}</span>
-        <span class="small-note">120 matched vs 120 mismatched GT pairs</span>
+        <span class="small-note">120 real pairs vs 120 wrong pairs</span>
       </div>
       ${crits.map(k => {
         const m = block.scores.matched[k];
         const mis = block.scores.mismatched[k];
         const delta = m - mis;
-        return `<div style="margin-bottom:12px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:3px">
+        return `<div style="margin-bottom:13px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:4px">
             <strong>${esc(CRIT_NAMES[k])}</strong>
-            <span class="delta-pill">−${fmt2(delta)} when mismatched</span>
+            <span class="delta-pill">drops −${fmt2(delta)}</span>
           </div>
-          <div class="bar-row" style="padding:3px 0"><span class="bar-label">Matched pair</span><span class="bar-track"><span class="bar-fill ${dir === 's2a' ? 'teal' : ''}" style="width:${(m / 5 * 100).toFixed(1)}%"></span></span><span class="bar-val">${fmt2(m)}</span></div>
-          <div class="bar-row" style="padding:3px 0"><span class="bar-label">Mismatched pair</span><span class="bar-track"><span class="bar-fill muted" style="width:${(mis / 5 * 100).toFixed(1)}%"></span></span><span class="bar-val">${fmt2(mis)}</span></div>
+          <div class="bar-row"><span class="bar-label">Correct pair</span><span class="bar-track"><span class="bar-fill ${dir === 's2a' ? 'teal' : ''}" style="width:${(m / 5 * 100).toFixed(1)}%"></span></span><span class="bar-val">${fmt2(m)}</span></div>
+          <div class="bar-row"><span class="bar-label">Wrong pair</span><span class="bar-track"><span class="bar-fill muted" style="width:${(mis / 5 * 100).toFixed(1)}%"></span></span><span class="bar-val">${fmt2(mis)}</span></div>
         </div>`;
       }).join('')}
-      <p class="small-note" style="margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)">Control check — Output-only <strong>Perceptual Quality (PQ)</strong> stays stable because the output recording itself is unchanged: matched <strong>${fmt2(pqM)}</strong> vs mismatched <strong>${fmt2(pqMis)}</strong>.</p>
+      <p class="small-note" style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--dark-line, var(--line))">Meanwhile, output-only <strong>Perceptual Quality (PQ)</strong> barely moves (<strong>${fmt2(pqM)}</strong> matched vs <strong>${fmt2(pqMis)}</strong> mismatched), because the output clip itself never changed.</p>
     </div>`;
   }
 
-  // ==================== 1. HOMEPAGE STORY WIDGETS ====================
+  // ==================== 1. HOMEPAGE STORY ====================
   const heroPairs = $('#hero-task-pairs');
   if (heroPairs) {
-    const sA2s = data.samples.find(s => s.sample_id === 'dtKtO5rBadE') || data.samples[0];
-    const sS2a = data.samples.find(s => s.sample_id === 'hdPITacP_pg') || data.samples[1] || data.samples[0];
-    const renderHeroCard = (dir, s) => {
-      const isA2s = dir === 'a2s';
-      const inRole = isA2s ? ['Environmental Audio', s.files.reference_audio, s.audio_caption] : ['Situated Speech', s.files.reference_speech, s.speech_text];
-      const outRole = isA2s ? ['Direct E2E Speech (hier.)', s.files.a2s_model_b, `G-Eval ${fmt2(s.judgments?.a2s?.ours?.score)} / 5 · DNSMOS ${fmt2(s.scores?.a2s?.ours?.dnsmos)}`] : ['Direct E2E Audio (ours)', s.files.s2a_ours, `G-Eval ${fmt2(s.judgments?.s2a?.ours?.score)} / 5 (Cascade: ${fmt2(s.judgments?.s2a?.cascade?.score)})`];
-      return `<article class="task-card ${isA2s ? '' : 's2a'}">
+    // Use real thunderstorm/rain clip (1lMN9N4DBOc) for A2S and quiet sleeping/clock clip (hdPITacP_pg) for S2A!
+    const sRain = data.samples.find(s => s.sample_id === '1lMN9N4DBOc') || data.samples[0];
+    const sClock = data.samples.find(s => s.sample_id === 'hdPITacP_pg') || data.samples[1] || data.samples[0];
+
+    heroPairs.innerHTML = `
+      <article class="task-card">
         <div class="task-card-top">
-          <span class="dir-pill ${isA2s ? '' : 's2a'}">${isA2s ? 'Audio → Speech' : 'Speech → Audio'}</span>
-          <span class="small-note">Test ID <code>${esc(s.sample_id)}</code></span>
+          <span class="dir-pill">Direction 1 · Audio → Speech</span>
+          <span class="small-note">Real test clip <code>${esc(sRain.sample_id)}</code></span>
         </div>
-        <h3>${isA2s ? 'Hear an acoustic scene → speak in character' : 'Hear situated speech → synthesize its soundscape'}</h3>
+        <div class="task-art">
+          <img src="art/hero-a2s-rain.svg" width="560" height="210" alt="Rainstorm outside a window triggering a natural spoken reaction">
+        </div>
+        <h3 style="margin-bottom:2px">You hear a storm rolling in. What would someone say?</h3>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Input</span><strong>${inRole[0]}</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(inRole[1]))}"></audio>
-          <p class="slot-text">${esc(inRole[2])}</p>
+          <div class="audio-slot-head"><span class="slot-role">Input Audio</span><strong>${esc(sRain.audio_caption)}</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sRain.files.reference_audio))}"></audio>
         </div>
-        <div class="slot-connector" aria-hidden="true">↓ direct end-to-end generation</div>
+        <div class="slot-connector" aria-hidden="true">↓ generated straight from audio (no text step)</div>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Model Output</span><strong>${outRole[0]}</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(outRole[1]))}"></audio>
-          <p class="slot-text">${esc(outRole[2])}</p>
+          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (E2E hier.)</span><strong>G-Eval ${fmt2(sRain.judgments?.a2s?.ours?.score)} / 5</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sRain.files.a2s_model_b))}"></audio>
+          <p class="slot-text"><em>Dataset reference for comparison:</em> “${esc(sRain.speech_text)}” (there is no single right answer).</p>
         </div>
-        <a class="text-link" href="examples.html?cluster=${isA2s ? 'a2s_strong' : 's2a_wins'}&direction=${dir}&sample=${esc(s.sample_id)}" style="margin-top:auto">Compare with reference &amp; cascade →</a>
+        <a class="text-link" href="examples.html?cluster=strong_both&direction=a2s&sample=${esc(sRain.sample_id)}" style="margin-top:auto">Compare our models &amp; cascade on this rainstorm →</a>
+      </article>
+
+      <article class="task-card s2a">
+        <div class="task-card-top">
+          <span class="dir-pill s2a">Direction 2 · Speech → Audio</span>
+          <span class="small-note">Real test clip <code>${esc(sClock.sample_id)}</code></span>
+        </div>
+        <div class="task-art">
+          <img src="art/hero-s2a-night.svg" width="560" height="210" alt="Quiet sleepy voice generating a night bedroom soundscape with a ticking clock">
+        </div>
+        <h3 style="margin-bottom:2px">You hear someone trying to sleep. What sounds are in the room?</h3>
+        <div class="audio-slot">
+          <div class="audio-slot-head"><span class="slot-role">Input Speech</span><strong>“${esc(sClock.speech_text)}”</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sClock.files.reference_speech))}"></audio>
+        </div>
+        <div class="slot-connector" aria-hidden="true">↓ generated straight from voice (keeps tone &amp; calm pace)</div>
+        <div class="audio-slot">
+          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SpeechAudioLM)</span><strong>G-Eval ${fmt2(sClock.judgments?.s2a?.ours?.score)} / 5</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sClock.files.s2a_ours))}"></audio>
+          <p class="slot-text">Direct model scores <strong>${fmt2(sClock.judgments?.s2a?.ours?.score)}</strong> here, while the 70B text cascade scores <strong>${fmt2(sClock.judgments?.s2a?.cascade?.score)}</strong>.</p>
+        </div>
+        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sClock.sample_id)}" style="margin-top:auto">Hear our model vs. the 70B cascade here →</a>
       </article>`;
-    };
-    heroPairs.innerHTML = renderHeroCard('a2s', sA2s) + renderHeroCard('s2a', sS2a);
     bindExclusiveAudio(heroPairs);
   }
 
   const homeDatasetSample = $('#home-dataset-sample');
   if (homeDatasetSample) {
-    const s = data.samples.find(x => x.sample_id === '35r9Zwy0XX0') || data.samples[0];
-    homeDatasetSample.innerHTML = `<div class="pair-grid" style="margin-top:16px">
-      <div class="audio-slot">
-        <div class="audio-slot-head"><span class="slot-role">AudioCaps Scene</span><strong>Environmental Audio</strong></div>
-        <audio controls preload="none" src="${esc(mediaSrc(s.files.reference_audio))}"></audio>
-        <p class="slot-text"><strong>Caption:</strong> ${esc(s.audio_caption)}</p>
+    const s = data.samples.find(x => x.sample_id === 'EyiYrffEcac') || data.samples[0];
+    homeDatasetSample.innerHTML = `
+      <div class="task-card-top" style="margin-bottom:10px">
+        <strong style="font-size:15px">Listen to one real training-style pair from the test split</strong>
+        <span class="small-note">Clip <code>${esc(s.sample_id)}</code> · ${esc(s.speaker_gender)}, ${esc(s.speaker_emotion)}</span>
       </div>
-      <div class="audio-slot">
-        <div class="audio-slot-head"><span class="slot-role">Synthesized Utterance · ${esc(s.speaker_gender)}, ${esc(s.speaker_emotion)}</span><strong>Paired Speech</strong></div>
-        <audio controls preload="none" src="${esc(mediaSrc(s.files.reference_speech))}"></audio>
-        <p class="slot-text"><strong>Transcript:</strong> “${esc(s.speech_text)}”</p>
+      <div class="pair-grid" style="margin-top:0">
+        <div class="audio-slot">
+          <div class="audio-slot-head"><span class="slot-role">AudioCaps Scene</span><strong>Environmental Audio</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(s.files.reference_audio))}"></audio>
+          <p class="slot-text"><strong>Caption:</strong> ${esc(s.audio_caption)}</p>
+        </div>
+        <div class="audio-slot">
+          <div class="audio-slot-head"><span class="slot-role">Synthesized Utterance</span><strong>Paired Speech</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(s.files.reference_speech))}"></audio>
+          <p class="slot-text"><strong>Transcript:</strong> “${esc(s.speech_text)}”</p>
+        </div>
       </div>
-    </div>
-    <p class="small-note" style="margin:12px 0 0"><strong>Pairing rationale (saved dataset metadata):</strong> ${esc(s.reasoning)}</p>`;
+      <p class="small-note" style="margin:12px 0 0"><strong>Why these two were paired (saved dataset note):</strong> ${esc(s.reasoning)}</p>`;
     bindExclusiveAudio(homeDatasetSample);
   }
 
@@ -319,20 +342,20 @@
         <span class="cluster-tag ${tagTone(c.tone)}">${esc(c.label)} · ${c.items.length} clips</span>
         <h3>${esc(c.tagline)}</h3>
         <p>${esc(c.description)}</p>
-        <span class="cluster-foot">Listen to cluster →</span>
+        <span class="cluster-foot">Listen to these clips →</span>
       </a>
     `).join('');
   }
 
-  // ==================== 2. DATASET DEEP-DIVE PAGE ====================
+  // ==================== 2. DATASET DEEP-DIVE ====================
   const datasetPairBrowser = $('#dataset-pair-browser');
   if (datasetPairBrowser) {
-    const showcaseIds = ['O65SUasuskg', '35r9Zwy0XX0', 'EyiYrffEcac', 'dtKtO5rBadE', 'uTOrHGJQfqQ', '5sua5l4L19Y'];
+    const showcaseIds = ['1lMN9N4DBOc', 'EyiYrffEcac', '35r9Zwy0XX0', 'fSXROtIY4vM', 'uTOrHGJQfqQ', 'dtKtO5rBadE'];
     let curId = showcaseIds[0];
     function renderDatasetPair() {
       const s = data.samples.find(x => x.sample_id === curId) || data.samples[0];
       datasetPairBrowser.innerHTML = `
-        <div class="pill-bar" role="group" aria-label="Choose a dataset pair">
+        <div class="pill-bar" role="group" aria-label="Pick a dataset pair">
           ${showcaseIds.map(id => {
             const item = data.samples.find(x => x.sample_id === id);
             if (!item) return '';
@@ -342,8 +365,8 @@
         </div>
         <div class="stage-card">
           <div class="task-card-top" style="margin-bottom:14px">
-            <span class="eyebrow" style="margin:0">Test pair · ${esc(s.sample_id)}</span>
-            <span class="small-note">Reference speaker: <strong>${esc(s.speaker_gender)}</strong> · Emotion: <strong>${esc(s.speaker_emotion)}</strong></span>
+            <span class="chapter-badge" style="margin:0">Test pair · ${esc(s.sample_id)}</span>
+            <span class="small-note">Reference voice: <strong>${esc(s.speaker_gender)}</strong> · Mood: <strong>${esc(s.speaker_emotion)}</strong></span>
           </div>
           <div class="pair-grid" style="margin-top:0">
             <div class="audio-slot">
@@ -358,11 +381,11 @@
             </div>
           </div>
           <div class="feedback-box" style="margin-top:14px">
-            <strong>Saved Pairing Rationale (Qwen3-32B metadata)</strong>
+            <strong>Why they belong together (saved Qwen3-32B note)</strong>
             ${esc(s.reasoning)}
           </div>
           <div class="btn-row" style="margin-top:14px">
-            <a class="btn subtle" href="examples.html?cluster=all&direction=a2s&sample=${esc(s.sample_id)}">Compare model outputs on this pair →</a>
+            <a class="btn subtle" href="examples.html?cluster=all&direction=a2s&sample=${esc(s.sample_id)}">Hear how our models respond to this pair →</a>
           </div>
         </div>`;
       bindExclusiveAudio(datasetPairBrowser);
@@ -371,7 +394,7 @@
     renderDatasetPair();
   }
 
-  // ==================== 3. G-EVAL DEEP-DIVE PAGE ====================
+  // ==================== 3. G-EVAL DEEP-DIVE ====================
   if ($('#geval-table-a2s')) $('#geval-table-a2s').innerHTML = renderGevalTable('a2s');
   if ($('#geval-table-s2a')) $('#geval-table-s2a').innerHTML = renderGevalTable('s2a');
   if ($('#geval-mismatch-full')) {
@@ -394,7 +417,7 @@
             <button type="button" data-pdir="a2s" aria-pressed="${pDir === 'a2s'}">Audio → Speech</button>
             <button type="button" data-pdir="s2a" aria-pressed="${pDir === 's2a'}">Speech → Audio</button>
           </div>
-          <span class="small-note">Judge: <strong>Qwen3-Omni-30B-A3B-Instruct</strong> (listens to audio only — no captions or transcripts)</span>
+          <span class="small-note">Judge: <strong>Qwen3-Omni-30B-A3B-Instruct</strong> (hears raw audio only)</span>
         </div>
         <div class="prompt-shell">
           <div class="prompt-tabs" role="group" aria-label="Select criterion">
@@ -402,12 +425,12 @@
           </div>
           <div class="prompt-panel">
             <div class="task-card-top" style="margin-bottom:8px">
-              <span class="cluster-tag ${isQuality ? 'teal' : ''}">${isQuality ? 'Pillar 1 · Output Quality' : 'Pillar 2 · Cross-Modal Alignment'}</span>
+              <span class="cluster-tag ${isQuality ? 'teal' : ''}">${isQuality ? 'Pillar 1 · Output Quality' : 'Pillar 2 · Input–Output Alignment'}</span>
               <span class="scope-chip">Judge hears: ${usesInput(pDir, pCrit) ? 'Input + Output' : 'Output only'}</span>
             </div>
             <h3 style="font-size:21px;margin:6px 0 8px">${esc(CRIT_NAMES[pCrit])} (${CRIT_SHORT[pCrit]})</h3>
             <p class="muted" style="margin-bottom:14px">${esc(data.geval.criteria[pCrit])}</p>
-            <h4>1–5 Scoring Rubric</h4>
+            <h4>What each score (1–5) means</h4>
             <ol class="rubric-list">${rubric.map(([, sc, txt]) => `<li><strong>${sc}</strong><span>${esc(txt)}</span></li>`).join('')}</ol>
             ${promptBtn(pDir, pCrit, '', '', 'Open full judge prompt')}
           </div>
@@ -451,34 +474,34 @@
         const isHigh = kind === 'high';
         return `<article class="demo-card ${kind}">
           <div class="demo-head">
-            <span class="cluster-tag ${isHigh ? 'teal' : 'low'}">${isHigh ? 'High-scoring example' : 'Low-scoring example'}</span>
+            <span class="cluster-tag ${isHigh ? 'teal' : 'low'}">${isHigh ? 'High score in subset' : 'Low score in subset'}</span>
             <span class="score-badge ${scoreClass(row.item.score)}">${row.item.score} / 5</span>
           </div>
-          <p class="small-note" style="margin:0"><strong>${esc(sysName(row.system))}</strong> · Test ID <code>${esc(row.sample.sample_id)}</code></p>
+          <p class="small-note" style="margin:0"><strong>${esc(sysName(row.system))}</strong> · Clip <code>${esc(row.sample.sample_id)}</code></p>
           <div class="demo-audio">
-            <label>Input (${dDir === 'a2s' ? 'Environmental Audio' : 'Speech'})</label>
+            <label>Input (${dDir === 'a2s' ? 'Scene Audio' : 'Speech'})</label>
             <audio controls preload="none" src="${esc(mediaSrc(row.input))}"></audio>
             <p class="slot-text">${esc(dDir === 'a2s' ? row.sample.audio_caption : `“${row.sample.speech_text}”`)}</p>
             <label>Generated Output (${esc(sysName(row.system))})</label>
             <audio controls preload="none" src="${esc(mediaSrc(row.output))}"></audio>
           </div>
           <div class="feedback-box">
-            <strong>Judge Feedback (${esc(CRIT_NAMES[dCrit])})</strong>
+            <strong>What the judge wrote (${esc(CRIT_NAMES[dCrit])})</strong>
             ${esc(row.item.feedback || 'Feedback unavailable.')}
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto">
             ${promptBtn(dDir, dCrit, row.sample.sample_id, row.system, 'Read exact prompt')}
-            <a class="text-link" style="font-size:12.5px" href="examples.html?cluster=all&direction=${dDir}&sample=${esc(row.sample.sample_id)}&system=${row.system}&criterion=${dCrit}">Open all 5 scores →</a>
+            <a class="text-link" style="font-size:12.5px" href="examples.html?cluster=all&direction=${dDir}&sample=${esc(row.sample.sample_id)}&system=${row.system}&criterion=${dCrit}">See all 5 scores →</a>
           </div>
         </article>`;
       };
       critDemoArea.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px">
           <div class="segmented" role="group" aria-label="Demo direction">
             <button type="button" data-ddir="a2s" aria-pressed="${dDir === 'a2s'}">Audio → Speech</button>
             <button type="button" data-ddir="s2a" aria-pressed="${dDir === 's2a'}">Speech → Audio</button>
           </div>
-          <span class="small-note">Showing observed range in 100-clip subset: <strong>${low?.item.score}–${high?.item.score} / 5</strong></span>
+          <span class="small-note">Observed score range here: <strong>${low?.item.score}–${high?.item.score} / 5</strong></span>
         </div>
         <div class="pill-bar" role="group" aria-label="Criterion demo selector">
           ${crits.map(k => `<button type="button" class="pill-btn" data-dcrit="${k}" aria-pressed="${k === dCrit}">${esc(CRIT_NAMES[k])} (${CRIT_SHORT[k]})</button>`).join('')}
@@ -583,7 +606,7 @@
         </div>
         <audio controls preload="none" src="${esc(mediaSrc(src))}"></audio>
         ${renderGroup('Output Quality', QUALITY_CRITS)}
-        ${renderGroup('Cross-Modal Alignment', ALIGN_CRITS(direction))}
+        ${renderGroup('Input–Output Alignment', ALIGN_CRITS(direction))}
         ${Object.keys(obj).length ? `<div class="obj-strip">${Object.entries(obj).map(([k, v]) => `<div><span>${METRICS[k]?.[0] || k}</span><strong>${fmt(v)}</strong></div>`).join('')}</div>` : ''}
       </article>`;
     }
@@ -598,7 +621,6 @@
       const activeEntry = entries.find(e => e.sample.sample_id === selectedId);
       const activeIdx = entries.indexOf(activeEntry);
 
-      // Cluster pill bar
       const pills = $('#cluster-pills');
       if (pills) {
         pills.innerHTML = CLUSTERS.map(cl => {
@@ -617,18 +639,15 @@
         }));
       }
 
-      // Direction toggle buttons
       $$('[data-ex-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.exDir === direction)));
 
-      // Cluster context banner
       const banner = $('#cluster-banner');
       if (banner) {
         const cls = c.tone === 'low' ? ' low' : c.tone === 'teal' ? ' teal' : '';
         banner.className = `cluster-banner${cls}`;
-        banner.innerHTML = `<div><strong>${esc(c.label)} — ${esc(c.tagline)}</strong><p>${esc(c.description)}</p></div><span class="small-note" style="white-space:nowrap">${entries.length} ${entries.length === 1 ? 'clip' : 'clips'} shown</span>`;
+        banner.innerHTML = `<div><strong>${esc(c.label)}: ${esc(c.tagline)}</strong><p>${esc(c.description)}</p></div><span class="small-note" style="white-space:nowrap">${entries.length} ${entries.length === 1 ? 'clip' : 'clips'}</span>`;
       }
 
-      // Sidebar list
       const railList = $('#explorer-rail-list');
       const railCount = $('#explorer-count');
       if (railCount) railCount.textContent = `${entries.length} clip${entries.length === 1 ? '' : 's'}`;
@@ -659,9 +678,8 @@
         }));
       }
 
-      // Main stage
       if (!activeEntry) {
-        explorerStage.innerHTML = `<div class="stage-card"><p class="muted">No examples match that search inside this cluster. Try clearing the search or switching to “All 100 Pairs”.</p></div>`;
+        explorerStage.innerHTML = `<div class="stage-card"><p class="muted">No clips match that search in this group. Clear the search or switch to “All 100 Clips”.</p></div>`;
         syncUrl();
         return;
       }
@@ -674,13 +692,13 @@
       explorerStage.innerHTML = `
         <div class="stage-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-            <span class="eyebrow ${isA2s ? '' : 'teal'}" style="margin:0">${isA2s ? 'Audio → Speech' : 'Speech → Audio'} · Test ID <code>${esc(s.sample_id)}</code> · Example ${activeIdx + 1} of ${entries.length}</span>
+            <span class="chapter-badge ${isA2s ? '' : 'teal'}" style="margin:0">${isA2s ? 'Audio → Speech' : 'Speech → Audio'} · Clip ${esc(s.sample_id)} · ${activeIdx + 1} / ${entries.length}</span>
             <div style="display:flex;gap:6px">
               <button type="button" class="btn subtle" id="ex-prev" ${activeIdx <= 0 ? 'disabled' : ''}>← Prev</button>
               <button type="button" class="btn subtle" id="ex-next" ${activeIdx >= entries.length - 1 ? 'disabled' : ''}>Next →</button>
             </div>
           </div>
-          ${activeEntry.note ? `<div class="why-callout${calloutTone}"><strong>Why this clip is highlighted:</strong> ${esc(activeEntry.note)}</div>` : ''}
+          ${activeEntry.note ? `<div class="why-callout${calloutTone}"><strong>Why we included this clip:</strong> ${esc(activeEntry.note)}</div>` : ''}
           <h2 style="font-size:24px;margin-bottom:14px">${esc(isA2s ? s.audio_caption : `“${s.speech_text}”`)}</h2>
           <div class="pair-grid" style="margin-top:0">
             <div class="audio-slot">
@@ -689,21 +707,21 @@
               <p class="slot-text">${esc(isA2s ? s.audio_caption : `“${s.speech_text}”`)}</p>
             </div>
             <div class="audio-slot">
-              <div class="audio-slot-head"><span class="slot-role">Paired Reference (One Plausible Target)</span><strong>${isA2s ? 'Reference Speech' : 'Reference Audio'}</strong></div>
+              <div class="audio-slot-head"><span class="slot-role">Paired Reference (One Possible Answer)</span><strong>${isA2s ? 'Reference Speech' : 'Reference Audio'}</strong></div>
               <audio controls preload="none" src="${esc(mediaSrc(isA2s ? s.files.reference_speech : s.files.reference_audio))}"></audio>
               <p class="slot-text">${esc(isA2s ? `“${s.speech_text}”` : s.audio_caption)}</p>
             </div>
           </div>
           <details class="clean-detail">
-            <summary>Dataset metadata &amp; pairing rationale (${esc(s.speaker_gender)} · ${esc(s.speaker_emotion)})</summary>
+            <summary>Dataset notes &amp; pairing rationale (${esc(s.speaker_gender)}, ${esc(s.speaker_emotion)})</summary>
             <div>
-              <p style="margin-bottom:6px"><strong>Pairing rationale:</strong> ${esc(s.reasoning)}</p>
-              <p class="small-note" style="margin:0">Speaker gender and emotion describe the paired reference recording, not the generated outputs.</p>
+              <p style="margin-bottom:6px"><strong>Why these two were paired:</strong> ${esc(s.reasoning)}</p>
+              <p class="small-note" style="margin:0">Gender and mood labels describe the reference voice in the dataset, not the generated outputs.</p>
             </div>
           </details>
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:22px">
-            <h3 style="margin:0">System Outputs — Side by Side</h3>
-            <span class="small-note">Click any criterion row to read judge feedback &amp; exact prompt</span>
+            <h3 style="margin:0">Listen to each system side by side</h3>
+            <span class="small-note">Click any score row to read the judge’s reasoning and exact prompt</span>
           </div>
           <div class="systems-row ${isA2s ? 'cols-3' : 'cols-2'}">
             ${systems.map(sysId => renderSystemCard(s, sysId)).join('')}
@@ -749,6 +767,5 @@
     renderExplorer();
   }
 
-  // Bind any static audio tags
   bindExclusiveAudio(document);
 })();

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 215" role="img" aria-labelledby="t3 d3">
+  <title id="t3">How the TTAS dataset is created and cleaned</title>
+  <desc id="d3">Four-stage pipeline: AudioCaps environmental clip, Qwen3-32B proposes a plausible utterance, XTTS-v2 synthesizes the speech, and Qwen3-Omni filters each direction into disjoint 80/10/10 train, validation, and test splits.</desc>
+  <rect width="960" height="215" rx="14" fill="#F4EFE6" stroke="#DDD3C4" stroke-width="1.5"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(22, 24)">
+    <rect width="196" height="167" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5"/>
+    <rect width="196" height="6" rx="3" fill="#1E605B"/>
+    <circle cx="28" cy="34" r="13" fill="#E6F2F0"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1E605B">1</text>
+    <text x="50" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1E1B18">AudioCaps Clip</text>
+    <!-- Mini waveform icon -->
+    <g transform="translate(20, 58)" fill="#1E605B" opacity="0.85">
+      <rect x="0" y="12" width="5" height="14" rx="2"/>
+      <rect x="9" y="5" width="5" height="28" rx="2"/>
+      <rect x="18" y="9" width="5" height="20" rx="2"/>
+      <rect x="27" y="2" width="5" height="34" rx="2"/>
+      <rect x="36" y="10" width="5" height="18" rx="2"/>
+      <rect x="45" y="6" width="5" height="26" rx="2"/>
+      <rect x="54" y="13" width="5" height="12" rx="2"/>
+    </g>
+    <text x="20" y="118" font-family="Inter, sans-serif" font-size="12" fill="#5A554E">Real environmental audio,</text>
+    <text x="20" y="136" font-family="Inter, sans-serif" font-size="12" fill="#5A554E">caption &amp; clip duration.</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <path d="M224,108 L250,108" stroke="#B84A2E" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="248,102 258,108 248,114" fill="#B84A2E"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(262, 24)">
+    <rect width="196" height="167" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5"/>
+    <rect width="196" height="6" rx="3" fill="#B0751B"/>
+    <circle cx="28" cy="34" r="13" fill="#F8EEDB"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#8C5B12">2</text>
+    <text x="50" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1E1B18">Qwen3-32B</text>
+    <!-- Speech bubble sketch -->
+    <rect x="20" y="56" width="154" height="38" rx="8" fill="#FAF4E7" stroke="#E7D4AE"/>
+    <text x="30" y="72" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#5C441B">“Grab an umbrella, it’s</text>
+    <text x="30" y="86" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#5C441B">really pouring out!”</text>
+    <text x="20" y="118" font-family="Inter, sans-serif" font-size="12" fill="#5A554E">Writes a short fitting line,</text>
+    <text x="20" y="136" font-family="Inter, sans-serif" font-size="12" fill="#5A554E">emotion &amp; pairing note.</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <path d="M464,108 L490,108" stroke="#B84A2E" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="488,102 498,108 488,114" fill="#B84A2E"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(502, 24)">
+    <rect width="196" height="167" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5"/>
+    <rect width="196" height="6" rx="3" fill="#B84A2E"/>
+    <circle cx="28" cy="34" r="13" fill="#F8E5DE"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#963820">3</text>
+    <text x="50" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1E1B18">XTTS-v2 Voice</text>
+    <!-- Voice icon -->
+    <g transform="translate(20, 58)">
+      <circle cx="14" cy="14" r="10" fill="#B84A2E"/>
+      <path d="M2,36 C2,26 8,23 14,23 C20,23 26,26 26,36 Z" fill="#CC6E54"/>
+      <path d="M34,12 Q42,19 34,26" fill="none" stroke="#B84A2E" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M42,7 Q54,19 42,31" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M51,3 Q66,19 51,35" fill="none" stroke="#B84A2E" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+    </g>
+    <text x="20" y="118" font-family="Inter, sans-serif" font-size="12" fill="#5A554E">Synthesizes expressive</text>
+    <text x="20" y="136" font-family="Inter, sans-serif" font-size="12" fill="#5A554E">speech across speakers.</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <path d="M704,108 L730,108" stroke="#B84A2E" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="728,102 738,108 728,114" fill="#B84A2E"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(742, 24)">
+    <rect width="196" height="167" rx="10" fill="#222026" stroke="#3B3842" stroke-width="1.5"/>
+    <rect width="196" height="6" rx="3" fill="#4BA383"/>
+    <circle cx="28" cy="34" r="13" fill="#2D4A40"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#8EE0C0">4</text>
+    <text x="50" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FAF6F0">Filter &amp; Split</text>
+    <!-- Disjoint buckets -->
+    <g transform="translate(18, 58)">
+      <rect x="0" y="0" width="94" height="24" rx="5" fill="#B84A2E"/>
+      <text x="47" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFF">Train 80%</text>
+      <rect x="99" y="0" width="28" height="24" rx="5" fill="#B0751B"/>
+      <text x="113" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#FFF">10</text>
+      <rect x="132" y="0" width="28" height="24" rx="5" fill="#2A7D76"/>
+      <text x="146" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#FFF">10</text>
+    </g>
+    <text x="18" y="114" font-family="Inter, sans-serif" font-size="11.5" fill="#D5CFC5">Qwen3-Omni cleans each</text>
+    <text x="18" y="131" font-family="Inter, sans-serif" font-size="11.5" fill="#D5CFC5">direction separately.</text>
+    <text x="18" y="151" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#8EE0C0">✓ 0 clip overlap</text>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Speech to Audio illustration: sleepy speech generating a quiet ticking clock soundscape</title>
+  <desc id="d2">A person speaking quietly about trying to sleep while a clock ticks triggers a moonlit bedroom soundscape with a ticking clock.</desc>
+  <defs>
+    <linearGradient id="mintBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF5F3"/>
+      <stop offset="100%" stop-color="#E1ECE9"/>
+    </linearGradient>
+    <linearGradient id="nightWin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E303B"/>
+      <stop offset="100%" stop-color="#2F4E59"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="560" height="210" rx="12" fill="url(#mintBg)"/>
+
+  <!-- LEFT PANEL: Situated Speech -->
+  <g transform="translate(18, 18)">
+    <rect width="212" height="174" rx="10" fill="#FFFDF9" stroke="#CADBD6" stroke-width="1.5"/>
+    <!-- Speech bubble -->
+    <rect x="14" y="16" width="184" height="68" rx="12" fill="#E6F2F0" stroke="#B7D7D2" stroke-width="1.2"/>
+    <polygon points="56,84 68,96 76,84" fill="#E6F2F0"/>
+    <text x="26" y="39" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#173C39">“Trying to sleep, clock</text>
+    <text x="26" y="57" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#173C39">ticking softly... helps or</text>
+    <text x="26" y="74" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#173C39">gets in the way?”</text>
+    <!-- Speaker silhouette -->
+    <circle cx="52" cy="118" r="15" fill="#1E605B"/>
+    <path d="M26,162 C26,143 38,136 52,136 C66,136 78,143 78,162 Z" fill="#327A74"/>
+    <!-- Soft voice ripples -->
+    <path d="M78,113 Q85,118 78,123" fill="none" stroke="#1E605B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M85,108 Q95,118 85,128" fill="none" stroke="#1E605B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <!-- Badge -->
+    <rect x="108" y="138" width="90" height="22" rx="11" fill="#E3F1EE"/>
+    <text x="153" y="153" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#154A46">HEAR THE VOICE</text>
+  </g>
+
+  <!-- CENTER: Waveform bridge -->
+  <g transform="translate(238, 78)">
+    <line x1="0" y1="26" x2="78" y2="26" stroke="#B4CCC7" stroke-width="2" stroke-dasharray="3 4"/>
+    <g fill="#1E605B">
+      <rect x="8" y="18" width="4" height="16" rx="2"/>
+      <rect x="17" y="12" width="4" height="28" rx="2"/>
+      <rect x="26" y="8" width="4" height="36" rx="2"/>
+      <rect x="35" y="15" width="4" height="22" rx="2"/>
+      <rect x="44" y="10" width="4" height="32" rx="2"/>
+      <rect x="53" y="19" width="4" height="14" rx="2"/>
+    </g>
+    <polygon points="68,18 82,26 68,34" fill="#1E605B"/>
+    <text x="41" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#1C524E">NO TRANSCRIPT</text>
+  </g>
+
+  <!-- RIGHT PANEL: Quiet Night Room & Clock -->
+  <g transform="translate(330, 18)">
+    <rect width="212" height="174" rx="10" fill="url(#nightWin)"/>
+    <!-- Moon & stars -->
+    <path d="M52,32 A16,16 0 1,0 68,54 A12,12 0 1,1 52,32 Z" fill="#F2D28B"/>
+    <circle cx="88" cy="36" r="2" fill="#F5E6BF"/>
+    <circle cx="114" cy="28" r="1.5" fill="#F5E6BF"/>
+    <circle cx="32" cy="58" r="1.5" fill="#F5E6BF"/>
+    <!-- Nightstand -->
+    <rect x="106" y="132" width="88" height="42" rx="4" fill="#3B4F59"/>
+    <line x1="106" y1="146" x2="194" y2="146" stroke="#26363E" stroke-width="2"/>
+    <!-- Bedside Clock -->
+    <circle cx="150" cy="100" r="28" fill="#FAF4E8" stroke="#D9A86C" stroke-width="4"/>
+    <!-- Clock hands -->
+    <line x1="150" y1="100" x2="150" y2="82" stroke="#22313A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="150" y1="100" x2="164" y2="104" stroke="#B84A2E" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="150" cy="100" r="3" fill="#22313A"/>
+    <!-- Ticking sound arcs -->
+    <path d="M114,88 Q106,100 114,112" fill="none" stroke="#9BD3CC" stroke-width="2" stroke-linecap="round"/>
+    <path d="M107,82 Q96,100 107,118" fill="none" stroke="#9BD3CC" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <text x="64" y="96" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#C7E4E0">tick…</text>
+    <text x="50" y="114" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#C7E4E0" opacity="0.75">tock…</text>
+    <!-- Label -->
+    <rect x="12" y="144" width="84" height="20" rx="10" fill="rgba(255,253,249,0.16)"/>
+    <text x="54" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#EDF5F3">BUILD SCENE</text>
+  </g>
+</svg>

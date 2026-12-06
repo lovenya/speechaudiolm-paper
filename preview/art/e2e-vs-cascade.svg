@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="t5 d5">
+  <title id="t5">Direct End-to-End SpeechAudioLM compared with a Text-Mediated Cascade</title>
+  <desc id="d5">Top track shows direct SpeechAudioLM conditioning latent diffusion on audio features without transcription. Bottom track shows a three-stage text cascade that converts audio to text through a 70B LLM before resynthesizing audio.</desc>
+  <rect width="960" height="220" rx="14" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5"/>
+
+  <!-- TOP TRACK: Direct End-to-End -->
+  <g transform="translate(26, 22)">
+    <rect width="908" height="78" rx="10" fill="#FAF2EE" stroke="#E6C7BA"/>
+    <text x="18" y="24" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#963820">DIRECT END-TO-END · SPEECHAUDIOLM (217M–245M LEARNED)</text>
+    <g transform="translate(18, 34)">
+      <rect width="126" height="32" rx="6" fill="#FFFDF9" stroke="#D9B7A9"/>
+      <text x="63" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Input Waveform</text>
+      <text x="142" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#B84A2E">→</text>
+
+      <rect x="158" width="184" height="32" rx="6" fill="#FFFDF9" stroke="#D9B7A9"/>
+      <text x="250" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Frozen Whisper / CLAP</text>
+      <text x="358" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#B84A2E">→</text>
+
+      <rect x="374" width="222" height="32" rx="6" fill="#B84A2E"/>
+      <text x="485" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFDF9">Conditioner (+ Content LM)</text>
+      <text x="612" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#B84A2E">→</text>
+
+      <rect x="628" width="128" height="32" rx="6" fill="#963820"/>
+      <text x="692" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFDF9">AudioLDM U-Net</text>
+      <text x="772" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#B84A2E">→</text>
+
+      <rect x="786" width="88" height="32" rx="6" fill="#FFFDF9" stroke="#D9B7A9"/>
+      <text x="830" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Output</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM TRACK: Text Cascade -->
+  <g transform="translate(26, 118)">
+    <rect width="908" height="78" rx="10" fill="#EEF5F3" stroke="#C1DAD4"/>
+    <text x="18" y="24" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#18524D">TEXT-MEDIATED CASCADE · MULTI-STAGE BASELINE (WITH 70B LLM)</text>
+    <g transform="translate(18, 34)">
+      <rect width="126" height="32" rx="6" fill="#FFFDF9" stroke="#B7D4CE"/>
+      <text x="63" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Input Waveform</text>
+      <text x="142" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1E605B">→</text>
+
+      <rect x="158" width="166" height="32" rx="6" fill="#FFFDF9" stroke="#B7D4CE"/>
+      <text x="241" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Whisper / AF-Next</text>
+      <text x="340" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1E605B">→</text>
+
+      <rect x="356" width="188" height="32" rx="6" fill="#1E605B"/>
+      <text x="450" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFDF9">Text · Llama 3.3 70B</text>
+      <text x="560" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1E605B">→</text>
+
+      <rect x="576" width="180" height="32" rx="6" fill="#FFFDF9" stroke="#B7D4CE"/>
+      <text x="666" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">CosyVoice 3 / Audio-Omni</text>
+      <text x="772" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1E605B">→</text>
+
+      <rect x="786" width="88" height="32" rx="6" fill="#FFFDF9" stroke="#B7D4CE"/>
+      <text x="830" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Output</text>
+    </g>
+  </g>
+</svg>

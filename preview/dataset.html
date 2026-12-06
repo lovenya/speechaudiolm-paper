@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="TTAS Dataset construction, G-Eval cleaning thresholds, direction-specific clean splits with zero clip overlap, and interactive audio pair inspection.">
+  <meta name="description" content="How the TTAS dataset was built, filtered per direction, and split with zero clip overlap.">
   <title>Dataset · SpeechAudioLM</title>
-  <link rel="stylesheet" href="style.css?v=20261206p1">
+  <link rel="stylesheet" href="style.css?v=20261206p2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="preview-banner">
-    <span><strong>Redesign Preview</strong> — Dataset deep-dive</span>
-    <a href="../dataset.html">← View original dataset page</a>
+    <span><strong>Redesign Preview v2</strong> — Dataset deep-dive</span>
+    <a href="../dataset.html">← Back to original dataset page</a>
   </div>
 
   <header class="site-header">
@@ -22,94 +22,108 @@
       <a href="dataset.html" aria-current="page">Dataset</a>
       <a href="geval.html">G-Eval Audio</a>
       <a href="model.html">Models &amp; Results</a>
-      <a class="nav-cta" href="examples.html">Clustered Examples</a>
+      <a class="nav-cta" href="examples.html">Listen to Examples</a>
     </nav>
   </header>
 
   <main id="main">
-    <div class="container">
-      <header class="page-hero">
-        <p class="eyebrow">01 / Dataset · TTAS (Clean-v2)</p>
-        <h1>How paired audio &amp; speech are built and verified.</h1>
-        <p class="lead">Every pair links an environmental soundscape from AudioCaps with a situated spoken utterance created for that scene — then filtered independently per direction and split with zero clip overlap.</p>
-      </header>
+    <header class="page-hero">
+      <div class="container">
+        <span class="chapter-badge ochre">Chapter 1 · Dataset (TTAS Clean-v2)</span>
+        <h1>Building paired scenes and speech without data leakage.</h1>
+        <p class="lead">Every item in our dataset links a real AudioCaps soundscape with a spoken line written and voiced for that moment. Here is how we generated the pairs, filtered out weak ones, and guaranteed zero clip overlap across splits.</p>
+      </div>
+    </header>
 
-      <nav class="page-jumps" aria-label="On this page">
-        <a href="#pipeline">Generation pipeline</a>
-        <a href="#filtering">Cleaning criteria</a>
-        <a href="#splits">Splits &amp; zero overlap</a>
-        <a href="#pair-inspector">Inspect dataset pairs</a>
-      </nav>
+    <div class="page-jumps-bar">
+      <div class="container">
+        <nav class="page-jumps" aria-label="On this page">
+          <a href="#pipeline">1 · Generation pipeline</a>
+          <a href="#filtering">2 · Cleaning rules</a>
+          <a href="#splits">3 · Splits &amp; zero overlap</a>
+          <a href="#pair-inspector">4 · Listen to pairs</a>
+        </nav>
+      </div>
+    </div>
 
-      <!-- PIPELINE -->
-      <section class="story-band" id="pipeline">
-        <span class="eyebrow">Step-by-step construction</span>
-        <h2>From environmental clips to paired situated speech</h2>
-        <p class="muted" style="max-width:780px">Large-scale paired datasets of realistic environmental audio and contextually matching speech do not exist off the shelf. We synthesize situated utterances anchored to AudioCaps scenes and filter aggressively using an audio-native judge.</p>
+    <!-- PIPELINE -->
+    <section class="band band-ivory" id="pipeline">
+      <div class="container">
+        <span class="chapter-badge">Step by step</span>
+        <h2>How each audio–speech pair is created</h2>
+        <p class="muted" style="max-width:780px">Real-world recordings that isolate clean speech on one track and a matching environmental scene on another are rare. We build TTAS in four straightforward stages starting from AudioCaps.</p>
+
+        <div class="illustration-frame">
+          <img src="art/dataset-story.svg" width="960" height="215" alt="Four-step pipeline from AudioCaps to cleaned disjoint splits">
+        </div>
 
         <ol class="pipeline">
           <li>
             <span class="step-num">1</span>
-            <h3>Source Scenes</h3>
-            <p>Start from <strong>AudioCaps</strong> training recordings, their human-written environmental captions, and clip durations.</p>
+            <h3>Start with AudioCaps</h3>
+            <p>Take real environmental clips along with their human captions and clip durations.</p>
           </li>
           <li>
             <span class="step-num">2</span>
-            <h3>Situated Utterance &amp; Rationale</h3>
-            <p><strong>Qwen3-32B</strong> proposes a concise, contextually plausible spoken line fitting the scene, speaker emotion/gender, and a pairing rationale.</p>
+            <h3>Write a fitting line</h3>
+            <p><strong>Qwen3-32B</strong> proposes a short, natural thing someone might say in that scene, plus a speaker mood and a brief note explaining the link.</p>
           </li>
           <li>
             <span class="step-num">3</span>
-            <h3>Expressive Speech Synthesis</h3>
-            <p><strong>XTTS-v2</strong> synthesizes the spoken utterance waveform using diverse speaker voices and matching delivery.</p>
+            <h3>Synthesize the voice</h3>
+            <p><strong>XTTS-v2</strong> voices the utterance using varied male and female speakers with expressive delivery.</p>
           </li>
           <li>
             <span class="step-num">4</span>
-            <h3>Audio-Native Filtering</h3>
-            <p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> listens to each audio–speech pair with G-Eval Audio and removes weak or mismatched pairs per direction.</p>
+            <h3>Clean by listening</h3>
+            <p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> listens directly to the paired recordings and discards mismatched or noisy examples.</p>
           </li>
         </ol>
 
         <details class="clean-detail">
-          <summary>What is the saved “pairing rationale”?</summary>
+          <summary>What is the “pairing rationale” shown in the dataset?</summary>
           <div>
-            <p style="margin:0">The pairing rationale is metadata produced by Qwen3-32B during pair creation recording the intended situational link between the AudioCaps caption and the generated utterance. It helps human readers understand why a pair exists, and is <strong>never</strong> provided to the models at inference or to the G-Eval Audio judge.</p>
+            <p style="margin:0">When Qwen3-32B creates a spoken line, it also writes down why that line fits the scene. We keep this note as helpful metadata for human readers, but neither our models nor the G-Eval Audio judge ever see it.</p>
           </div>
         </details>
-      </section>
+      </div>
+    </section>
 
-      <!-- FILTERING -->
-      <section class="story-band" id="filtering">
-        <span class="eyebrow">Quality control</span>
-        <h2>Direction-specific cleaning thresholds</h2>
-        <p class="muted" style="max-width:780px">A pair that makes sense in one direction does not always work equally well in reverse (for example, a generic utterance may fit a specific scene in A2S, while leaving the reverse S2A scene under-specified). We therefore judge and filter <strong>Audio → Speech</strong> and <strong>Speech → Audio</strong> independently.</p>
+    <!-- FILTERING -->
+    <section class="band band-sand" id="filtering">
+      <div class="container">
+        <span class="chapter-badge teal">Quality control</span>
+        <h2>Why we filter both directions independently</h2>
+        <p class="muted" style="max-width:780px">A pair that works in one direction does not always work in reverse. A short remark like “Wait a second!” might be plausible during a siren (Audio → Speech), but hearing only “Wait a second!” gives a Speech → Audio model very little clue to synthesize a siren. So we score and filter each direction on its own, dropping any pair that hits these cutoffs:</p>
 
         <div class="stat-strip" style="grid-template-columns:repeat(3,minmax(0,1fr))">
           <div class="stat-box">
             <span class="stat-num">≤ 3.0</span>
-            <span class="stat-label">Weighted G-Eval cutoff</span>
-            <span class="stat-sub">Pairs scoring 3 or lower overall are removed</span>
+            <span class="stat-label">Overall G-Eval cutoff</span>
+            <span class="stat-sub">Weighted score of 3 or lower is dropped</span>
           </div>
           <div class="stat-box">
             <span class="stat-num">≤ 2</span>
             <span class="stat-label">Scenario Plausibility (SP)</span>
-            <span class="stat-sub">Pairs with weak situational fit are removed</span>
+            <span class="stat-sub">Weak or forced situational matches are dropped</span>
           </div>
           <div class="stat-box">
             <span class="stat-num">= 1</span>
-            <span class="stat-label">Target Modality Success (MS)</span>
-            <span class="stat-sub">Failed or corrupted target recordings are dropped</span>
+            <span class="stat-label">Target Modality (MS)</span>
+            <span class="stat-sub">Corrupted or failed audio clips are dropped</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- SPLITS & ZERO OVERLAP -->
-      <section class="story-band" id="splits">
+    <!-- SPLITS & ZERO OVERLAP -->
+    <section class="band band-ivory" id="splits">
+      <div class="container">
         <div class="band-header" style="margin-bottom:18px">
           <div>
-            <span class="eyebrow">Clean-v2 manifests</span>
-            <h2>Split sizes &amp; zero clip overlap</h2>
-            <p class="muted">After direction-specific filtering, each task is partitioned into approximately <strong>80% train / 10% validation / 10% test</strong>. Every clip ID appears in at most one split — guaranteeing zero data leakage between training and evaluation.</p>
+            <span class="chapter-badge">Clean-v2 manifests</span>
+            <h2>Splits and zero clip overlap</h2>
+            <p class="muted">After filtering, each direction is split into roughly <strong>80% train, 10% validation, and 10% test</strong>. Every clip ID belongs to strictly one split, so test scenes never leak into training or model selection.</p>
           </div>
           <span class="overlap-badge">✓ Verified: 0 train / val / test overlap</span>
         </div>
@@ -150,15 +164,15 @@
 
         <div class="table-wrap" style="margin-top:20px">
           <table>
-            <caption class="sr-only">Direction-specific clean-v2 split counts and overlap audit</caption>
+            <caption class="sr-only">Direction-specific clean-v2 split counts and overlap check</caption>
             <thead>
               <tr>
-                <th scope="col">Direction</th>
+                <th scope="col">Task</th>
                 <th scope="col">Train</th>
                 <th scope="col">Validation</th>
                 <th scope="col">Test</th>
-                <th scope="col">Total Clean Pairs</th>
-                <th scope="col">Split Overlap</th>
+                <th scope="col">Total</th>
+                <th scope="col">Clip Overlap</th>
               </tr>
             </thead>
             <tbody>
@@ -182,38 +196,40 @@
           </table>
         </div>
 
-        <p class="small-note"><strong>Why do A2S and S2A totals differ?</strong> Because S2A filtering removes pairs where a spoken line alone does not clearly constrain the target environmental soundscape, whereas A2S retains scenes where a concise spoken reaction is still plausible. Headline paper metrics are computed on the <strong>full</strong> direction-specific test splits (2,197 A2S and 1,878 S2A); the 100-clip listening bundle is drawn from test IDs common to both test sets (50 female / 50 male reference speakers, diverse emotions, seed <code>20260917</code>).</p>
-      </section>
+        <p class="small-note">All headline numbers in the paper are computed over the complete test splits above (2,197 A2S and 1,878 S2A). For listening inspection on this website, we keep a consistent 100-clip subset drawn from IDs present in both test splits (50 female and 50 male reference voices, varied emotions, seed <code>20260917</code>).</p>
+      </div>
+    </section>
 
-      <!-- INTERACTIVE PAIR INSPECTOR -->
-      <section class="story-band" id="pair-inspector">
+    <!-- INTERACTIVE PAIR INSPECTOR -->
+    <section class="band band-sage" id="pair-inspector">
+      <div class="container">
         <div class="band-header">
           <div>
-            <span class="eyebrow">Listen to the dataset</span>
-            <h2>Inspect paired scenes and utterances</h2>
-            <p class="muted">Remember: the paired reference is <em>one</em> plausible target for the situation — models can generate completely different, equally valid utterances or soundscapes.</p>
+            <span class="chapter-badge ochre">Hear the data</span>
+            <h2>Listen to paired scenes and utterances</h2>
+            <p class="muted">Pick any scene below to hear the AudioCaps clip next to its paired speech recording and read the note explaining how they connect.</p>
           </div>
-          <a class="btn" href="examples.html?cluster=all">Open all 100 test pairs →</a>
+          <a class="btn" href="examples.html?cluster=all">Browse all 100 test pairs →</a>
         </div>
 
         <div id="dataset-pair-browser">
-          <p class="muted">Loading interactive dataset pairs…</p>
+          <p class="muted">Loading dataset pairs…</p>
         </div>
 
         <div class="btn-row" style="margin-top:28px">
-          <a class="btn primary" href="geval.html">Next: Understand G-Eval Audio →</a>
+          <a class="btn primary" href="geval.html">Next chapter: G-Eval Audio →</a>
           <a class="btn" href="index.html">← Back to story overview</a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <span>SpeechAudioLM · TTAS Clean-v2 Dataset</span>
-    <span>Redesign preview · <a href="../dataset.html">Original dataset page</a></span>
+    <span>Redesign preview v2 · <a href="../dataset.html">Original dataset page</a></span>
   </footer>
 
   <script src="../site-data.js?v=20261206b"></script>
-  <script src="app.js?v=20261206p1"></script>
+  <script src="app.js?v=20261206p2"></script>
 </body>
 </html>

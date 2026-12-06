@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Contextual Audio–Speech Co-Synthesis (SpeechAudioLM): bidirectional dataset, G-Eval Audio protocol, end-to-end vs cascaded models, and clustered listening examples.">
+  <meta name="description" content="SpeechAudioLM: generating natural speech from everyday sounds, and soundscapes from speech, directly in audio without going through text.">
   <title>SpeechAudioLM · Contextual Audio–Speech Co-Synthesis</title>
-  <link rel="stylesheet" href="style.css?v=20261206p1">
+  <link rel="stylesheet" href="style.css?v=20261206p2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="preview-banner">
-    <span><strong>Redesign Preview</strong> — Narrative story layout + clustered examples</span>
-    <a href="../index.html">← Back to current site</a>
+    <span><strong>Redesign Preview v2</strong> — Warm editorial theme, illustrated task &amp; clustered listening</span>
+    <a href="../index.html">← Back to original site</a>
   </div>
 
   <header class="site-header">
@@ -22,58 +22,63 @@
       <a href="dataset.html">Dataset</a>
       <a href="geval.html">G-Eval Audio</a>
       <a href="model.html">Models &amp; Results</a>
-      <a class="nav-cta" href="examples.html">Clustered Examples</a>
+      <a class="nav-cta" href="examples.html">Listen to Examples</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO: BIDIRECTIONAL TASK -->
+    <!-- HERO (Warm Linen) -->
     <section class="hero">
       <div class="container">
-        <p class="eyebrow">Bidirectional Audio–Speech Generation</p>
-        <h1>Contextual Audio–Speech Co-Synthesis</h1>
-        <p class="lead">One bidirectional problem: given an environmental soundscape, speak a plausible situated utterance — or given situated speech, synthesize the acoustic scene around it.</p>
+        <span class="chapter-badge">Paper Companion · Listen &amp; Explore</span>
+        <h1>Sounds shape what we say.<br>Voices hint at where we are.</h1>
+        <p class="lead">When rain starts pouring outside or a glass shatters on the floor, you can easily guess what someone nearby might say. Flip it around: when someone whispers that they are trying to sleep, you immediately picture the quiet room around them. In this paper, we model both directions directly in audio, without turning sound into text first.</p>
 
         <div id="hero-task-pairs" class="pair-grid" aria-live="polite">
-          <p class="muted">Loading paired audio demonstrations…</p>
+          <p class="muted">Loading illustrated examples…</p>
         </div>
 
         <div class="btn-row">
-          <a class="btn primary" href="examples.html">Explore clustered examples →</a>
-          <a class="btn" href="model.html#results">Full-test results</a>
-          <a class="btn" href="https://github.com/lovenya/SALM-model" target="_blank" rel="noopener">Model code ↗</a>
-          <a class="btn" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">Evaluation suite ↗</a>
+          <a class="btn primary" href="examples.html">Browse clustered examples →</a>
+          <a class="btn" href="model.html#results">Jump to full results</a>
+          <a class="btn" href="https://github.com/lovenya/SALM-model" target="_blank" rel="noopener">Training &amp; Model Code ↗</a>
+          <a class="btn" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">G-Eval &amp; Metrics Code ↗</a>
         </div>
 
         <div class="hero-meta">
           <p class="hero-authors">Lovenya Jain · Pooneh Mousavi · Yingzhi Wang · Mirco Ravanelli · Cem Subakan</p>
-          <div class="hero-links">
-            <a href="mailto:lovenya2002@gmail.com">lovenya2002@gmail.com</a>
-          </div>
+          <a href="mailto:lovenya2002@gmail.com">lovenya2002@gmail.com</a>
         </div>
       </div>
     </section>
 
-    <div class="container">
-      <nav class="story-rail" aria-label="Walk through the paper">
-        <span class="rail-label">Walk through the story</span>
-        <a href="#story-dataset">01 · Dataset</a>
-        <a href="#story-geval">02 · G-Eval Audio</a>
-        <a href="#story-models">03 · Models &amp; Results</a>
-        <a href="#story-examples">04 · Clustered Examples</a>
-      </nav>
+    <!-- Chapter guide strip -->
+    <div class="story-strip">
+      <div class="container">
+        <nav class="story-rail" aria-label="Read the story in four steps">
+          <span class="rail-label">Follow the paper</span>
+          <a href="#story-dataset">1 · The Dataset</a>
+          <a href="#story-geval">2 · How We Evaluate</a>
+          <a href="#story-models">3 · The Models</a>
+          <a href="#story-examples">4 · Good &amp; Bad Examples</a>
+        </nav>
+      </div>
     </div>
 
-    <!-- ACT 1: DATASET -->
-    <section class="story-band" id="story-dataset">
+    <!-- CHAPTER 1: DATASET (Warm Ivory) -->
+    <section class="band band-ivory" id="story-dataset">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="eyebrow">01 / The Dataset · TTAS</span>
-            <h2>Two recordings, one plausible situation.</h2>
-            <p class="muted">Starting from AudioCaps environmental clips, we synthesize contextually grounded spoken utterances with Qwen3-32B + XTTS-v2 and clean each direction independently with G-Eval Audio — ensuring zero clip overlap across train, validation, and test splits.</p>
+            <span class="chapter-badge ochre">Chapter 1 · The Dataset</span>
+            <h2>Where do paired scenes and utterances come from?</h2>
+            <p class="muted">There is no off-the-shelf dataset pairing everyday soundscapes with natural spoken reactions. So we started from AudioCaps recordings, used Qwen3-32B to write a short fitting line for each scene, voiced it with XTTS-v2, and cleaned both directions separately so weak pairs get dropped and train, validation, and test clips never overlap.</p>
           </div>
           <a class="btn primary" href="dataset.html">Inspect dataset &amp; splits →</a>
+        </div>
+
+        <div class="illustration-frame">
+          <img src="art/dataset-story.svg" width="960" height="215" alt="Four-step TTAS dataset pipeline from AudioCaps to clean disjoint splits">
         </div>
 
         <div class="stat-strip">
@@ -89,188 +94,173 @@
           </div>
           <div class="stat-box">
             <span class="stat-num">0</span>
-            <span class="stat-label">Clip overlap across splits</span>
-            <span class="stat-sub">Verified disjoint train / val / test</span>
+            <span class="stat-label">Overlapping clips</span>
+            <span class="stat-sub">Train, val &amp; test are strictly disjoint</span>
           </div>
           <div class="stat-box">
             <span class="stat-num">100</span>
-            <span class="stat-label">Shared listening test IDs</span>
-            <span class="stat-sub">50 female · 50 male · 7 WAVs each</span>
+            <span class="stat-label">Shared listening clips</span>
+            <span class="stat-sub">50 female · 50 male · 7 recordings each</span>
           </div>
         </div>
 
-        <div id="home-dataset-sample" class="stage-card" style="margin-top:20px">
-          <p class="muted">Loading dataset pair…</p>
+        <div id="home-dataset-sample" class="paper-card" style="margin-top:20px">
+          <p class="muted">Loading a sample pair…</p>
         </div>
 
         <div class="btn-row">
           <a class="btn" href="dataset.html#pipeline">How we generated it</a>
-          <a class="btn" href="dataset.html#splits">Splits &amp; zero-overlap verification</a>
-          <a class="btn" href="dataset.html#pair-inspector">Listen to more dataset pairs</a>
+          <a class="btn" href="dataset.html#splits">Splits &amp; zero-overlap proof</a>
+          <a class="btn" href="dataset.html#pair-inspector">Hear more dataset pairs</a>
         </div>
       </div>
     </section>
 
-    <!-- ACT 2: G-EVAL AUDIO -->
-    <section class="story-band tinted" id="story-geval">
+    <!-- CHAPTER 2: G-EVAL AUDIO (Deep Warm Charcoal Band — bold visual boundary!) -->
+    <section class="band band-dark" id="story-geval">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="eyebrow">02 / Evaluation · G-Eval Audio</span>
-            <h2>Two core questions behind every judgment.</h2>
-            <p class="muted">Because many different utterances or soundscapes can validly match the same input, reference-matching metrics alone are insufficient. G-Eval Audio uses an audio-native judge (<strong>Qwen3-Omni-30B-A3B-Instruct</strong>) listening directly to raw waveforms — without captions or transcripts — to score five criteria organized into two major pillars.</p>
+            <span class="chapter-badge">Chapter 2 · G-Eval Audio</span>
+            <h2>How do you score an answer when many answers are valid?</h2>
+            <p class="muted">If a bus honks, one person might yell “Watch out!” and another might say “Hold on, let me cross.” Comparing generated speech word-for-word against a single reference breaks down. Instead, we ask an audio-native judge (<strong>Qwen3-Omni-30B-A3B-Instruct</strong>) to listen directly to the raw audio and answer two core questions.</p>
           </div>
-          <a class="btn primary" href="geval.html">Explore G-Eval &amp; scores →</a>
+          <a class="btn primary" href="geval.html">Explore G-Eval scores &amp; prompts →</a>
+        </div>
+
+        <div class="illustration-frame">
+          <img src="art/geval-pillars.svg" width="960" height="220" alt="Audio-native judge listening directly to raw audio across two pillars: Output Quality and Input-Output Alignment">
         </div>
 
         <div class="pillars-grid">
           <article class="pillar-card quality">
             <div class="pillar-head">
-              <span class="eyebrow teal" style="margin:0">Pillar 1 · Output Quality</span>
+              <span class="dir-pill s2a">Pillar 1 · Output Quality</span>
               <span class="scope-chip">2 criteria</span>
             </div>
-            <p class="pillar-question">Is the generated recording actually good on its own?</p>
+            <p class="pillar-question">Does the output sound good on its own?</p>
             <ul class="pillar-list">
               <li>
                 <strong><span class="crit-code">MS</span> Target Modality Success</strong>
-                <p>Did the model produce usable speech (A2S) or environmental audio (S2A) in the requested modality?</p>
+                <p>Did the model actually produce usable speech (A2S) or environmental audio (S2A)?</p>
               </li>
               <li>
                 <strong><span class="crit-code">PQ</span> Perceptual Audio Quality</strong>
-                <p>Does the recording sound natural, clear, and free of severe distortion or vocoder artifacts? <em>(Output only.)</em></p>
+                <p>Is the recording clean, natural, and free of harsh artifacts? Scored on the output alone.</p>
               </li>
             </ul>
           </article>
 
           <article class="pillar-card alignment">
             <div class="pillar-head">
-              <span class="eyebrow" style="margin:0">Pillar 2 · Input–Output Alignment</span>
-              <span class="scope-chip">3 criteria · Input + Output</span>
+              <span class="dir-pill">Pillar 2 · Input–Output Alignment</span>
+              <span class="scope-chip">3 criteria · hears both clips</span>
             </div>
-            <p class="pillar-question">Do the input and output belong to one plausible situation?</p>
+            <p class="pillar-question">Do the input and output actually belong together?</p>
             <ul class="pillar-list">
               <li>
                 <strong><span class="crit-code">SP</span> Scenario Plausibility</strong>
-                <p>Do the two independently heard recordings fit one believable, grounded real-world scene?</p>
+                <p>Could these two recordings realistically happen in the same moment?</p>
               </li>
               <li>
                 <strong><span class="crit-code">CD</span> Controlled Detail</strong>
-                <p>Is the output specific enough to be grounded, without hallucinating unsupported details?</p>
+                <p>Is the output grounded and specific without making up unsupported details?</p>
               </li>
               <li>
-                <strong><span class="crit-code">EF / AF</span> Expressive Delivery (A2S) / Contextual Acoustic Fit (S2A)</strong>
-                <p>Do voice emotion &amp; pacing (A2S) or soundscape mood, timing &amp; intensity (S2A) match the input?</p>
+                <strong><span class="crit-code">EF / AF</span> Expressive Delivery (A2S) / Acoustic Fit (S2A)</strong>
+                <p>Does the speaker’s tone and pace, or the soundscape’s mood and timing, match the situation?</p>
               </li>
             </ul>
           </article>
         </div>
 
-        <h3 style="margin-top:32px;margin-bottom:6px">Sanity check: does the judge actually listen to the pairing?</h3>
-        <p class="muted" style="max-width:760px">When real ground-truth recordings are paired with a <em>mismatched</em> input, cross-modal alignment scores drop sharply (by up to <strong>−2.03</strong> points), while output-only Perceptual Quality remains steady.</p>
+        <h3 style="margin-top:34px;margin-bottom:6px;color:var(--dark-ink)">Quick sanity check: does the judge actually notice a wrong pairing?</h3>
+        <p class="muted" style="max-width:760px">We tested this by swapping real recordings with mismatched inputs. Every alignment score drops sharply (up to <strong>−2.03 points</strong>), while output-only Perceptual Quality stays steady because the audio itself didn’t change.</p>
         <div id="home-mismatch-preview"></div>
 
         <div class="btn-row">
-          <a class="btn primary" href="geval.html#prompts">View the prompts &amp; rubrics</a>
-          <a class="btn" href="geval.html#scores">Full criterion score tables</a>
-          <a class="btn" href="geval.html#high-low">Hear high vs. low-scoring samples</a>
+          <a class="btn primary" href="geval.html#prompts">Read the exact prompts</a>
+          <a class="btn" href="geval.html#scores">See full criterion scores</a>
+          <a class="btn" href="geval.html#high-low">Hear high &amp; low scores per criterion</a>
         </div>
       </div>
     </section>
 
-    <!-- ACT 3: MODELS -->
-    <section class="story-band" id="story-models">
+    <!-- CHAPTER 3: MODELS & RESULTS (Warm Sand Band) -->
+    <section class="band band-sand" id="story-models">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="eyebrow">03 / Models &amp; Results</span>
-            <h2>Direct end-to-end vs. text-mediated cascades.</h2>
-            <p class="muted">We compare our direct latent-diffusion models (<strong>SpeechAudioLM</strong>) against strong multi-stage cascades that route through a 70B LLM text bottleneck — testing whether waveform-to-waveform conditioning preserves acoustic context without transcription.</p>
+            <span class="chapter-badge teal">Chapter 3 · The Models</span>
+            <h2>Direct audio-to-audio vs. routing through a 70B LLM</h2>
+            <p class="muted">We compare our direct end-to-end models (<strong>SpeechAudioLM</strong>, built on AudioLDM latent diffusion) against strong multi-stage cascades that transcribe or caption first, reason with Llama 3.3 70B, and then synthesize audio.</p>
           </div>
           <a class="btn primary" href="model.html">Inspect architecture &amp; training →</a>
         </div>
 
+        <div class="illustration-frame">
+          <img src="art/e2e-vs-cascade.svg" width="960" height="220" alt="Side by side diagram comparing direct SpeechAudioLM against a 70B text-mediated cascade">
+        </div>
+
         <div class="compare-two">
           <article class="paradigm-card e2e">
-            <span class="eyebrow" style="margin-bottom:6px">End-to-End Direct · SpeechAudioLM</span>
-            <h3>Condition latent diffusion directly on audio</h3>
-            <p class="muted" style="margin-bottom:8px">No ASR transcript or LLM rewrite in the loop. Both directions build on an AudioLDM-S latent-diffusion backbone.</p>
+            <span class="dir-pill" style="width:fit-content;margin-bottom:8px">Direct End-to-End · SpeechAudioLM</span>
+            <h3>Stay in audio from start to finish</h3>
+            <p class="muted" style="margin-bottom:6px">No transcription and no text LLM. Both directions train a lightweight conditioner and fine-tune an AudioLDM-S denoiser.</p>
 
             <div class="sub-path">
               <h4>Speech → Audio (217.32M learned params)</h4>
-              <div class="flow-chips">
-                <span class="flow-chip">Whisper-v3 enc.</span><span class="flow-arrow">→</span>
-                <span class="flow-chip learned">Transformer Cond.</span><span class="flow-arrow">→</span>
-                <span class="flow-chip learned">AudioLDM U-Net</span><span class="flow-arrow">→</span>
-                <span class="flow-chip">Audio</span>
-              </div>
-              <p class="small-note" style="margin:0"><strong>Beats the 70B cascade</strong> on G-Eval Audio (<strong>4.287 vs 4.153</strong>) and FAD (<strong>1.581 vs 7.318</strong>).</p>
+              <p class="small-note" style="margin:0">Uses frozen Whisper encoder features directly, keeping vocal tone and emotion intact. <strong>Outperforms the 70B cascade</strong> on G-Eval (<strong>4.287 vs 4.153</strong>) and FAD (<strong>1.581 vs 7.318</strong>).</p>
             </div>
 
             <div class="sub-path">
               <h4>Audio → Speech · E2E base &amp; E2E hier. (245.0M learned params)</h4>
-              <div class="flow-chips">
-                <span class="flow-chip">CLAP enc.</span><span class="flow-arrow">→</span>
-                <span class="flow-chip learned">Acoustic Content LM</span><span class="flow-arrow">→</span>
-                <span class="flow-chip learned">AudioLDM U-Net</span><span class="flow-arrow">→</span>
-                <span class="flow-chip">Speech</span>
-              </div>
-              <p class="small-note" style="margin:0">Predicts discrete acoustic codes (K=2048) &amp; durations directly from scene frames; <strong>E2E hier.</strong> adds a coarse-to-fine prefix (<strong>3.998 vs 3.855</strong> G-Eval).</p>
+              <p class="small-note" style="margin:0">A small Content LM predicts discrete acoustic speech units (K=2048) directly from CLAP scene features. Adding a coarse-to-fine prefix (<strong>E2E hier.</strong>) lifts G-Eval from <strong>3.855 to 3.998</strong>.</p>
             </div>
           </article>
 
           <article class="paradigm-card cascade">
-            <span class="eyebrow teal" style="margin-bottom:6px">Cascaded Baselines · Text Bottleneck</span>
-            <h3>Transcribe or caption → 70B LLM → synthesize</h3>
-            <p class="muted" style="margin-bottom:8px">Combines specialized pretrained perception, a 70B text reasoning LLM, and dedicated neural generation models.</p>
+            <span class="dir-pill s2a" style="width:fit-content;margin-bottom:8px">Text Cascade · Strong Baseline</span>
+            <h3>Perceive → reason in text → synthesize</h3>
+            <p class="muted" style="margin-bottom:6px">Chains three specialized pretrained models together with Llama 3.3 70B Instruct acting as the text bridge.</p>
 
             <div class="sub-path">
               <h4>Audio → Speech Cascade</h4>
-              <div class="flow-chips">
-                <span class="flow-chip">AF-Next (AF3)</span><span class="flow-arrow">→</span>
-                <span class="flow-chip">Llama 3.3 70B</span><span class="flow-arrow">→</span>
-                <span class="flow-chip">CosyVoice 3</span>
-              </div>
-              <p class="small-note" style="margin:0">Strongest A2S speech naturalness &amp; G-Eval (<strong>4.730</strong>) thanks to a 70B LLM + dedicated TTS, at much higher parameter/stage cost.</p>
+              <p class="small-note" style="margin:0"><strong>AF-Next (AF3) → Llama 3.3 70B → CosyVoice 3</strong>. Leads on A2S speech fluency and G-Eval (<strong>4.730</strong>), showing how much a 70B LLM + dedicated TTS helps when generating speech.</p>
             </div>
 
             <div class="sub-path">
               <h4>Speech → Audio Cascade</h4>
-              <div class="flow-chips">
-                <span class="flow-chip">Whisper-v3</span><span class="flow-arrow">→</span>
-                <span class="flow-chip">Llama 3.3 70B</span><span class="flow-arrow">→</span>
-                <span class="flow-chip">Audio-Omni</span>
-              </div>
-              <p class="small-note" style="margin:0">Loses paralinguistic cues (emotion, urgency, whispers) at the text bottleneck — scoring lower than direct SpeechAudioLM on G-Eval, FAD, and KAD.</p>
+              <p class="small-note" style="margin:0"><strong>Whisper-v3 → Llama 3.3 70B → Audio-Omni</strong>. Turning speech into plain text drops paralinguistic cues (whispers, urgency, tone), leaving it behind direct SpeechAudioLM.</p>
             </div>
           </article>
         </div>
 
-        <div class="pair-grid" style="margin-top:28px">
+        <div class="pair-grid" style="margin-top:26px">
           <div>
-            <h3>Speech → Audio · Full Test (1,878 pairs)</h3>
+            <h3>Speech → Audio · Full Test (1,878 clips)</h3>
             <div id="home-results-s2a"></div>
           </div>
           <div>
-            <h3>Audio → Speech · Full Test (2,197 pairs)</h3>
+            <h3>Audio → Speech · Full Test (2,197 clips)</h3>
             <div id="home-results-a2s"></div>
           </div>
         </div>
 
         <div class="btn-row">
-          <a class="btn primary" href="model.html">View vector architecture diagrams</a>
-          <a class="btn" href="model.html#training">Staged training &amp; hyperparameters</a>
+          <a class="btn primary" href="model.html">See full diagrams &amp; training settings</a>
         </div>
       </div>
     </section>
 
-    <!-- ACT 4: CLUSTERED EXAMPLES -->
-    <section class="story-band tinted" id="story-examples">
+    <!-- CHAPTER 4: CLUSTERED EXAMPLES (Quiet Warm Sage Band) -->
+    <section class="band band-sage" id="story-examples">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="eyebrow">04 / Clustered Listening Showcase</span>
-            <h2>Organized by behavior — strengths, contrasts, and real failures.</h2>
-            <p class="muted">Instead of sifting through 100 unorganized examples, jump straight into curated behavioral clusters: bidirectional wins, direction-specific highlights, hierarchical-vs-flat contrasts, and low-scoring failures across both G-Eval and objective metrics (UTMOS / DNSMOS). All 100 test pairs remain searchable too.</p>
+            <span class="chapter-badge ochre">Chapter 4 · Listen for Yourself</span>
+            <h2>Clustered examples: what works, what differs, and what fails</h2>
+            <p class="muted">A hundred unorganized clips are hard to judge. We grouped standout examples into clear clusters so you can hear bidirectional wins, where direct S2A beats the 70B cascade, where hierarchical planning helps, and honest failure cases across G-Eval, UTMOS, and DNSMOS. You can still browse all 100 clips too.</p>
           </div>
           <a class="btn primary" href="examples.html">Open clustered explorer →</a>
         </div>
@@ -278,7 +268,7 @@
         <div id="home-cluster-grid" class="cluster-grid"></div>
 
         <div class="btn-row">
-          <a class="btn" href="examples.html?cluster=all">Browse all 100 shared test pairs →</a>
+          <a class="btn" href="examples.html?cluster=all">Or search all 100 test clips →</a>
         </div>
       </div>
     </section>
@@ -295,10 +285,10 @@
 
   <footer class="site-footer">
     <span>SpeechAudioLM · Contextual Audio–Speech Co-Synthesis</span>
-    <span>Redesign preview · <a href="../index.html">Return to original layout</a></span>
+    <span>Redesign preview v2 · <a href="../index.html">Return to original site</a></span>
   </footer>
 
   <script src="../site-data.js?v=20261206b"></script>
-  <script src="app.js?v=20261206p1"></script>
+  <script src="app.js?v=20261206p2"></script>
 </body>
 </html>
