@@ -79,10 +79,10 @@
       tagline: 'Where SALM-S2A beats the 70B text cascade',
       description: 'Cases where conditioning straight on speech audio preserves tone, urgency, and atmosphere that get lost when a cascade turns speech into plain text first.',
       items: [
-        { id: '4eRNFP10zjk', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Fly buzzing while someone tries to play piano.' },
+        { id: 'EyiYrffEcac', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Frustrated speaker trying to sleep over snoring.' },
         { id: 'hdPITacP_pg', note: 'SALM-S2A 5.00 vs Cascade 1.20 (+3.80). Quiet voice trying to sleep beside a ticking clock.' },
         { id: 'ZU23IexLPSk', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Freshening up indoors before heading downstairs.' },
-        { id: 'EyiYrffEcac', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Frustrated speaker trying to sleep over snoring.' },
+        { id: '4eRNFP10zjk', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Fly buzzing while someone tries to play piano.' },
         { id: 'uTOrHGJQfqQ', note: 'SALM-S2A 3.80 vs Cascade 1.60 (+2.20). Parent gently soothing a coughing baby.' },
         { id: 'HFJOa3zkozI', note: 'SALM-S2A 4.20 vs Cascade 1.80 (+2.40). Waiting impatiently beside a ticking machine.' },
         { id: 'audddexOQXE', note: 'SALM-S2A 4.20 vs Cascade 2.20 (+2.00). Casual kitchen chatter near boiling soup.' },
@@ -262,9 +262,9 @@
   // ==================== 1. HOMEPAGE STORY ====================
   const heroPairs = $('#hero-task-pairs');
   if (heroPairs) {
-    // Use crisp train-horn clip (Fdb3UCmDXI4, 5.00/5 A2S) and lively buzzing-fly/piano clip (4eRNFP10zjk, 5.00 vs 2.20 S2A)
+    // Use crisp train-horn clip (Fdb3UCmDXI4, 5.00/5 A2S) and loud-snoring clip (EyiYrffEcac, 5.00 vs 2.20 S2A)
     const sTrain = data.samples.find(s => s.sample_id === 'Fdb3UCmDXI4') || data.samples[0];
-    const sFly = data.samples.find(s => s.sample_id === '4eRNFP10zjk') || data.samples[1] || data.samples[0];
+    const sSnore = data.samples.find(s => s.sample_id === 'EyiYrffEcac') || data.samples[1] || data.samples[0];
 
     heroPairs.innerHTML = `
       <article class="task-card">
@@ -295,27 +295,27 @@
           <span class="small-note">Real test clip</span>
         </div>
         <div class="task-art">
-          <img src="art/hero-s2a-piano-fly.svg?v=20261206p3" width="560" height="210" alt="Speaker annoyed by a fly while playing piano, generating buzzing fly and piano room audio">
+          <img src="art/hero-s2a-snoring.svg?v=20261206p5" width="560" height="210" alt="Annoyed voice asking someone to stop making noise and wake up, generating loud snoring audio">
         </div>
-        <h3 style="margin-bottom:2px">You hear someone annoyed by a fly while playing piano. What sounds fill the room?</h3>
+        <h3 style="margin-bottom:2px">Someone can’t sleep over a loud noise. What’s making the sound?</h3>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Input Speech</span><strong>“${esc(sFly.speech_text)}”</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(sFly.files.reference_speech))}"></audio>
+          <div class="audio-slot-head"><span class="slot-role">Input Speech</span><strong>“${esc(sSnore.speech_text)}”</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sSnore.files.reference_speech))}"></audio>
         </div>
-        <div class="slot-connector" aria-hidden="true">↓ generated straight from voice (keeps tone &amp; irritation)</div>
+        <div class="slot-connector" aria-hidden="true">↓ generated straight from voice (keeps tone &amp; frustration)</div>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SALM-S2A)</span><strong>SALM-Eval ${fmt2(sFly.judgments?.s2a?.ours?.score)} / 5</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(sFly.files.s2a_ours))}"></audio>
-          <p class="slot-text">SALM-S2A scores <strong>${fmt2(sFly.judgments?.s2a?.ours?.score)}</strong> here, while the 70B text cascade scores <strong>${fmt2(sFly.judgments?.s2a?.cascade?.score)}</strong>.</p>
+          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SALM-S2A)</span><strong>SALM-Eval ${fmt2(sSnore.judgments?.s2a?.ours?.score)} / 5</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sSnore.files.s2a_ours))}"></audio>
+          <p class="slot-text">SALM-S2A scores <strong>${fmt2(sSnore.judgments?.s2a?.ours?.score)}</strong> here, while the 70B text cascade scores <strong>${fmt2(sSnore.judgments?.s2a?.cascade?.score)}</strong>.</p>
         </div>
-        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sFly.sample_id)}" style="margin-top:auto">Hear SALM-S2A vs. the 70B cascade here →</a>
+        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sSnore.sample_id)}" style="margin-top:auto">Hear SALM-S2A vs. the 70B cascade here →</a>
       </article>`;
     bindExclusiveAudio(heroPairs);
   }
 
   const homeDatasetSample = $('#home-dataset-sample');
   if (homeDatasetSample) {
-    const s = data.samples.find(x => x.sample_id === 'EyiYrffEcac') || data.samples[0];
+    const s = data.samples.find(x => x.sample_id === 'yGx08kFWCSE') || data.samples[0];
     homeDatasetSample.innerHTML = `
       <div class="task-card-top" style="margin-bottom:10px">
         <strong style="font-size:15px">Listen to one real training-style pair from the test split</strong>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Speech to Audio illustration: frustrated voice generating loud snoring audio</title>
+  <desc id="d2">A person asking someone to stop making noise so they can sleep triggers realistic loud snoring audio from a cozy bedroom at night.</desc>
+  <defs>
+    <linearGradient id="mintBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF5F3"/>
+      <stop offset="100%" stop-color="#E1ECE9"/>
+    </linearGradient>
+    <linearGradient id="bedroomBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E303B"/>
+      <stop offset="100%" stop-color="#2E4B57"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="560" height="210" rx="12" fill="url(#mintBg)"/>
+
+  <!-- LEFT PANEL: Situated Speech -->
+  <g transform="translate(18, 18)">
+    <rect width="212" height="174" rx="10" fill="#FFFDF9" stroke="#CADBD6" stroke-width="1.5"/>
+    <!-- Speech bubble -->
+    <rect x="14" y="16" width="184" height="68" rx="12" fill="#E6F2F0" stroke="#B7D7D2" stroke-width="1.2"/>
+    <polygon points="56,84 68,96 76,84" fill="#E6F2F0"/>
+    <text x="24" y="39" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#173C39">“Hey, can you stop that</text>
+    <text x="24" y="56" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#173C39">noise? I can’t sleep like</text>
+    <text x="24" y="73" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#173C39">this! Come on, wake up!”</text>
+    <!-- Speaker silhouette -->
+    <circle cx="52" cy="118" r="15" fill="#1E605B"/>
+    <path d="M26,162 C26,143 38,136 52,136 C66,136 78,143 78,162 Z" fill="#327A74"/>
+    <!-- Urgent voice ripples -->
+    <path d="M78,113 Q85,118 78,123" fill="none" stroke="#1E605B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M85,108 Q95,118 85,128" fill="none" stroke="#1E605B" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M92,103 Q105,118 92,133" fill="none" stroke="#1E605B" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+    <!-- Badge -->
+    <rect x="108" y="138" width="90" height="22" rx="11" fill="#E3F1EE"/>
+    <text x="153" y="153" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#154A46">HEAR THE VOICE</text>
+  </g>
+
+  <!-- CENTER: Waveform bridge -->
+  <g transform="translate(238, 78)">
+    <line x1="0" y1="26" x2="78" y2="26" stroke="#B4CCC7" stroke-width="2" stroke-dasharray="3 4"/>
+    <g fill="#1E605B">
+      <rect x="8" y="18" width="4" height="16" rx="2"/>
+      <rect x="17" y="12" width="4" height="28" rx="2"/>
+      <rect x="26" y="8" width="4" height="36" rx="2"/>
+      <rect x="35" y="15" width="4" height="22" rx="2"/>
+      <rect x="44" y="10" width="4" height="32" rx="2"/>
+      <rect x="53" y="19" width="4" height="14" rx="2"/>
+    </g>
+    <polygon points="68,18 82,26 68,34" fill="#1E605B"/>
+    <text x="41" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#1C524E">NO TRANSCRIPT</text>
+  </g>
+
+  <!-- RIGHT PANEL: Bedroom with Loud Snoring -->
+  <g transform="translate(330, 18)">
+    <rect width="212" height="174" rx="10" fill="url(#bedroomBg)"/>
+    <!-- Window with crescent moon -->
+    <rect x="16" y="16" width="54" height="58" rx="5" fill="#16252F" stroke="#476673" stroke-width="1.5"/>
+    <path d="M40,30 A11,11 0 1,0 51,46 A8.5,8.5 0 1,1 40,30 Z" fill="#F2D28B"/>
+    <circle cx="28" cy="30" r="1.4" fill="#F5E6BF"/>
+    <circle cx="58" cy="27" r="1.2" fill="#F5E6BF"/>
+    <line x1="43" y1="16" x2="43" y2="74" stroke="#476673" stroke-width="1.2"/>
+    <line x1="16" y1="45" x2="70" y2="45" stroke="#476673" stroke-width="1.2"/>
+
+    <!-- Cozy bed & sleeper -->
+    <g transform="translate(52, 86)">
+      <!-- Headboard -->
+      <rect x="116" y="4" width="12" height="58" rx="3" fill="#6E4431"/>
+      <!-- Bed frame -->
+      <rect x="0" y="44" width="128" height="18" rx="4" fill="#5A3626"/>
+      <!-- Pillow -->
+      <rect x="86" y="24" width="30" height="16" rx="7" fill="#FAF4E8"/>
+      <!-- Sleeper head -->
+      <circle cx="98" cy="24" r="11" fill="#D99B78"/>
+      <!-- Closed eyes / open snoring mouth -->
+      <path d="M92,22 Q95,24 98,22" fill="none" stroke="#46251C" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="92" cy="28" rx="2.6" ry="3.2" fill="#46251C"/>
+      <!-- Blanket -->
+      <path d="M4,44 C4,28 28,22 68,24 C82,25 88,32 90,44 Z" fill="#B84A2E"/>
+      <path d="M68,24 C78,24 85,30 88,44 L76,44 C74,35 70,29 64,25 Z" fill="#F2E4D2"/>
+    </g>
+
+    <!-- Floating loud snoring Zzz & sound waves -->
+    <g fill="#C7E4E0" font-family="Georgia, serif" font-style="italic" font-weight="700">
+      <text x="128" y="88" font-size="13" opacity="0.95">Z</text>
+      <text x="112" y="70" font-size="16" opacity="0.88">Z</text>
+      <text x="90" y="50" font-size="20" opacity="0.78">Z</text>
+    </g>
+    <!-- Snore vibration arcs -->
+    <path d="M132,96 Q124,90 126,82" fill="none" stroke="#F4C77B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M124,98 Q112,89 116,76" fill="none" stroke="#F4C77B" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Label -->
+    <rect x="12" y="144" width="84" height="20" rx="10" fill="rgba(255,253,249,0.16)"/>
+    <text x="54" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#EDF5F3">BUILD SCENE</text>
+  </g>
+</svg>
