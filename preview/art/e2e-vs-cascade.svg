@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="t5 d5">
-  <title id="t5">Direct End-to-End SpeechAudioLM compared with a Text-Mediated Cascade</title>
-  <desc id="d5">Top track shows direct SpeechAudioLM conditioning latent diffusion on audio features without transcription. Bottom track shows a three-stage text cascade that converts audio to text through a 70B LLM before resynthesizing audio.</desc>
+  <title id="t5">Direct End-to-End SALM compared with a Text-Mediated Cascade</title>
+  <desc id="d5">Top track shows direct SALM (SALM-S2A and SALM-A2S) conditioning latent diffusion on audio features without transcription. Bottom track shows a three-stage text cascade that converts audio to text through a 70B LLM before resynthesizing audio.</desc>
   <rect width="960" height="220" rx="14" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5"/>
 
   <!-- TOP TRACK: Direct End-to-End -->
   <g transform="translate(26, 22)">
     <rect width="908" height="78" rx="10" fill="#FAF2EE" stroke="#E6C7BA"/>
-    <text x="18" y="24" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#963820">DIRECT END-TO-END · SPEECHAUDIOLM (217M–245M LEARNED)</text>
+    <text x="18" y="24" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#963820">DIRECT END-TO-END · SALM (SALM-S2A &amp; SALM-A2S · 217M–245M LEARNED)</text>
     <g transform="translate(18, 34)">
       <rect width="126" height="32" rx="6" fill="#FFFDF9" stroke="#D9B7A9"/>
       <text x="63" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Input Waveform</text>

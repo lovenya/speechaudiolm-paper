@@ -20,7 +20,7 @@
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="index.html">Story</a>
       <a href="dataset.html" aria-current="page">Dataset</a>
-      <a href="geval.html">G-Eval Audio</a>
+      <a href="geval.html">SALM-Eval</a>
       <a href="model.html">Models &amp; Results</a>
       <a class="nav-cta" href="examples.html">Listen to Examples</a>
     </nav>
@@ -31,7 +31,7 @@
       <div class="container">
         <span class="chapter-badge ochre">Chapter 1 · Dataset (TTAS Clean-v2)</span>
         <h1>Building paired scenes and speech without data leakage.</h1>
-        <p class="lead">Every item in our dataset links a real AudioCaps soundscape with a spoken line written and voiced for that moment. Here is how we generated the pairs, filtered out weak ones, and guaranteed zero clip overlap across splits.</p>
+        <p class="lead">Every item in our dataset links a real AudioCaps clip with a spoken line written and voiced for that moment. Here is how we generated the pairs, filtered out weak ones, and guaranteed zero clip overlap across splits.</p>
       </div>
     </header>
 
@@ -54,19 +54,19 @@
         <p class="muted" style="max-width:780px">Real-world recordings that isolate clean speech on one track and a matching environmental scene on another are rare. We build TTAS in four straightforward stages starting from AudioCaps.</p>
 
         <div class="illustration-frame">
-          <img src="art/dataset-story.svg" width="960" height="215" alt="Four-step pipeline from AudioCaps to cleaned disjoint splits">
+          <img src="art/dataset-story.svg?v=20261206p3" width="960" height="215" alt="Four-step pipeline from AudioCaps to cleaned disjoint splits">
         </div>
 
         <ol class="pipeline">
           <li>
             <span class="step-num">1</span>
             <h3>Start with AudioCaps</h3>
-            <p>Take real environmental clips along with their human captions and clip durations.</p>
+            <p>Take real environmental audio clips along with their human captions.</p>
           </li>
           <li>
             <span class="step-num">2</span>
-            <h3>Write a fitting line</h3>
-            <p><strong>Qwen3-32B</strong> proposes a short, natural thing someone might say in that scene, plus a speaker mood and a brief note explaining the link.</p>
+            <h3>Write a fitting speech transcript</h3>
+            <p><strong>Qwen3-32B</strong> writes a fitting spoken transcript grounded in the inferred environmental acoustic scene, along with a brief pairing rationale.</p>
           </li>
           <li>
             <span class="step-num">3</span>
@@ -83,7 +83,7 @@
         <details class="clean-detail">
           <summary>What is the “pairing rationale” shown in the dataset?</summary>
           <div>
-            <p style="margin:0">When Qwen3-32B creates a spoken line, it also writes down why that line fits the scene. We keep this note as helpful metadata for human readers, but neither our models nor the G-Eval Audio judge ever see it.</p>
+            <p style="margin:0">When Qwen3-32B creates a spoken line, it also writes down why that line fits the scene. We keep this note as helpful metadata for human readers, but neither our models nor the SALM-Eval judge ever see it.</p>
           </div>
         </details>
       </div>
@@ -99,7 +99,7 @@
         <div class="stat-strip" style="grid-template-columns:repeat(3,minmax(0,1fr))">
           <div class="stat-box">
             <span class="stat-num">≤ 3.0</span>
-            <span class="stat-label">Overall G-Eval cutoff</span>
+            <span class="stat-label">Overall SALM-Eval cutoff</span>
             <span class="stat-sub">Weighted score of 3 or lower is dropped</span>
           </div>
           <div class="stat-box">
@@ -217,7 +217,7 @@
         </div>
 
         <div class="btn-row" style="margin-top:28px">
-          <a class="btn primary" href="geval.html">Next chapter: G-Eval Audio →</a>
+          <a class="btn primary" href="geval.html">Next chapter: SALM-Eval →</a>
           <a class="btn" href="index.html">← Back to story overview</a>
         </div>
       </div>
@@ -230,6 +230,6 @@
   </footer>
 
   <script src="../site-data.js?v=20261206b"></script>
-  <script src="app.js?v=20261206p2"></script>
+  <script src="app.js?v=20261206p4"></script>
 </body>
 </html>

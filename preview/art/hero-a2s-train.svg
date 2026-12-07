@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Audio to Speech illustration: train horn triggering a natural spoken warning</title>
+  <desc id="d1">An approaching locomotive blowing its horn along a dusk railroad track sends direct audio waves to a person warning others to hold on tight.</desc>
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B3646"/>
+      <stop offset="65%" stop-color="#4A5162"/>
+      <stop offset="100%" stop-color="#B87A56"/>
+    </linearGradient>
+    <linearGradient id="warmRoom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3E8"/>
+      <stop offset="100%" stop-color="#F2E4D2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft outer card background -->
+  <rect width="560" height="210" rx="12" fill="url(#warmRoom)"/>
+
+  <!-- LEFT PANEL: Railroad & Train Scene -->
+  <g transform="translate(18, 18)">
+    <rect width="210" height="174" rx="10" fill="url(#duskSky)"/>
+    <!-- Warm setting sun glow -->
+    <circle cx="48" cy="78" r="24" fill="#F2C166" opacity="0.22"/>
+    <circle cx="48" cy="78" r="14" fill="#F4C77B" opacity="0.65"/>
+
+    <!-- Distant ground & track bed -->
+    <rect x="0" y="122" width="210" height="52" rx="0" fill="#2A2628"/>
+    <rect x="0" y="164" width="210" height="10" rx="10" fill="#2A2628"/>
+    <!-- Railroad ties & perspective rails -->
+    <g stroke="#5A4F47" stroke-width="2.5">
+      <line x1="16" y1="158" x2="194" y2="158"/>
+      <line x1="28" y1="149" x2="182" y2="149"/>
+      <line x1="42" y1="141" x2="168" y2="141"/>
+      <line x1="56" y1="134" x2="154" y2="134"/>
+    </g>
+    <line x1="48" y1="168" x2="88" y2="124" stroke="#B6A898" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="162" y1="168" x2="122" y2="124" stroke="#B6A898" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Approaching locomotive -->
+    <g transform="translate(72, 46)">
+      <!-- Smoke / steam puffs -->
+      <circle cx="38" cy="-10" r="9" fill="#E8DDD2" opacity="0.5"/>
+      <circle cx="52" cy="-18" r="12" fill="#E8DDD2" opacity="0.38"/>
+      <circle cx="68" cy="-22" r="10" fill="#E8DDD2" opacity="0.25"/>
+      <!-- Engine body -->
+      <rect x="10" y="16" width="52" height="58" rx="8" fill="#3B4350" stroke="#22262E" stroke-width="1.5"/>
+      <rect x="16" y="24" width="40" height="18" rx="4" fill="#232B35"/>
+      <!-- Warm cab windows -->
+      <rect x="20" y="27" width="14" height="12" rx="2" fill="#F4C77B" opacity="0.85"/>
+      <rect x="38" y="27" width="14" height="12" rx="2" fill="#F4C77B" opacity="0.85"/>
+      <!-- Terracotta stripe -->
+      <rect x="10" y="47" width="52" height="8" fill="#B84A2E"/>
+      <!-- Headlight & warm beam -->
+      <polygon points="36,56 4,94 68,94" fill="#F7D68B" opacity="0.22"/>
+      <circle cx="36" cy="56" r="6" fill="#FFF2CC" stroke="#E0A54B" stroke-width="1.5"/>
+      <!-- Cowcatcher -->
+      <polygon points="14,74 58,74 64,84 8,84" fill="#23262D"/>
+      <!-- Horn sound arcs -->
+      <path d="M68,20 Q78,28 68,36" fill="none" stroke="#F4C77B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M76,14 Q90,28 76,42" fill="none" stroke="#F4C77B" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <path d="M85,9 Q102,28 85,47" fill="none" stroke="#F4C77B" stroke-width="1.8" stroke-linecap="round" opacity="0.4"/>
+    </g>
+
+    <!-- Crossing sign on left -->
+    <g transform="translate(26, 84)">
+      <rect x="9" y="16" width="3" height="36" fill="#D5CBC0"/>
+      <line x1="2" y1="6" x2="19" y2="23" stroke="#FAF4E8" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="19" y1="6" x2="2" y2="23" stroke="#FAF4E8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="4" cy="28" r="3" fill="#E05A3A"/>
+      <circle cx="17" cy="28" r="3" fill="#E05A3A"/>
+    </g>
+
+    <!-- Label -->
+    <rect x="10" y="144" width="96" height="20" rx="10" fill="rgba(255,253,249,0.18)"/>
+    <text x="58" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#F4EFE6">HEAR THE SCENE</text>
+  </g>
+
+  <!-- CENTER: Acoustic waveform bridge -->
+  <g transform="translate(238, 78)">
+    <line x1="0" y1="26" x2="78" y2="26" stroke="#D5C7B6" stroke-width="2" stroke-dasharray="3 4"/>
+    <g fill="#B84A2E">
+      <rect x="8" y="18" width="4" height="16" rx="2"/>
+      <rect x="17" y="10" width="4" height="32" rx="2"/>
+      <rect x="26" y="15" width="4" height="22" rx="2"/>
+      <rect x="35" y="6" width="4" height="40" rx="2"/>
+      <rect x="44" y="13" width="4" height="26" rx="2"/>
+      <rect x="53" y="18" width="4" height="16" rx="2"/>
+    </g>
+    <polygon points="68,18 82,26 68,34" fill="#B84A2E"/>
+    <text x="41" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#8C4936">DIRECT AUDIO</text>
+  </g>
+
+  <!-- RIGHT PANEL: Human speaker reacting -->
+  <g transform="translate(330, 18)">
+    <rect width="212" height="174" rx="10" fill="#FFFDF9" stroke="#E2D7C7" stroke-width="1.5"/>
+    <!-- Speech bubble -->
+    <rect x="14" y="16" width="184" height="68" rx="12" fill="#F9EAE3" stroke="#E7C2B4" stroke-width="1.2"/>
+    <polygon points="56,84 68,96 76,84" fill="#F9EAE3"/>
+    <text x="26" y="42" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#46251C">“Hey, hold on tight!</text>
+    <text x="26" y="62" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#46251C">That train’s coming</text>
+    <text x="26" y="77" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#46251C">through.”</text>
+    <!-- Friendly warm speaker silhouette -->
+    <circle cx="52" cy="118" r="15" fill="#B84A2E"/>
+    <path d="M26,162 C26,143 38,136 52,136 C66,136 78,143 78,162 Z" fill="#C9654B"/>
+    <!-- Voice ripples -->
+    <path d="M78,113 Q85,118 78,123" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round"/>
+    <path d="M84,108 Q95,118 84,128" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M91,103 Q105,118 91,133" fill="none" stroke="#B84A2E" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+    <!-- Badge -->
+    <rect x="108" y="138" width="90" height="22" rx="11" fill="#F6E5DD"/>
+    <text x="153" y="153" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#963820">SPEAK IN CONTEXT</text>
+  </g>
+</svg>

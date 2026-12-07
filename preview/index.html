@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="SpeechAudioLM: generating natural speech from everyday sounds, and soundscapes from speech, directly in audio without going through text.">
+  <meta name="description" content="SpeechAudioLM: generating natural speech from everyday audio scenes, and environmental audio from speech, directly in audio without going through text.">
   <title>SpeechAudioLM · Contextual Audio–Speech Co-Synthesis</title>
   <link rel="stylesheet" href="style.css?v=20261206p2">
 </head>
@@ -20,7 +20,7 @@
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="index.html" aria-current="page">Story</a>
       <a href="dataset.html">Dataset</a>
-      <a href="geval.html">G-Eval Audio</a>
+      <a href="geval.html">SALM-Eval</a>
       <a href="model.html">Models &amp; Results</a>
       <a class="nav-cta" href="examples.html">Listen to Examples</a>
     </nav>
@@ -31,8 +31,8 @@
     <section class="hero">
       <div class="container">
         <span class="chapter-badge">Paper Companion · Listen &amp; Explore</span>
-        <h1>Sounds shape what we say.<br>Voices hint at where we are.</h1>
-        <p class="lead">When rain starts pouring outside or a glass shatters on the floor, you can easily guess what someone nearby might say. Flip it around: when someone whispers that they are trying to sleep, you immediately picture the quiet room around them. In this paper, we model both directions directly in audio, without turning sound into text first.</p>
+        <h1>What would someone say in this scene?<br>What sounds are happening around this voice?</h1>
+        <p class="lead">When a train horn blares at a crossing or rain starts pouring outside, you can immediately guess what someone nearby might say. Flip it around: when someone complains about a buzzing fly while practicing piano, you can picture the sounds filling the room. In this paper, we model both directions directly in audio, without turning sound into text first.</p>
 
         <div id="hero-task-pairs" class="pair-grid" aria-live="polite">
           <p class="muted">Loading illustrated examples…</p>
@@ -42,7 +42,7 @@
           <a class="btn primary" href="examples.html">Browse clustered examples →</a>
           <a class="btn" href="model.html#results">Jump to full results</a>
           <a class="btn" href="https://github.com/lovenya/SALM-model" target="_blank" rel="noopener">Training &amp; Model Code ↗</a>
-          <a class="btn" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">G-Eval &amp; Metrics Code ↗</a>
+          <a class="btn" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">SALM-Eval &amp; Metrics Code ↗</a>
         </div>
 
         <div class="hero-meta">
@@ -72,16 +72,16 @@
           <div>
             <span class="chapter-badge ochre">Chapter 1 · The Dataset</span>
             <h2>Where do paired scenes and utterances come from?</h2>
-            <p class="muted">There is no off-the-shelf dataset pairing everyday soundscapes with natural spoken reactions. So we started from AudioCaps recordings, used Qwen3-32B to write a short fitting line for each scene, voiced it with XTTS-v2, and cleaned both directions separately so weak pairs get dropped and train, validation, and test clips never overlap.</p>
+            <p class="muted">There is no off-the-shelf dataset pairing everyday audio scenes with natural spoken reactions. So we started from AudioCaps recordings, used Qwen3-32B to write a fitting speech transcript grounded in each scene, voiced it with XTTS-v2, and cleaned both directions separately so weak pairs get dropped and train, validation, and test clips never overlap.</p>
           </div>
           <a class="btn primary" href="dataset.html">Inspect dataset &amp; splits →</a>
         </div>
 
         <div class="illustration-frame">
-          <img src="art/dataset-story.svg" width="960" height="215" alt="Four-step TTAS dataset pipeline from AudioCaps to clean disjoint splits">
+          <img src="art/dataset-story.svg?v=20261206p3" width="960" height="215" alt="Four-step TTAS dataset pipeline from AudioCaps to clean disjoint splits">
         </div>
 
-        <div class="stat-strip">
+        <div class="stat-strip" style="grid-template-columns:repeat(3,minmax(0,1fr))">
           <div class="stat-box">
             <span class="stat-num">21,999</span>
             <span class="stat-label">Audio → Speech pairs</span>
@@ -96,11 +96,6 @@
             <span class="stat-num">0</span>
             <span class="stat-label">Overlapping clips</span>
             <span class="stat-sub">Train, val &amp; test are strictly disjoint</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">100</span>
-            <span class="stat-label">Shared listening clips</span>
-            <span class="stat-sub">50 female · 50 male · 7 recordings each</span>
           </div>
         </div>
 
@@ -121,11 +116,11 @@
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="chapter-badge">Chapter 2 · G-Eval Audio</span>
+            <span class="chapter-badge">Chapter 2 · SALM-Eval</span>
             <h2>How do you score an answer when many answers are valid?</h2>
             <p class="muted">If a bus honks, one person might yell “Watch out!” and another might say “Hold on, let me cross.” Comparing generated speech word-for-word against a single reference breaks down. Instead, we ask an audio-native judge (<strong>Qwen3-Omni-30B-A3B-Instruct</strong>) to listen directly to the raw audio and answer two core questions.</p>
           </div>
-          <a class="btn primary" href="geval.html">Explore G-Eval scores &amp; prompts →</a>
+          <a class="btn primary" href="geval.html">Explore SALM-Eval scores &amp; prompts →</a>
         </div>
 
         <div class="illustration-frame">
@@ -168,7 +163,7 @@
               </li>
               <li>
                 <strong><span class="crit-code">EF / AF</span> Expressive Delivery (A2S) / Acoustic Fit (S2A)</strong>
-                <p>Does the speaker’s tone and pace, or the soundscape’s mood and timing, match the situation?</p>
+                <p>Does the speaker’s tone and pace, or the background audio’s mood and timing, match the situation?</p>
               </li>
             </ul>
           </article>
@@ -193,29 +188,29 @@
           <div>
             <span class="chapter-badge teal">Chapter 3 · The Models</span>
             <h2>Direct audio-to-audio vs. routing through a 70B LLM</h2>
-            <p class="muted">We compare our direct end-to-end models (<strong>SpeechAudioLM</strong>, built on AudioLDM latent diffusion) against strong multi-stage cascades that transcribe or caption first, reason with Llama 3.3 70B, and then synthesize audio.</p>
+            <p class="muted">We compare our direct end-to-end <strong>SALM</strong> models (<strong>SALM-S2A</strong>, <strong>SALM-A2S-base</strong>, and <strong>SALM-A2S-hier</strong>, built on AudioLDM latent diffusion) against strong multi-stage cascades that transcribe or caption first, reason with Llama 3.3 70B, and then synthesize audio.</p>
           </div>
           <a class="btn primary" href="model.html">Inspect architecture &amp; training →</a>
         </div>
 
         <div class="illustration-frame">
-          <img src="art/e2e-vs-cascade.svg" width="960" height="220" alt="Side by side diagram comparing direct SpeechAudioLM against a 70B text-mediated cascade">
+          <img src="art/e2e-vs-cascade.svg?v=20261206p3" width="960" height="220" alt="Side by side diagram comparing direct SALM against a 70B text-mediated cascade">
         </div>
 
         <div class="compare-two">
           <article class="paradigm-card e2e">
-            <span class="dir-pill" style="width:fit-content;margin-bottom:8px">Direct End-to-End · SpeechAudioLM</span>
+            <span class="dir-pill" style="width:fit-content;margin-bottom:8px">Direct End-to-End · SALM</span>
             <h3>Stay in audio from start to finish</h3>
             <p class="muted" style="margin-bottom:6px">No transcription and no text LLM. Both directions train a lightweight conditioner and fine-tune an AudioLDM-S denoiser.</p>
 
             <div class="sub-path">
-              <h4>Speech → Audio (217.32M learned params)</h4>
-              <p class="small-note" style="margin:0">Uses frozen Whisper encoder features directly, keeping vocal tone and emotion intact. <strong>Outperforms the 70B cascade</strong> on G-Eval (<strong>4.287 vs 4.153</strong>) and FAD (<strong>1.581 vs 7.318</strong>).</p>
+              <h4>SALM-S2A · Speech → Audio (217.32M learned params)</h4>
+              <p class="small-note" style="margin:0">Uses frozen Whisper encoder features directly, keeping vocal tone and emotion intact. <strong>Outperforms the 70B cascade</strong> on SALM-Eval (<strong>4.287 vs 4.153</strong>) and FAD (<strong>1.581 vs 7.318</strong>).</p>
             </div>
 
             <div class="sub-path">
-              <h4>Audio → Speech · E2E base &amp; E2E hier. (245.0M learned params)</h4>
-              <p class="small-note" style="margin:0">A small Content LM predicts discrete acoustic speech units (K=2048) directly from CLAP scene features. Adding a coarse-to-fine prefix (<strong>E2E hier.</strong>) lifts G-Eval from <strong>3.855 to 3.998</strong>.</p>
+              <h4>SALM-A2S-base &amp; SALM-A2S-hier · Audio → Speech (245.0M learned params)</h4>
+              <p class="small-note" style="margin:0">A small Content LM predicts discrete acoustic speech units (K=2048) directly from CLAP scene features. Adding a coarse-to-fine prefix (<strong>SALM-A2S-hier</strong>) lifts SALM-Eval from <strong>3.855 to 3.998</strong>.</p>
             </div>
           </article>
 
@@ -226,12 +221,12 @@
 
             <div class="sub-path">
               <h4>Audio → Speech Cascade</h4>
-              <p class="small-note" style="margin:0"><strong>AF-Next (AF3) → Llama 3.3 70B → CosyVoice 3</strong>. Leads on A2S speech fluency and G-Eval (<strong>4.730</strong>), showing how much a 70B LLM + dedicated TTS helps when generating speech.</p>
+              <p class="small-note" style="margin:0"><strong>AF-Next (AF3) → Llama 3.3 70B → CosyVoice 3</strong>. Leads on A2S speech fluency and SALM-Eval (<strong>4.730</strong>), showing how much a 70B LLM + dedicated TTS helps when generating speech.</p>
             </div>
 
             <div class="sub-path">
               <h4>Speech → Audio Cascade</h4>
-              <p class="small-note" style="margin:0"><strong>Whisper-v3 → Llama 3.3 70B → Audio-Omni</strong>. Turning speech into plain text drops paralinguistic cues (whispers, urgency, tone), leaving it behind direct SpeechAudioLM.</p>
+              <p class="small-note" style="margin:0"><strong>Whisper-v3 → Llama 3.3 70B → Audio-Omni</strong>. Turning speech into plain text drops paralinguistic cues (whispers, urgency, tone), leaving it behind direct <strong>SALM-S2A</strong>.</p>
             </div>
           </article>
         </div>
@@ -260,7 +255,7 @@
           <div>
             <span class="chapter-badge ochre">Chapter 4 · Listen for Yourself</span>
             <h2>Clustered examples: what works, what differs, and what fails</h2>
-            <p class="muted">A hundred unorganized clips are hard to judge. We grouped standout examples into clear clusters so you can hear bidirectional wins, where direct S2A beats the 70B cascade, where hierarchical planning helps, and honest failure cases across G-Eval, UTMOS, and DNSMOS. You can still browse all 100 clips too.</p>
+            <p class="muted">A hundred unorganized clips are hard to judge. We grouped standout examples into clear clusters so you can hear bidirectional wins, where direct S2A beats the 70B cascade, where hierarchical planning helps, and honest failure cases across SALM-Eval, UTMOS, and DNSMOS. You can still browse all 100 clips too.</p>
           </div>
           <a class="btn primary" href="examples.html">Open clustered explorer →</a>
         </div>
@@ -289,6 +284,6 @@
   </footer>
 
   <script src="../site-data.js?v=20261206b"></script>
-  <script src="app.js?v=20261206p2"></script>
+  <script src="app.js?v=20261206p4"></script>
 </body>
 </html>

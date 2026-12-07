@@ -11,7 +11,7 @@
   const mediaSrc = rel => rel ? `../${rel.replace(/^\.?\//, '')}` : '';
 
   const METRICS = {
-    geval_audio_plausibility: ['G-Eval Audio', '↑', 'Mean score (1–5) from our audio-native judge across all five quality and alignment criteria.'],
+    geval_audio_plausibility: ['SALM-Eval', '↑', 'Mean score (1–5) from our audio-native judge across all five quality and alignment criteria.'],
     utmos: ['UTMOS', '↑', 'Automatic neural score estimating speech naturalness from the waveform (not a human listening score).'],
     dnsmos: ['DNSMOS', '↑', 'Automatic neural score estimating overall speech quality without needing a reference clip.'],
     fad: ['FAD', '↓', 'Fréchet Audio Distance comparing the distribution of generated scenes against real reference audio.'],
@@ -22,6 +22,15 @@
     a2s: ['geval_audio_plausibility', 'utmos', 'dnsmos'],
     s2a: ['geval_audio_plausibility', 'fad', 'kad', 'inception_score'],
   };
+
+  function displaySysName(dir, id, fallback = '') {
+    if (id === 'ground_truth') return 'Ground truth';
+    if (id === 'cascade') return 'Text cascade';
+    if (dir === 's2a' && id === 'ours') return 'SALM-S2A';
+    if (dir === 'a2s' && id === 'ours') return 'SALM-A2S-hier';
+    if (dir === 'a2s' && id === 'flat') return 'SALM-A2S-base';
+    return fallback || id;
+  }
 
   const CRIT_NAMES = {
     target_modality_success: 'Target Modality',
@@ -54,12 +63,12 @@
       tagline: 'End-to-end gets both directions right',
       description: 'Test pairs where our direct model scores 4.8 to 5.0 in both Audio→Speech and Speech→Audio. A good place to start if you want to hear the task working cleanly end to end.',
       items: [
-        { id: '1lMN9N4DBOc', note: 'Thunderstorm and rain: A2S hier. 4.40, S2A direct 5.00 (beats cascade 4.60).' },
-        { id: '35r9Zwy0XX0', note: 'Horse trotting: 5.00 in both A2S (hier.) and S2A.' },
-        { id: 'EyiYrffEcac', note: 'Loud snoring: 5.00 in both directions, beating S2A cascade (2.20) and A2S flat (3.00).' },
+        { id: '1lMN9N4DBOc', note: 'Thunderstorm and rain: SALM-A2S-hier 4.40, SALM-S2A 5.00 (beats cascade 4.60).' },
+        { id: '35r9Zwy0XX0', note: 'Horse trotting: 5.00 in both SALM-A2S-hier and SALM-S2A.' },
+        { id: 'EyiYrffEcac', note: 'Loud snoring: 5.00 in both directions, beating S2A cascade (2.20) and SALM-A2S-base (3.00).' },
         { id: 'dtKtO5rBadE', note: 'Bus accelerating with horn: 5.00 both ways, beating A2S cascade (4.60) with 3.41 DNSMOS.' },
         { id: '2ubvt7wMIug', note: 'Drilling and heavy machinery: 5.00 both ways, beating A2S cascade (4.40).' },
-        { id: 'SwT4dEXX96g', note: 'Duck quacking outdoors: 4.80 A2S hier. and 5.00 S2A.' },
+        { id: 'SwT4dEXX96g', note: 'Duck quacking outdoors: 4.80 SALM-A2S-hier and 5.00 SALM-S2A.' },
       ],
     },
     {
@@ -67,16 +76,16 @@
       label: 'Speech→Audio Wins',
       tone: 'teal',
       defaultDirection: 's2a',
-      tagline: 'Where direct audio beats the 70B text cascade',
+      tagline: 'Where SALM-S2A beats the 70B text cascade',
       description: 'Cases where conditioning straight on speech audio preserves tone, urgency, and atmosphere that get lost when a cascade turns speech into plain text first.',
       items: [
-        { id: 'hdPITacP_pg', note: 'Direct 5.00 vs Cascade 1.20 (+3.80). Quiet voice trying to sleep beside a ticking clock.' },
-        { id: 'ZU23IexLPSk', note: 'Direct 5.00 vs Cascade 2.20 (+2.80). Freshening up indoors before heading downstairs.' },
-        { id: 'EyiYrffEcac', note: 'Direct 5.00 vs Cascade 2.20 (+2.80). Frustrated speaker trying to sleep over snoring.' },
-        { id: '4eRNFP10zjk', note: 'Direct 5.00 vs Cascade 2.20 (+2.80). Fly buzzing while someone tries to play piano.' },
-        { id: 'uTOrHGJQfqQ', note: 'Direct 3.80 vs Cascade 1.60 (+2.20). Parent gently soothing a coughing baby.' },
-        { id: 'HFJOa3zkozI', note: 'Direct 4.20 vs Cascade 1.80 (+2.40). Waiting impatiently beside a ticking machine.' },
-        { id: 'audddexOQXE', note: 'Direct 4.20 vs Cascade 2.20 (+2.00). Casual kitchen chatter near boiling soup.' },
+        { id: '4eRNFP10zjk', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Fly buzzing while someone tries to play piano.' },
+        { id: 'hdPITacP_pg', note: 'SALM-S2A 5.00 vs Cascade 1.20 (+3.80). Quiet voice trying to sleep beside a ticking clock.' },
+        { id: 'ZU23IexLPSk', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Freshening up indoors before heading downstairs.' },
+        { id: 'EyiYrffEcac', note: 'SALM-S2A 5.00 vs Cascade 2.20 (+2.80). Frustrated speaker trying to sleep over snoring.' },
+        { id: 'uTOrHGJQfqQ', note: 'SALM-S2A 3.80 vs Cascade 1.60 (+2.20). Parent gently soothing a coughing baby.' },
+        { id: 'HFJOa3zkozI', note: 'SALM-S2A 4.20 vs Cascade 1.80 (+2.40). Waiting impatiently beside a ticking machine.' },
+        { id: 'audddexOQXE', note: 'SALM-S2A 4.20 vs Cascade 2.20 (+2.00). Casual kitchen chatter near boiling soup.' },
       ],
     },
     {
@@ -85,46 +94,46 @@
       tone: 'strong',
       defaultDirection: 'a2s',
       tagline: 'Clear, situated speech generated straight from a scene',
-      description: 'Ambient sounds where our direct Audio→Speech model responds with clear, relevant English speech without any captioner or LLM in between.',
+      description: 'Ambient sounds where SALM-A2S responds with clear, relevant English speech without any captioner or LLM in between.',
       items: [
-        { id: 'dtKtO5rBadE', note: 'E2E hier. 5.00 (UTMOS 2.15, DNSMOS 3.41). Bus accelerating and blowing its horn.' },
-        { id: '1knxbrHS1xI', note: 'E2E hier. 5.00 (UTMOS 2.34, DNSMOS 3.32). Beeping followed by silence.' },
-        { id: 'fSXROtIY4vM', note: 'E2E hier. 5.00 (DNSMOS 3.17). Emergency siren passing by.' },
-        { id: '5sua5l4L19Y', note: 'E2E hier. 5.00 (UTMOS 1.99, DNSMOS 3.29). Strong wind and crashing waves.' },
-        { id: 'CFbSuZdATdM', note: 'Both E2E hier. and flat score 5.00 (DNSMOS 3.35) on a loud action scene.' },
-        { id: 'Fdb3UCmDXI4', note: 'E2E hier. 5.00, flat 4.80 (DNSMOS 3.30). Railroad track noise and train horn.' },
+        { id: 'Fdb3UCmDXI4', note: 'SALM-A2S-hier 5.00, SALM-A2S-base 4.80 (DNSMOS 3.30). Railroad track noise and train horn.' },
+        { id: 'dtKtO5rBadE', note: 'SALM-A2S-hier 5.00 (UTMOS 2.15, DNSMOS 3.41). Bus accelerating and blowing its horn.' },
+        { id: '1knxbrHS1xI', note: 'SALM-A2S-hier 5.00 (UTMOS 2.34, DNSMOS 3.32). Beeping followed by silence.' },
+        { id: 'fSXROtIY4vM', note: 'SALM-A2S-hier 5.00 (DNSMOS 3.17). Emergency siren passing by.' },
+        { id: '5sua5l4L19Y', note: 'SALM-A2S-hier 5.00 (UTMOS 1.99, DNSMOS 3.29). Strong wind and crashing waves.' },
+        { id: 'CFbSuZdATdM', note: 'Both SALM-A2S-hier and SALM-A2S-base score 5.00 (DNSMOS 3.35) on a loud action scene.' },
       ],
     },
     {
       id: 'hier_vs_flat',
-      label: 'Hier. vs Flat (A2S)',
+      label: 'SALM-A2S: Hier vs Base',
       tone: 'strong',
       defaultDirection: 'a2s',
       tagline: 'Hearing what coarse-to-fine planning actually changes',
-      description: 'Compare our hierarchical and flat A2S models on the same inputs. Most clips show why planning a coarse sketch helps, and the last clip shows an honest case where flat wins instead.',
+      description: 'Compare SALM-A2S-hier and SALM-A2S-base on the same inputs. Most clips show why planning a coarse sketch helps, and the last clip shows an honest case where base wins instead.',
       items: [
-        { id: 'Nx7jrBIvxw4', note: 'Hier. 4.40 (SP 5) vs Flat 2.20 (SP 1). Gentle water splashing and a baby breathing.' },
-        { id: 'WgVp4p_LwLY', note: 'Hier. 4.60 (SP 5) vs Flat 2.40 (SP 2). A bell ringing out.' },
-        { id: '0CPR0THxzhk', note: 'Hier. 4.80 (SP 5) vs Flat 2.80 (SP 2). Small motor humming.' },
-        { id: 'EyiYrffEcac', note: 'Hier. 5.00 (SP 5) vs Flat 3.00 (SP 1). Loud snoring scene.' },
-        { id: 'HIn9yehxHUA', note: 'Hier. 4.20 vs Flat 2.40. Creaking door closing.' },
-        { id: '4eRNFP10zjk', note: 'Reverse case: Flat scores 5.00 while Hier. drops to 2.40 (buzzing with piano).' },
+        { id: 'Nx7jrBIvxw4', note: 'SALM-A2S-hier 4.40 (SP 5) vs SALM-A2S-base 2.20 (SP 1). Gentle water splashing and a baby breathing.' },
+        { id: 'WgVp4p_LwLY', note: 'SALM-A2S-hier 4.60 (SP 5) vs SALM-A2S-base 2.40 (SP 2). A bell ringing out.' },
+        { id: '0CPR0THxzhk', note: 'SALM-A2S-hier 4.80 (SP 5) vs SALM-A2S-base 2.80 (SP 2). Small motor humming.' },
+        { id: 'EyiYrffEcac', note: 'SALM-A2S-hier 5.00 (SP 5) vs SALM-A2S-base 3.00 (SP 1). Loud snoring scene.' },
+        { id: 'HIn9yehxHUA', note: 'SALM-A2S-hier 4.20 vs SALM-A2S-base 2.40. Creaking door closing.' },
+        { id: '4eRNFP10zjk', note: 'Reverse case: SALM-A2S-base scores 5.00 while SALM-A2S-hier drops to 2.40 (buzzing with piano).' },
       ],
     },
     {
       id: 'geval_failures',
-      label: 'Bad Examples · G-Eval',
+      label: 'Bad Examples · SALM-Eval',
       tone: 'low',
       defaultDirection: 'a2s',
       tagline: 'Wrong situations, flat delivery, and real mistakes',
-      description: 'Examples that scored poorly in G-Eval across both directions: off-topic reactions, awkward tone, or soundscapes that miss the scene completely. Switch directions to inspect both.',
+      description: 'Examples that scored poorly in SALM-Eval across both directions: off-topic reactions, awkward tone, or background audio that misses the scene completely. Switch directions to inspect both.',
       items: [
-        { id: 'tcXMUE7Yw0Y', note: 'Both A2S direct models struggle (hier. 2.40, flat 2.40; SP 2, EF 2) on quiet crumpling.' },
-        { id: 'aSheN1oz4Io', note: 'A2S hier. misses the applause context (2.60 overall, SP 1, EF 2).' },
-        { id: 'MZEM-5KUbVc', dir: 's2a', note: 'S2A direct fails badly (1.60, SP 1) while the cascade gets the party scene right (4.40).' },
-        { id: '0z5TRiOKlX4', dir: 's2a', note: 'Hard clip for everyone: both direct (2.00) and cascade (1.80) miss the scene.' },
-        { id: 'HFJOa3zkozI', note: 'A2S hier. scores 2.40 on a ticking machine (even though S2A direct scores 4.20).' },
-        { id: 'cr01mzKDgBY', note: 'A2S hier. scores 2.80 (SP 2, EF 2) on splashing and pig oinking.' },
+        { id: 'tcXMUE7Yw0Y', note: 'Both SALM-A2S models struggle (hier 2.40, base 2.40; SP 2, EF 2) on quiet crumpling.' },
+        { id: 'aSheN1oz4Io', note: 'SALM-A2S-hier misses the applause context (2.60 overall, SP 1, EF 2).' },
+        { id: 'MZEM-5KUbVc', dir: 's2a', note: 'SALM-S2A fails badly (1.60, SP 1) while the cascade gets the party scene right (4.40).' },
+        { id: '0z5TRiOKlX4', dir: 's2a', note: 'Hard clip for everyone: both SALM-S2A (2.00) and cascade (1.80) miss the scene.' },
+        { id: 'HFJOa3zkozI', note: 'SALM-A2S-hier scores 2.40 on a ticking machine (even though SALM-S2A scores 4.20).' },
+        { id: 'cr01mzKDgBY', note: 'SALM-A2S-hier scores 2.80 (SP 2, EF 2) on splashing and pig oinking.' },
       ],
     },
     {
@@ -133,13 +142,13 @@
       tone: 'low',
       defaultDirection: 'a2s',
       tagline: 'Low acoustic quality and metric disagreements',
-      description: 'Clips with the lowest UTMOS and DNSMOS scores in the subset. Some sound genuinely rough; others sound decent to G-Eval while UTMOS penalizes them heavily.',
+      description: 'Clips with the lowest UTMOS and DNSMOS scores in the subset. Some sound genuinely rough; others sound decent to SALM-Eval while UTMOS penalizes them heavily.',
       items: [
-        { id: '2AQ4CPltrT8', note: 'Lowest UTMOS (0.78) and low DNSMOS (2.87), G-Eval 3.20. Multiple bells ringing.' },
-        { id: 'NH8idzV1xA8', note: 'Lowest DNSMOS (2.66) and low UTMOS (1.05), G-Eval 3.40. Basketball dribbling and yelling.' },
-        { id: '7tVFGG5Z2dA', note: 'Sharp disagreement: UTMOS is 0.90 and DNSMOS is 2.70, yet G-Eval gives 5.00.' },
-        { id: 'Zr6dRBDOlv8', note: 'Low DNSMOS (2.73) and UTMOS (1.14) despite strong G-Eval (4.80).' },
-        { id: 'HIn9yehxHUA', note: 'Low DNSMOS (2.86) and UTMOS (1.13) on creaking door, G-Eval 4.20.' },
+        { id: '2AQ4CPltrT8', note: 'Lowest UTMOS (0.78) and low DNSMOS (2.87), SALM-Eval 3.20. Multiple bells ringing.' },
+        { id: 'NH8idzV1xA8', note: 'Lowest DNSMOS (2.66) and low UTMOS (1.05), SALM-Eval 3.40. Basketball dribbling and yelling.' },
+        { id: '7tVFGG5Z2dA', note: 'Sharp disagreement: UTMOS is 0.90 and DNSMOS is 2.70, yet SALM-Eval gives 5.00.' },
+        { id: 'Zr6dRBDOlv8', note: 'Low DNSMOS (2.73) and UTMOS (1.14) despite strong SALM-Eval (4.80).' },
+        { id: 'HIn9yehxHUA', note: 'Low DNSMOS (2.86) and UTMOS (1.13) on creaking door, SALM-Eval 4.20.' },
       ],
     },
     {
@@ -205,7 +214,7 @@
     if (!block) return '';
     const cols = METRIC_ORDER[dir];
     return `<div class="table-wrap"><table><thead><tr><th scope="col">System</th>${cols.map(m => `<th scope="col">${metricTip(m)}</th>`).join('')}</tr></thead><tbody>${block.systems.map(sys => {
-      return `<tr><th scope="row">${esc(sys.name)}<span class="cell-sub">${esc(sys.detail)}</span></th>${cols.map(m => `<td><span class="cell-strong">${fmt(sys.scores[m])}</span></td>`).join('')}</tr>`;
+      return `<tr><th scope="row">${esc(displaySysName(dir, sys.id, sys.name))}<span class="cell-sub">${esc(sys.detail)}</span></th>${cols.map(m => `<td><span class="cell-strong">${fmt(sys.scores[m])}</span></td>`).join('')}</tr>`;
     }).join('')}</tbody></table></div><p class="small-note">${esc(block.note)}</p>`;
   }
 
@@ -214,7 +223,7 @@
     if (!block) return '';
     const order = criteriaFor(dir);
     return `<div class="table-wrap"><table><thead><tr><th scope="col">System</th>${order.map(k => `<th scope="col"><abbr title="${esc(CRIT_NAMES[k])}">${CRIT_SHORT[k]}</abbr></th>`).join('')}<th scope="col">Overall</th></tr></thead><tbody>${block.systems.map(sys => {
-      return `<tr><th scope="row">${esc(sys.name)}<span class="cell-sub">${esc(sys.detail || '')}</span></th>${order.map(k => {
+      return `<tr><th scope="row">${esc(displaySysName(dir, sys.id, sys.name))}<span class="cell-sub">${esc(sys.detail || '')}</span></th>${order.map(k => {
         const val = sys.criteria[k]?.mean;
         const pct = Number.isFinite(val) ? Math.max(0, Math.min(100, (val / 5) * 100)) : 0;
         return `<td>${fmt(val)}<span class="mini-bar"><span style="width:${pct.toFixed(1)}%"></span></span></td>`;
@@ -253,53 +262,53 @@
   // ==================== 1. HOMEPAGE STORY ====================
   const heroPairs = $('#hero-task-pairs');
   if (heroPairs) {
-    // Use real thunderstorm/rain clip (1lMN9N4DBOc) for A2S and quiet sleeping/clock clip (hdPITacP_pg) for S2A!
-    const sRain = data.samples.find(s => s.sample_id === '1lMN9N4DBOc') || data.samples[0];
-    const sClock = data.samples.find(s => s.sample_id === 'hdPITacP_pg') || data.samples[1] || data.samples[0];
+    // Use crisp train-horn clip (Fdb3UCmDXI4, 5.00/5 A2S) and lively buzzing-fly/piano clip (4eRNFP10zjk, 5.00 vs 2.20 S2A)
+    const sTrain = data.samples.find(s => s.sample_id === 'Fdb3UCmDXI4') || data.samples[0];
+    const sFly = data.samples.find(s => s.sample_id === '4eRNFP10zjk') || data.samples[1] || data.samples[0];
 
     heroPairs.innerHTML = `
       <article class="task-card">
         <div class="task-card-top">
           <span class="dir-pill">Direction 1 · Audio → Speech</span>
-          <span class="small-note">Real test clip <code>${esc(sRain.sample_id)}</code></span>
+          <span class="small-note">Real test clip</span>
         </div>
         <div class="task-art">
-          <img src="art/hero-a2s-rain.svg" width="560" height="210" alt="Rainstorm outside a window triggering a natural spoken reaction">
+          <img src="art/hero-a2s-train.svg?v=20261206p3" width="560" height="210" alt="Train approaching a railroad crossing with its horn blaring, triggering a spoken warning">
         </div>
-        <h3 style="margin-bottom:2px">You hear a storm rolling in. What would someone say?</h3>
+        <h3 style="margin-bottom:2px">You hear a train horn blaring down the tracks. What would someone say?</h3>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Input Audio</span><strong>${esc(sRain.audio_caption)}</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(sRain.files.reference_audio))}"></audio>
+          <div class="audio-slot-head"><span class="slot-role">Input Audio</span><strong>${esc(sTrain.audio_caption)}</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sTrain.files.reference_audio))}"></audio>
         </div>
         <div class="slot-connector" aria-hidden="true">↓ generated straight from audio (no text step)</div>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (E2E hier.)</span><strong>G-Eval ${fmt2(sRain.judgments?.a2s?.ours?.score)} / 5</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(sRain.files.a2s_model_b))}"></audio>
-          <p class="slot-text"><em>Dataset reference for comparison:</em> “${esc(sRain.speech_text)}” (there is no single right answer).</p>
+          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SALM-A2S-hier)</span><strong>SALM-Eval ${fmt2(sTrain.judgments?.a2s?.ours?.score)} / 5</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sTrain.files.a2s_model_b))}"></audio>
+          <p class="slot-text"><em>Paired reference (one possible answer):</em> “${esc(sTrain.speech_text)}”</p>
         </div>
-        <a class="text-link" href="examples.html?cluster=strong_both&direction=a2s&sample=${esc(sRain.sample_id)}" style="margin-top:auto">Compare our models &amp; cascade on this rainstorm →</a>
+        <a class="text-link" href="examples.html?cluster=a2s_strong&direction=a2s&sample=${esc(sTrain.sample_id)}" style="margin-top:auto">Compare SALM-A2S &amp; cascade on this train scene →</a>
       </article>
 
       <article class="task-card s2a">
         <div class="task-card-top">
           <span class="dir-pill s2a">Direction 2 · Speech → Audio</span>
-          <span class="small-note">Real test clip <code>${esc(sClock.sample_id)}</code></span>
+          <span class="small-note">Real test clip</span>
         </div>
         <div class="task-art">
-          <img src="art/hero-s2a-night.svg" width="560" height="210" alt="Quiet sleepy voice generating a night bedroom soundscape with a ticking clock">
+          <img src="art/hero-s2a-piano-fly.svg?v=20261206p3" width="560" height="210" alt="Speaker annoyed by a fly while playing piano, generating buzzing fly and piano room audio">
         </div>
-        <h3 style="margin-bottom:2px">You hear someone trying to sleep. What sounds are in the room?</h3>
+        <h3 style="margin-bottom:2px">You hear someone annoyed by a fly while playing piano. What sounds fill the room?</h3>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Input Speech</span><strong>“${esc(sClock.speech_text)}”</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(sClock.files.reference_speech))}"></audio>
+          <div class="audio-slot-head"><span class="slot-role">Input Speech</span><strong>“${esc(sFly.speech_text)}”</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sFly.files.reference_speech))}"></audio>
         </div>
-        <div class="slot-connector" aria-hidden="true">↓ generated straight from voice (keeps tone &amp; calm pace)</div>
+        <div class="slot-connector" aria-hidden="true">↓ generated straight from voice (keeps tone &amp; irritation)</div>
         <div class="audio-slot">
-          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SpeechAudioLM)</span><strong>G-Eval ${fmt2(sClock.judgments?.s2a?.ours?.score)} / 5</strong></div>
-          <audio controls preload="none" src="${esc(mediaSrc(sClock.files.s2a_ours))}"></audio>
-          <p class="slot-text">Direct model scores <strong>${fmt2(sClock.judgments?.s2a?.ours?.score)}</strong> here, while the 70B text cascade scores <strong>${fmt2(sClock.judgments?.s2a?.cascade?.score)}</strong>.</p>
+          <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SALM-S2A)</span><strong>SALM-Eval ${fmt2(sFly.judgments?.s2a?.ours?.score)} / 5</strong></div>
+          <audio controls preload="none" src="${esc(mediaSrc(sFly.files.s2a_ours))}"></audio>
+          <p class="slot-text">SALM-S2A scores <strong>${fmt2(sFly.judgments?.s2a?.ours?.score)}</strong> here, while the 70B text cascade scores <strong>${fmt2(sFly.judgments?.s2a?.cascade?.score)}</strong>.</p>
         </div>
-        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sClock.sample_id)}" style="margin-top:auto">Hear our model vs. the 70B cascade here →</a>
+        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sFly.sample_id)}" style="margin-top:auto">Hear SALM-S2A vs. the 70B cascade here →</a>
       </article>`;
     bindExclusiveAudio(heroPairs);
   }
@@ -310,7 +319,7 @@
     homeDatasetSample.innerHTML = `
       <div class="task-card-top" style="margin-bottom:10px">
         <strong style="font-size:15px">Listen to one real training-style pair from the test split</strong>
-        <span class="small-note">Clip <code>${esc(s.sample_id)}</code> · ${esc(s.speaker_gender)}, ${esc(s.speaker_emotion)}</span>
+        <span class="small-note">Test split pair · ${esc(s.speaker_gender)} voice</span>
       </div>
       <div class="pair-grid" style="margin-top:0">
         <div class="audio-slot">
@@ -468,7 +477,7 @@
       const rows = getCandidates(dDir, dCrit).sort((a, b) => a.item.score - b.item.score || a.sample.sample_id.localeCompare(b.sample.sample_id));
       const low = rows[0];
       const high = rows[rows.length - 1];
-      const sysName = id => data.benchmarks[dDir].systems.find(s => s.id === id)?.name || id;
+      const sysName = id => displaySysName(dDir, id, data.benchmarks[dDir].systems.find(s => s.id === id)?.name || id);
       const card = (row, kind) => {
         if (!row) return '';
         const isHigh = kind === 'high';
@@ -598,8 +607,8 @@
       return `<article class="sys-card" data-sys="${sysId}">
         <div class="sys-head">
           <div>
-            <span class="small-note" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${sysId === 'cascade' ? 'Text Cascade' : 'Direct End-to-End'}</span>
-            <h3>${esc(spec?.name || sysId)}</h3>
+            <span class="small-note" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${sysId === 'cascade' ? 'Text Cascade' : 'Direct SALM'}</span>
+            <h3>${esc(displaySysName(direction, sysId, spec?.name || sysId))}</h3>
             <p class="sys-sub">${esc(spec?.detail || '')}</p>
           </div>
           <span class="score-badge ${scoreClass(meanScore)}">${fmt2(meanScore)}</span>
@@ -662,7 +671,7 @@
             <strong>${String(i + 1).padStart(2, '0')} · ${esc(title.length > 74 ? title.slice(0, 74) + '…' : title)}</strong>
             ${e.note ? `<span class="rail-note">${esc(e.note)}</span>` : ''}
             <span class="rail-scores">
-              <span>E2E ${fmt2(scOurs)}</span>
+              <span>${direction === 'a2s' ? 'SALM-hier' : 'SALM-S2A'} ${fmt2(scOurs)}</span>
               <span>Casc ${fmt2(scCasc)}</span>
               ${Number.isFinite(utm) ? `<span>UTMOS ${fmt2(utm)}</span>` : ''}
             </span>

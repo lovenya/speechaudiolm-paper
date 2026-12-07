@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="t4 d4">
-  <title id="t4">G-Eval Audio illustration: listening directly to raw audio across two pillars</title>
+  <title id="t4">SALM-Eval illustration: listening directly to raw audio across two pillars</title>
   <desc id="d4">Input audio and generated output go straight to an audio-native judge wearing headphones with no text transcripts. The judge evaluates two questions: Output Quality and Input-Output Alignment.</desc>
   <rect width="960" height="220" rx="14" fill="#2C2A32" stroke="#423F4A" stroke-width="1.5"/>
 

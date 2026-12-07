@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Speech to Audio illustration: frustrated pianist generating a buzzing fly and piano room scene</title>
+  <desc id="d2">A person asking why a fly keeps buzzing while they try to play piano triggers warm music room audio with a buzzing fly circling an upright piano.</desc>
+  <defs>
+    <linearGradient id="mintBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF5F3"/>
+      <stop offset="100%" stop-color="#E1ECE9"/>
+    </linearGradient>
+    <linearGradient id="musicRoom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22383D"/>
+      <stop offset="100%" stop-color="#315258"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="560" height="210" rx="12" fill="url(#mintBg)"/>
+
+  <!-- LEFT PANEL: Situated Speech -->
+  <g transform="translate(18, 18)">
+    <rect width="212" height="174" rx="10" fill="#FFFDF9" stroke="#CADBD6" stroke-width="1.5"/>
+    <!-- Speech bubble -->
+    <rect x="14" y="16" width="184" height="68" rx="12" fill="#E6F2F0" stroke="#B7D7D2" stroke-width="1.2"/>
+    <polygon points="56,84 68,96 76,84" fill="#E6F2F0"/>
+    <text x="25" y="39" font-family="Georgia, serif" font-size="12.2" font-style="italic" fill="#173C39">“Why does this fly keep</text>
+    <text x="25" y="57" font-family="Georgia, serif" font-size="12.2" font-style="italic" fill="#173C39">buzzing around while</text>
+    <text x="25" y="74" font-family="Georgia, serif" font-size="12.2" font-style="italic" fill="#173C39">I’m trying to play?”</text>
+    <!-- Speaker silhouette -->
+    <circle cx="52" cy="118" r="15" fill="#1E605B"/>
+    <path d="M26,162 C26,143 38,136 52,136 C66,136 78,143 78,162 Z" fill="#327A74"/>
+    <!-- Expressive voice ripples -->
+    <path d="M78,113 Q85,118 78,123" fill="none" stroke="#1E605B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M85,108 Q95,118 85,128" fill="none" stroke="#1E605B" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M92,103 Q105,118 92,133" fill="none" stroke="#1E605B" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+    <!-- Badge -->
+    <rect x="108" y="138" width="90" height="22" rx="11" fill="#E3F1EE"/>
+    <text x="153" y="153" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#154A46">HEAR THE VOICE</text>
+  </g>
+
+  <!-- CENTER: Waveform bridge -->
+  <g transform="translate(238, 78)">
+    <line x1="0" y1="26" x2="78" y2="26" stroke="#B4CCC7" stroke-width="2" stroke-dasharray="3 4"/>
+    <g fill="#1E605B">
+      <rect x="8" y="18" width="4" height="16" rx="2"/>
+      <rect x="17" y="12" width="4" height="28" rx="2"/>
+      <rect x="26" y="8" width="4" height="36" rx="2"/>
+      <rect x="35" y="15" width="4" height="22" rx="2"/>
+      <rect x="44" y="10" width="4" height="32" rx="2"/>
+      <rect x="53" y="19" width="4" height="14" rx="2"/>
+    </g>
+    <polygon points="68,18 82,26 68,34" fill="#1E605B"/>
+    <text x="41" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#1C524E">NO TRANSCRIPT</text>
+  </g>
+
+  <!-- RIGHT PANEL: Music Room with Piano & Buzzing Fly -->
+  <g transform="translate(330, 18)">
+    <rect width="212" height="174" rx="10" fill="url(#musicRoom)"/>
+
+    <!-- Warm upright piano body -->
+    <g transform="translate(96, 62)">
+      <!-- Wood cabinet -->
+      <rect x="0" y="0" width="98" height="112" rx="5" fill="#6E4431" stroke="#4D2E20" stroke-width="1.5"/>
+      <!-- Sheet music stand -->
+      <rect x="22" y="10" width="54" height="30" rx="2" fill="#FAF4E8"/>
+      <g stroke="#B8A995" stroke-width="1.4">
+        <line x1="28" y1="18" x2="70" y2="18"/>
+        <line x1="28" y1="24" x2="70" y2="24"/>
+        <line x1="28" y1="30" x2="62" y2="30"/>
+      </g>
+      <!-- Keyboard deck -->
+      <rect x="-4" y="48" width="106" height="24" rx="3" fill="#4D2E20"/>
+      <rect x="2" y="51" width="94" height="18" rx="2" fill="#FFFDF9"/>
+      <!-- Black keys -->
+      <g fill="#222026">
+        <rect x="11" y="51" width="6" height="11" rx="1"/>
+        <rect x="21" y="51" width="6" height="11" rx="1"/>
+        <rect x="37" y="51" width="6" height="11" rx="1"/>
+        <rect x="47" y="51" width="6" height="11" rx="1"/>
+        <rect x="57" y="51" width="6" height="11" rx="1"/>
+        <rect x="73" y="51" width="6" height="11" rx="1"/>
+        <rect x="83" y="51" width="6" height="11" rx="1"/>
+      </g>
+      <!-- Lower wood panel & pedals -->
+      <rect x="8" y="78" width="82" height="28" rx="3" fill="#5A3626"/>
+      <rect x="40" y="102" width="5" height="7" rx="1.5" fill="#E6B86A"/>
+      <rect x="51" y="102" width="5" height="7" rx="1.5" fill="#E6B86A"/>
+    </g>
+
+    <!-- Floating musical notes -->
+    <g fill="#F4C77B" opacity="0.88">
+      <circle cx="132" cy="40" r="3.5"/>
+      <rect x="134.5" y="25" width="2" height="15"/>
+      <circle cx="147" cy="36" r="3.5"/>
+      <rect x="149.5" y="21" width="2" height="15"/>
+      <polygon points="134.5,25 151.5,21 151.5,25 134.5,29"/>
+
+      <circle cx="172" cy="44" r="3"/>
+      <rect x="174" y="31" width="1.8" height="13"/>
+      <path d="M174,31 Q182,33 180,39" fill="none" stroke="#F4C77B" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Buzzing fly & dashed flight loop -->
+    <path d="M22,92 C36,42 74,40 68,68 C64,86 38,88 46,64 C52,46 80,48 88,36" fill="none" stroke="#9BD3CC" stroke-width="1.8" stroke-dasharray="3.5 3.5" opacity="0.85"/>
+    <!-- Fly icon at (88,36) -->
+    <g transform="translate(88, 36) rotate(-18)">
+      <!-- Translucent buzzing wings -->
+      <ellipse cx="-2" cy="-6" rx="7" ry="3.5" transform="rotate(-24)" fill="#DDF1EE" opacity="0.85"/>
+      <ellipse cx="3" cy="-6" rx="6.5" ry="3" transform="rotate(20)" fill="#DDF1EE" opacity="0.72"/>
+      <!-- Body -->
+      <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#1E1B18" stroke="#9BD3CC" stroke-width="0.9"/>
+      <circle cx="6" cy="-0.5" r="2.2" fill="#B84A2E"/>
+    </g>
+    <!-- Buzz text cues -->
+    <text x="20" y="42" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="#C7E4E0">bzzz…</text>
+    <text x="18" y="114" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#C7E4E0" opacity="0.78">bzzzz…</text>
+
+    <!-- Label -->
+    <rect x="12" y="144" width="84" height="20" rx="10" fill="rgba(255,253,249,0.16)"/>
+    <text x="54" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#EDF5F3">BUILD SCENE</text>
+  </g>
+</svg>
