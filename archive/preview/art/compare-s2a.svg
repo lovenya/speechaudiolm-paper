@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" role="img" aria-labelledby="ts2a ds2a">
+  <title id="ts2a">Speech to Audio: Direct SALM-S2A side by side with Text-Mediated Cascade</title>
+  <desc id="ds2a">Left panel shows Direct SALM-S2A going from speech waveform through frozen Whisper encoder and lightweight conditioner plus AudioLDM U-Net directly to environmental audio with no text intermediate. Right panel shows the 3-stage text cascade using Whisper ASR, Llama 3.3 70B, and Audio-Omni.</desc>
+  <rect width="960" height="290" rx="14" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5"/>
+
+  <!-- LEFT: DIRECT END-TO-END SALM-S2A -->
+  <g transform="translate(22, 20)">
+    <rect width="444" height="250" rx="12" fill="#EEF6F4" stroke="#B8D6D1" stroke-width="1.5"/>
+    <rect width="444" height="6" rx="3" fill="#1E605B"/>
+    <rect x="18" y="20" width="168" height="22" rx="11" fill="#D5ECE8"/>
+    <text x="102" y="34.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#144541">DIRECT END-TO-END · SALM-S2A</text>
+    <text x="424" y="34.5" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1F5E46">Lightweight · No text step</text>
+
+    <!-- Vertical flow boxes -->
+    <g transform="translate(46, 56)">
+      <rect width="352" height="32" rx="7" fill="#FFFDF9" stroke="#B8D6D1"/>
+      <text x="176" y="20.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1E1B18">Input Speech Waveform</text>
+
+      <line x1="176" y1="32" x2="176" y2="48" stroke="#1E605B" stroke-width="2"/>
+      <polygon points="171,44 176,51 181,44" fill="#1E605B"/>
+
+      <rect y="51" width="352" height="34" rx="7" fill="#FFFDF9" stroke="#B8D6D1"/>
+      <text x="176" y="72.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Frozen Whisper Encoder <tspan fill="#5A554E" font-weight="400">(keeps tone &amp; prosody)</tspan></text>
+
+      <line x1="176" y1="85" x2="176" y2="101" stroke="#1E605B" stroke-width="2"/>
+      <polygon points="171,97 176,104 181,97" fill="#1E605B"/>
+
+      <rect y="104" width="352" height="36" rx="7" fill="#1E605B"/>
+      <text x="176" y="126.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="650" fill="#FFFDF9">Conditioner + AudioLDM U-Net (217M learned)</text>
+
+      <line x1="176" y1="140" x2="176" y2="155" stroke="#1E605B" stroke-width="2"/>
+      <polygon points="171,151 176,158 181,151" fill="#1E605B"/>
+
+      <rect y="158" width="352" height="30" rx="7" fill="#D5ECE8" stroke="#9DC9C2"/>
+      <text x="176" y="177.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#144541">Generated Environmental Audio</text>
+    </g>
+  </g>
+
+  <!-- VS BADGE -->
+  <circle cx="480" cy="145" r="17" fill="#F4EFE6" stroke="#C8BCA8" stroke-width="1.5"/>
+  <text x="480" y="149.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#5A554E">VS</text>
+
+  <!-- RIGHT: TEXT-MEDIATED CASCADE (S2A) -->
+  <g transform="translate(494, 20)">
+    <rect width="444" height="250" rx="12" fill="#F7F3EC" stroke="#DDD3C4" stroke-width="1.5"/>
+    <rect width="444" height="6" rx="3" fill="#8C7E6D"/>
+    <rect x="18" y="20" width="166" height="22" rx="11" fill="#EAE2D6"/>
+    <text x="101" y="34.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#48423C">TEXT-MEDIATED CASCADE</text>
+    <text x="424" y="34.5" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6B635A">3 stages via plain text</text>
+
+    <g transform="translate(46, 56)">
+      <rect width="352" height="30" rx="7" fill="#FFFDF9" stroke="#D5CBBF"/>
+      <text x="176" y="19.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1E1B18">Input Speech Waveform</text>
+
+      <line x1="176" y1="30" x2="176" y2="41" stroke="#8C7E6D" stroke-width="1.8"/>
+      <polygon points="171.5,38 176,44 180.5,38" fill="#8C7E6D"/>
+
+      <rect y="44" width="352" height="30" rx="7" fill="#FFFDF9" stroke="#D5CBBF"/>
+      <text x="176" y="63.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Whisper large-v3 ASR <tspan fill="#78716C" font-weight="400">→ plain transcript</tspan></text>
+
+      <line x1="176" y1="74" x2="176" y2="85" stroke="#8C7E6D" stroke-width="1.8"/>
+      <polygon points="171.5,82 176,88 180.5,82" fill="#8C7E6D"/>
+
+      <rect y="88" width="352" height="30" rx="7" fill="#4A443F"/>
+      <text x="176" y="107.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="650" fill="#FFFDF9">Llama 3.3 70B Instruct <tspan fill="#D9CFC3" font-weight="400">→ scene description</tspan></text>
+
+      <line x1="176" y1="118" x2="176" y2="129" stroke="#8C7E6D" stroke-width="1.8"/>
+      <polygon points="171.5,126 176,132 180.5,126" fill="#8C7E6D"/>
+
+      <rect y="132" width="352" height="28" rx="7" fill="#FFFDF9" stroke="#D5CBBF"/>
+      <text x="176" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Audio-Omni <tspan fill="#78716C" font-weight="400">(text-to-audio)</tspan></text>
+
+      <line x1="176" y1="160" x2="176" y2="167" stroke="#8C7E6D" stroke-width="1.8"/>
+      <polygon points="171.5,164 176,170 180.5,164" fill="#8C7E6D"/>
+
+      <rect y="170" width="352" height="24" rx="6" fill="#EAE2D6" stroke="#D5CBBF"/>
+      <text x="176" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#48423C">Generated Environmental Audio</text>
+    </g>
+  </g>
+</svg>

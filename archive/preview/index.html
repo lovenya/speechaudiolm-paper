@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="SpeechAudioLM: generating natural speech from everyday audio scenes, and environmental audio from speech, directly in audio without going through text.">
   <title>SpeechAudioLM · Contextual Audio–Speech Co-Synthesis</title>
-  <link rel="stylesheet" href="style.css?v=20261208p6">
+  <link rel="stylesheet" href="style.css?v=20261208p7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
     <section class="hero">
       <div class="container">
         <span class="chapter-badge">Paper Companion · Listen &amp; Explore</span>
-        <h1>What would someone say in this scene?<br>What sounds are happening around this voice?</h1>
+        <h1 style="font-size:clamp(27px,3.2vw,40px);line-height:1.22">Hear a sound and generate what someone there would say.<br>Hear someone speak and generate the sound around them.</h1>
         <p class="lead">Modeling both directions directly in audio — without turning sound into text first.</p>
 
         <div id="hero-task-pairs" class="pair-grid" aria-live="polite">
@@ -45,19 +45,22 @@
           <a class="btn" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">SALM-Eval &amp; Metrics Code ↗</a>
         </div>
 
-        <div class="contrib-grid" aria-label="Paper contributions">
-          <a class="contrib-card" href="#story-dataset">
-            <span class="contrib-num">1</span>
-            <div><strong>New Task &amp; Dataset</strong><span>Bidirectional audio–speech co-synthesis (~20K pairs per direction).</span></div>
-          </a>
-          <a class="contrib-card" href="#story-geval">
-            <span class="contrib-num">2</span>
-            <div><strong>Evaluation Metric (SALM-Eval)</strong><span>Reference-free audio-LLM judge scoring quality and contextual fit.</span></div>
-          </a>
-          <a class="contrib-card" href="#story-models">
-            <span class="contrib-num">3</span>
-            <div><strong>Model Benchmark</strong><span>Direct end-to-end SALM models compared against text cascades.</span></div>
-          </a>
+        <div class="contrib-wrap" aria-label="Our contributions">
+          <p class="contrib-kicker">Our Contributions</p>
+          <div class="contrib-grid">
+            <a class="contrib-card" href="#story-dataset">
+              <div class="contrib-head"><span class="contrib-num">1</span><strong>New Task &amp; Dataset</strong></div>
+              <span class="contrib-desc">Bidirectional audio–speech co-synthesis (~20K pairs per direction).</span>
+            </a>
+            <a class="contrib-card" href="#story-geval">
+              <div class="contrib-head"><span class="contrib-num">2</span><strong>Evaluation Metric (SALM-Eval)</strong></div>
+              <span class="contrib-desc">Reference-free audio-LLM judge scoring quality and contextual fit.</span>
+            </a>
+            <a class="contrib-card" href="#story-models">
+              <div class="contrib-head"><span class="contrib-num">3</span><strong>Model Benchmark</strong></div>
+              <span class="contrib-desc">Direct end-to-end SALM models compared against text cascades.</span>
+            </a>
+          </div>
         </div>
 
         <div class="hero-meta">
@@ -139,7 +142,7 @@
         </div>
 
         <div class="illustration-frame">
-          <img src="art/geval-pillars.svg" width="960" height="220" alt="Audio-native judge listening directly to raw audio across two pillars: Output Quality and Input-Output Alignment">
+          <img src="art/geval-pillars.svg?v=20261208p7" width="960" height="220" alt="Audio-native judge listening directly to raw audio across two pillars: Output Quality and Input-Output Alignment">
         </div>
 
         <div class="pillars-grid">
@@ -205,53 +208,21 @@
           <a class="btn primary" href="model.html">Inspect architecture &amp; training →</a>
         </div>
 
-        <div class="illustration-frame">
-          <img src="art/e2e-vs-cascade.svg?v=20261206p3" width="960" height="220" alt="Side by side diagram comparing direct SALM against a text-mediated cascade">
-        </div>
-
-        <div class="dir-compare-grid">
-          <article class="dir-compare-card s2a">
-            <span class="dir-pill s2a" style="width:fit-content">Speech → Audio</span>
-            <div class="vs-split">
-              <div class="vs-box direct">
-                <h4>Direct · SALM-S2A</h4>
-                <p>Stays in audio from start to finish with no text intermediate, keeping it lightweight and preserving vocal tone. Performs on par with or better than the cascade.</p>
-              </div>
-              <div class="vs-box">
-                <h4>Text Cascade</h4>
-                <p>Transcribes speech to plain text before generating background audio, which can drop vocal cues like tone and urgency.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="dir-compare-card a2s">
-            <span class="dir-pill" style="width:fit-content">Audio → Speech</span>
-            <div class="vs-split">
-              <div class="vs-box direct">
-                <h4>Direct · SALM-A2S (base &amp; hier)</h4>
-                <p>Lightweight end-to-end models with no text intermediate. Adding hierarchical coarse-to-fine planning (<strong>SALM-A2S-hier</strong>) improves over <strong>base</strong>.</p>
-              </div>
-              <div class="vs-box">
-                <h4>Text Cascade</h4>
-                <p>Multi-stage caption → text → speech pipeline serving as a strong upper baseline for spoken fluency.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="pair-grid" style="margin-top:26px">
-          <div>
-            <h3>Speech → Audio · Full Test (1,878 clips)</h3>
-            <div id="home-results-s2a"></div>
+        <div class="model-toggle-bar">
+          <div class="segmented" role="group" aria-label="Switch direction diagram">
+            <button type="button" data-model-dir="s2a" aria-pressed="true">Speech → Audio</button>
+            <button type="button" data-model-dir="a2s" aria-pressed="false">Audio → Speech</button>
           </div>
-          <div>
-            <h3>Audio → Speech · Full Test (2,197 clips)</h3>
-            <div id="home-results-a2s"></div>
-          </div>
+          <p id="model-toggle-note" class="model-toggle-note">Direct <strong>SALM-S2A</strong> stays in audio end-to-end — lightweight, preserves vocal tone, and matches or beats the cascade.</p>
         </div>
 
-        <div class="btn-row">
-          <a class="btn primary" href="model.html">See full diagrams &amp; training settings</a>
+        <div class="illustration-frame" style="margin-top:8px">
+          <img id="model-compare-img" src="art/compare-s2a.svg?v=20261208p7" width="960" height="290" alt="Side by side diagram comparing direct SALM-S2A against the Speech-to-Audio text cascade">
+        </div>
+
+        <div class="btn-row" style="margin-top:22px">
+          <a class="btn primary" href="model.html#results">See full test scores →</a>
+          <a class="btn" href="model.html">Architecture diagrams &amp; training settings</a>
         </div>
       </div>
     </section>
@@ -293,6 +264,6 @@
 
   <script src="../site-data.js?v=20261206b"></script>
   <script src="../../data.js?v=20261208p6"></script>
-  <script src="app.js?v=20261208p6"></script>
+  <script src="app.js?v=20261208p7"></script>
 </body>
 </html>

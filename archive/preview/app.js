@@ -123,11 +123,11 @@
     },
     {
       id: 'matched_mismatch',
-      label: 'Matched vs. Mismatched · Human Study',
+      label: 'Matched vs. Mismatched User Study',
       tone: 'highlight',
       defaultDirection: 'a2s',
-      tagline: 'Listening-test clips with human ratings & mismatched anchors',
-      description: 'Examples from our 20-rater human listening study comparing matched ground truth, SALM models, the text cascade, and deliberately mismatched low anchors (0–100 human scale). Switch directions above to hear both A2S and S2A.',
+      tagline: 'Matched vs. Mismatched User Study',
+      description: 'We asked 20 human raters to score matched ground truth, SALM outputs, the text cascade, and deliberately mismatched low anchors (0–100 scale) across both directions.',
       items: [],
     },
     {
@@ -349,17 +349,59 @@
   const homeClusterGrid = $('#home-cluster-grid');
   if (homeClusterGrid) {
     const tagTone = t => t === 'low' ? 'low' : t === 'teal' ? 'teal' : (t === 'compare' || t === 'highlight') ? 'ochre' : '';
-    const cardTone = t => t === 'low' ? 'failure' : t === 'teal' ? 'win' : t === 'compare' ? 'compare' : t === 'highlight' ? 'highlight' : 'strong';
-    homeClusterGrid.innerHTML = CLUSTERS.filter(c => c.id !== 'all' && (c.id !== 'matched_mismatch' || humanStudy?.examples?.length)).map(c => {
-      const cnt = c.id === 'matched_mismatch' ? (humanStudy?.examples?.length || 20) : c.items.length;
-      return `
+    const cardTone = t => t === 'low' ? 'failure' : t === 'teal' ? 'win' : t === 'compare' ? 'compare' : t === 'highlight' ? 'featured' : 'strong';
+    const regular = CLUSTERS.filter(c => c.id !== 'all' && c.id !== 'matched_mismatch');
+    const featured = humanStudy?.examples?.length ? CLUSTERS.find(c => c.id === 'matched_mismatch') : null;
+    const regularHtml = regular.map(c => `
       <a class="cluster-card ${cardTone(c.tone)}" href="examples.html?cluster=${c.id}&direction=${c.defaultDirection}">
-        <span class="cluster-tag ${tagTone(c.tone)}">${esc(c.label)} · ${cnt} clips</span>
+        <span class="cluster-tag ${tagTone(c.tone)}">${esc(c.label)} · ${c.items.length} clips</span>
         <h3>${esc(c.tagline)}</h3>
         <span class="cluster-foot">Listen →</span>
       </a>
-    `;
-    }).join('');
+    `).join('');
+    const featuredHtml = featured ? `
+      <a class="cluster-card featured" href="examples.html?cluster=${featured.id}&direction=${featured.defaultDirection}">
+        <div class="featured-row">
+          <div class="featured-main">
+            <div class="featured-meta">
+              <span class="cluster-tag ochre">User Study · ${humanStudy.examples.length} clips · ${humanStudy.raters || 20} raters</span>
+              <span class="featured-hint">Hover for study details</span>
+            </div>
+            <h3 style="font-size:19px;margin:2px 0 0">Matched vs. Mismatched User Study</h3>
+          </div>
+          <span class="cluster-foot">Explore user study clips →</span>
+        </div>
+        <div class="featured-hover-brief">${esc(featured.description)}</div>
+      </a>
+    ` : '';
+    homeClusterGrid.innerHTML = regularHtml + featuredHtml;
+  }
+
+  // Interactive Chapter 3 model direction toggle on Story page
+  const modelImg = $('#model-compare-img');
+  const modelNote = $('#model-toggle-note');
+  if (modelImg) {
+    const MODEL_VIEWS = {
+      s2a: {
+        src: 'art/compare-s2a.svg?v=20261208p7',
+        alt: 'Side by side diagram comparing direct SALM-S2A against the Speech-to-Audio text cascade',
+        note: 'Direct <strong>SALM-S2A</strong> stays in audio end-to-end — lightweight, preserves vocal tone, and matches or beats the cascade.',
+      },
+      a2s: {
+        src: 'art/compare-a2s.svg?v=20261208p7',
+        alt: 'Side by side diagram comparing direct SALM-A2S (base and hierarchical) against the Audio-to-Speech text cascade',
+        note: 'Direct <strong>SALM-A2S</strong> stays in audio with two variants (<strong>base</strong> &amp; <strong>hierarchical</strong>), where hierarchical planning improves quality.',
+      },
+    };
+    $$('[data-model-dir]').forEach(btn => btn.addEventListener('click', () => {
+      const dir = btn.dataset.modelDir;
+      const view = MODEL_VIEWS[dir];
+      if (!view) return;
+      $$('[data-model-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modelDir === dir)));
+      modelImg.src = view.src;
+      modelImg.alt = view.alt;
+      if (modelNote) modelNote.innerHTML = view.note;
+    }));
   }
 
   // ==================== 2. DATASET DEEP-DIVE ====================
@@ -744,7 +786,6 @@
           const utm = direction === 'a2s' ? s.scores?.a2s?.ours?.utmos : null;
           return `<button type="button" class="rail-item" data-pick="${esc(s.sample_id)}" aria-current="${s.sample_id === selectedId}">
             <strong>${String(i + 1).padStart(2, '0')} · ${esc(title.length > 74 ? title.slice(0, 74) + '…' : title)}</strong>
-            ${e.note ? `<span class="rail-note">${esc(e.note)}</span>` : ''}
             <span class="rail-scores">
               <span>${direction === 'a2s' ? 'SALM-hier' : 'SALM-S2A'} ${fmt2(scOurs)}</span>
               <span>Casc ${fmt2(scCasc)}</span>
@@ -790,7 +831,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:16px">
               <h3 style="margin:0">Matched reference, models &amp; mismatched low anchor</h3>
-              <span class="small-note">Human ratings on 0–100 scale (20 raters total, 6 per clip)</span>
+              <span class="small-note">Human ratings on 0–100 scale (${humanStudy?.raters || 20} raters total · ${ex.systems[0]?.n || ''} rated this clip)</span>
             </div>
             <div class="systems-row cols-2" style="margin-top:12px">
               ${orderedSys.map(s => renderHumanCard(ex, s)).join('')}
@@ -817,7 +858,6 @@
               <button type="button" class="btn subtle" id="ex-next" ${activeIdx >= entries.length - 1 ? 'disabled' : ''}>Next →</button>
             </div>
           </div>
-          ${activeEntry.note ? `<div class="why-callout${calloutTone}"><strong>Why we included this clip:</strong> ${esc(activeEntry.note)}</div>` : ''}
           <h2 style="font-size:24px;margin-bottom:14px">${esc(isA2s ? s.audio_caption : `“${s.speech_text}”`)}</h2>
           <div class="pair-grid" style="margin-top:0">
             <div class="audio-slot">

@@ -742,26 +742,39 @@ tbody tr:hover { background: var(--ivory); }
 .metric-tip:hover .tooltip, .metric-tip:focus-within .tooltip { display: block; }
 
 /* Contributions glance strip */
+.contrib-wrap { margin: 28px 0 6px; }
+.contrib-kicker {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px 2px;
+}
 .contrib-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin: 26px 0 6px;
 }
 .contrib-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 15px 18px;
+  padding: 16px 18px;
   text-decoration: none;
   color: inherit;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
   box-shadow: var(--shadow-sm);
   transition: border-color .15s, transform .15s;
 }
 .contrib-card:hover { border-color: var(--teal); transform: translateY(-1px); }
+.contrib-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .contrib-num {
   flex: none;
   width: 24px;
@@ -774,10 +787,90 @@ tbody tr:hover { background: var(--ivory); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1px;
+  line-height: 1;
 }
-.contrib-card strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.3; }
-.contrib-card span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.contrib-head strong { font-size: 14.5px; color: var(--ink); line-height: 1.25; }
+.contrib-card span.contrib-desc { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.48; padding-left: 34px; }
+
+/* Interactive model direction switcher */
+.model-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 12px;
+}
+.model-toggle-note {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Featured full-width User Study card on Row 3 */
+.cluster-card.featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #fbf4e2 0%, #f5e9cd 100%);
+  border: 1.5px solid #dec998;
+  border-left: 5px solid var(--ochre);
+  border-top: 1.5px solid #dec998;
+  padding: 20px 24px;
+  gap: 0;
+}
+.cluster-card.featured:hover {
+  border-color: var(--ochre);
+  box-shadow: 0 8px 24px rgba(159, 103, 20, .12);
+}
+.featured-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.featured-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.featured-hint {
+  font-size: 11.5px;
+  color: var(--ochre);
+  opacity: .85;
+  font-weight: 550;
+}
+.featured-hover-brief {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  transition: max-height .26s ease, opacity .22s ease, margin-top .22s ease;
+}
+.cluster-card.featured:hover .featured-hover-brief,
+.cluster-card.featured:focus-visible .featured-hover-brief {
+  max-height: 90px;
+  opacity: 1;
+  margin-top: 10px;
+}
+.cluster-card.featured .cluster-foot {
+  margin-top: 0;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--ochre);
+  color: #fffdf9;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
 
 /* Per-direction model comparison cards */
 .dir-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 22px 0; }
