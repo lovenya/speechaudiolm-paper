@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const data = window.PAPER_DATA;
+  const humanStudy = window.DATA || null;
   if (!data) return;
 
   const $ = sel => document.querySelector(sel);
@@ -107,7 +108,7 @@
     {
       id: 'hier_vs_flat',
       label: 'SALM-A2S: Hier vs Base',
-      tone: 'strong',
+      tone: 'compare',
       defaultDirection: 'a2s',
       tagline: 'Hearing what coarse-to-fine planning actually changes',
       description: 'Compare SALM-A2S-hier and SALM-A2S-base on the same inputs. Most clips show why planning a coarse sketch helps, and the last clip shows an honest case where base wins instead.',
@@ -119,6 +120,15 @@
         { id: 'HIn9yehxHUA', note: 'SALM-A2S-hier 4.20 vs SALM-A2S-base 2.40. Creaking door closing.' },
         { id: '4eRNFP10zjk', note: 'Reverse case: SALM-A2S-base scores 5.00 while SALM-A2S-hier drops to 2.40 (buzzing with piano).' },
       ],
+    },
+    {
+      id: 'matched_mismatch',
+      label: 'Matched vs. Mismatched · Human Study',
+      tone: 'highlight',
+      defaultDirection: 'a2s',
+      tagline: 'Listening-test clips with human ratings & mismatched anchors',
+      description: 'Examples from our 20-rater human listening study comparing matched ground truth, SALM models, the text cascade, and deliberately mismatched low anchors (0–100 human scale). Switch directions above to hear both A2S and S2A.',
+      items: [],
     },
     {
       id: 'geval_failures',
@@ -235,8 +245,6 @@
     const block = data.geval.matchedMismatch?.[dir];
     if (!block) return '';
     const crits = ALIGN_CRITS(dir);
-    const pqM = block.scores.matched.perceptual_audio_quality;
-    const pqMis = block.scores.mismatched.perceptual_audio_quality;
     return `<div class="bar-card">
       <div class="task-card-top" style="margin-bottom:14px">
         <span class="dir-pill ${dir === 's2a' ? 's2a' : ''}">${dir === 'a2s' ? 'Audio → Speech' : 'Speech → Audio'}</span>
@@ -255,7 +263,6 @@
           <div class="bar-row"><span class="bar-label">Wrong pair</span><span class="bar-track"><span class="bar-fill muted" style="width:${(mis / 5 * 100).toFixed(1)}%"></span></span><span class="bar-val">${fmt2(mis)}</span></div>
         </div>`;
       }).join('')}
-      <p class="small-note" style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--dark-line, var(--line))">Meanwhile, output-only <strong>Perceptual Quality (PQ)</strong> barely moves (<strong>${fmt2(pqM)}</strong> matched vs <strong>${fmt2(pqMis)}</strong> mismatched), because the output clip itself never changed.</p>
     </div>`;
   }
 
@@ -284,9 +291,8 @@
         <div class="audio-slot">
           <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SALM-A2S-hier)</span><strong>SALM-Eval ${fmt2(sTrain.judgments?.a2s?.ours?.score)} / 5</strong></div>
           <audio controls preload="none" src="${esc(mediaSrc(sTrain.files.a2s_model_b))}"></audio>
-          <p class="slot-text"><em>Paired reference (one possible answer):</em> “${esc(sTrain.speech_text)}”</p>
         </div>
-        <a class="text-link" href="examples.html?cluster=a2s_strong&direction=a2s&sample=${esc(sTrain.sample_id)}" style="margin-top:auto">Compare SALM-A2S &amp; cascade on this train scene →</a>
+        <a class="text-link" href="examples.html?cluster=a2s_strong&direction=a2s&sample=${esc(sTrain.sample_id)}" style="margin-top:auto">Compare our model and the cascade →</a>
       </article>
 
       <article class="task-card s2a">
@@ -306,9 +312,8 @@
         <div class="audio-slot">
           <div class="audio-slot-head"><span class="slot-role">Our Direct Model (SALM-S2A)</span><strong>SALM-Eval ${fmt2(sSnore.judgments?.s2a?.ours?.score)} / 5</strong></div>
           <audio controls preload="none" src="${esc(mediaSrc(sSnore.files.s2a_ours))}"></audio>
-          <p class="slot-text">SALM-S2A scores <strong>${fmt2(sSnore.judgments?.s2a?.ours?.score)}</strong> here, while the 70B text cascade scores <strong>${fmt2(sSnore.judgments?.s2a?.cascade?.score)}</strong>.</p>
         </div>
-        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sSnore.sample_id)}" style="margin-top:auto">Hear SALM-S2A vs. the 70B cascade here →</a>
+        <a class="text-link" href="examples.html?cluster=s2a_wins&direction=s2a&sample=${esc(sSnore.sample_id)}" style="margin-top:auto">Compare our model and the cascade →</a>
       </article>`;
     bindExclusiveAudio(heroPairs);
   }
@@ -332,8 +337,7 @@
           <audio controls preload="none" src="${esc(mediaSrc(s.files.reference_speech))}"></audio>
           <p class="slot-text"><strong>Transcript:</strong> “${esc(s.speech_text)}”</p>
         </div>
-      </div>
-      <p class="small-note" style="margin:12px 0 0"><strong>Why these two were paired (saved dataset note):</strong> ${esc(s.reasoning)}</p>`;
+      </div>`;
     bindExclusiveAudio(homeDatasetSample);
   }
 
@@ -344,16 +348,18 @@
 
   const homeClusterGrid = $('#home-cluster-grid');
   if (homeClusterGrid) {
-    const tagTone = t => t === 'low' ? 'low' : t === 'teal' ? 'teal' : '';
-    const cardTone = t => t === 'low' ? 'failure' : t === 'teal' ? 'win' : 'strong';
-    homeClusterGrid.innerHTML = CLUSTERS.filter(c => c.id !== 'all').map(c => `
+    const tagTone = t => t === 'low' ? 'low' : t === 'teal' ? 'teal' : (t === 'compare' || t === 'highlight') ? 'ochre' : '';
+    const cardTone = t => t === 'low' ? 'failure' : t === 'teal' ? 'win' : t === 'compare' ? 'compare' : t === 'highlight' ? 'highlight' : 'strong';
+    homeClusterGrid.innerHTML = CLUSTERS.filter(c => c.id !== 'all' && (c.id !== 'matched_mismatch' || humanStudy?.examples?.length)).map(c => {
+      const cnt = c.id === 'matched_mismatch' ? (humanStudy?.examples?.length || 20) : c.items.length;
+      return `
       <a class="cluster-card ${cardTone(c.tone)}" href="examples.html?cluster=${c.id}&direction=${c.defaultDirection}">
-        <span class="cluster-tag ${tagTone(c.tone)}">${esc(c.label)} · ${c.items.length} clips</span>
+        <span class="cluster-tag ${tagTone(c.tone)}">${esc(c.label)} · ${cnt} clips</span>
         <h3>${esc(c.tagline)}</h3>
-        <p>${esc(c.description)}</p>
-        <span class="cluster-foot">Listen to these clips →</span>
+        <span class="cluster-foot">Listen →</span>
       </a>
-    `).join('');
+    `;
+    }).join('');
   }
 
   // ==================== 2. DATASET DEEP-DIVE ====================
@@ -554,6 +560,18 @@
     function currentEntries() {
       const c = activeCluster();
       const q = searchQuery.trim().toLowerCase();
+      if (c.id === 'matched_mismatch') {
+        let list = (humanStudy?.examples || []).filter(ex => ex.dir === direction).map(ex => ({
+          humanEx: ex,
+          sample: { sample_id: ex.id, audio_caption: ex.caption, speech_text: ex.text },
+          note: '',
+          preferredDir: ex.dir,
+        }));
+        if (q) {
+          list = list.filter(e => [e.humanEx.id, e.humanEx.caption, e.humanEx.text, e.humanEx.anchorCaption, e.humanEx.anchorText].join(' ').toLowerCase().includes(q));
+        }
+        return list;
+      }
       let list;
       if (c.id === 'all') {
         list = data.samples.map(s => ({ sample: s, note: '', preferredDir: null }));
@@ -567,6 +585,49 @@
         list = list.filter(e => [e.sample.sample_id, e.sample.audio_caption, e.sample.speech_text, e.note].join(' ').toLowerCase().includes(q));
       }
       return list;
+    }
+
+    function humanSysLabel(dir, k) {
+      if (k === 'gt') return ['Matched Reference', 'Ground truth'];
+      if (k === 'anchor') return ['Deliberate Mismatch', 'Mismatched (low anchor)'];
+      if (k === 'cascaded') return ['Text Cascade', 'Text cascade'];
+      if (k === 'model_b') return ['Direct SALM', 'SALM-A2S-hier'];
+      if (k === 'model_a') return ['Direct SALM', 'SALM-A2S-base'];
+      if (k === 'ours') return ['Direct SALM', 'SALM-S2A'];
+      return ['', k];
+    }
+
+    function renderHumanCard(ex, s) {
+      const [role, name] = humanSysLabel(ex.dir, s.k);
+      const isAnchor = s.k === 'anchor';
+      const isA2s = ex.dir === 'a2s';
+      const lo = s.scores?.length ? Math.min(...s.scores) : null;
+      const hi = s.scores?.length ? Math.max(...s.scores) : null;
+      const fillCls = isAnchor ? 'anchor' : (s.mean < 50 ? 'mid' : '');
+      const sub = s.k === 'gt'
+        ? (isA2s ? `“${ex.text}”` : ex.caption)
+        : isAnchor
+        ? `Wrong source: ${isA2s ? `“${ex.anchorText}”` : ex.anchorCaption}`
+        : '';
+      const badgeCls = s.mean >= 65 ? 'high' : s.mean >= 35 ? 'mid' : 'low';
+      return `<article class="sys-card${isAnchor ? ' anchor-card' : ''}">
+        <div class="sys-head">
+          <div>
+            <span class="small-note" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${esc(role)}</span>
+            <h3>${esc(name)}</h3>
+            ${sub ? `<p class="sys-sub">${esc(sub)}</p>` : ''}
+          </div>
+          <span class="score-badge ${badgeCls}">${s.mean.toFixed(1)}</span>
+        </div>
+        <audio controls preload="none" src="../../audio/${esc(ex.dir)}_${esc(ex.id)}_${esc(s.k)}.mp3"></audio>
+        <div class="human-meter">
+          <div class="human-meter-head">
+            <span>Human rating (${s.n} raters${lo !== null ? ` · range ${lo}–${hi}` : ''})</span>
+            <strong>${s.mean.toFixed(1)} / 100</strong>
+          </div>
+          <span class="human-track"><span class="human-fill ${fillCls}" style="width:${Math.max(0, Math.min(100, s.mean)).toFixed(1)}%"></span></span>
+        </div>
+      </article>`;
     }
 
     function syncUrl() {
@@ -632,8 +693,8 @@
 
       const pills = $('#cluster-pills');
       if (pills) {
-        pills.innerHTML = CLUSTERS.map(cl => {
-          const cnt = cl.id === 'all' ? data.samples.length : cl.items.length;
+        pills.innerHTML = CLUSTERS.filter(cl => cl.id !== 'matched_mismatch' || humanStudy?.examples?.length).map(cl => {
+          const cnt = cl.id === 'all' ? data.samples.length : cl.id === 'matched_mismatch' ? (humanStudy?.examples?.length || 20) : cl.items.length;
           const failCls = cl.tone === 'low' ? ' failure-pill' : '';
           return `<button type="button" class="pill-btn${failCls}" data-cluster="${cl.id}" aria-pressed="${cl.id === clusterId}">${esc(cl.label)}<span class="pill-count">${cnt}</span></button>`;
         }).join('');
@@ -664,6 +725,20 @@
         railList.innerHTML = entries.map((e, i) => {
           const s = e.sample;
           const title = direction === 'a2s' ? s.audio_caption : `“${s.speech_text}”`;
+          if (e.humanEx) {
+            const hx = e.humanEx;
+            const gt = hx.systems.find(x => x.k === 'gt')?.mean;
+            const anc = hx.systems.find(x => x.k === 'anchor')?.mean;
+            const salm = hx.systems.find(x => x.k === (direction === 'a2s' ? 'model_b' : 'ours'))?.mean;
+            return `<button type="button" class="rail-item" data-pick="${esc(s.sample_id)}" aria-current="${s.sample_id === selectedId}">
+              <strong>${String(i + 1).padStart(2, '0')} · ${esc(title.length > 74 ? title.slice(0, 74) + '…' : title)}</strong>
+              <span class="rail-scores">
+                <span>Matched ${Number.isFinite(gt) ? gt.toFixed(0) : '—'}</span>
+                <span>SALM ${Number.isFinite(salm) ? salm.toFixed(0) : '—'}</span>
+                <span>Mismatched ${Number.isFinite(anc) ? anc.toFixed(0) : '—'}</span>
+              </span>
+            </button>`;
+          }
           const scOurs = s.judgments?.[direction]?.ours?.score;
           const scCasc = s.judgments?.[direction]?.cascade?.score;
           const utm = direction === 'a2s' ? s.scores?.a2s?.ours?.utmos : null;
@@ -689,6 +764,41 @@
 
       if (!activeEntry) {
         explorerStage.innerHTML = `<div class="stage-card"><p class="muted">No clips match that search in this group. Clear the search or switch to “All 100 Clips”.</p></div>`;
+        syncUrl();
+        return;
+      }
+
+      if (activeEntry.humanEx) {
+        const ex = activeEntry.humanEx;
+        const isA2s = direction === 'a2s';
+        const order = isA2s ? ['gt', 'model_b', 'model_a', 'cascaded', 'anchor'] : ['gt', 'ours', 'cascaded', 'anchor'];
+        const orderedSys = order.map(k => ex.systems.find(x => x.k === k)).filter(Boolean);
+        explorerStage.innerHTML = `
+          <div class="stage-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+              <span class="chapter-badge ${isA2s ? '' : 'teal'}" style="margin:0">${isA2s ? 'Audio → Speech' : 'Speech → Audio'} · Human Study · ${activeIdx + 1} / ${entries.length}</span>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn subtle" id="ex-prev" ${activeIdx <= 0 ? 'disabled' : ''}>← Prev</button>
+                <button type="button" class="btn subtle" id="ex-next" ${activeIdx >= entries.length - 1 ? 'disabled' : ''}>Next →</button>
+              </div>
+            </div>
+            <h2 style="font-size:24px;margin-bottom:14px">${esc(isA2s ? ex.caption : `“${ex.text}”`)}</h2>
+            <div class="audio-slot" style="margin-bottom:18px">
+              <div class="audio-slot-head"><span class="slot-role">Input</span><strong>${isA2s ? 'Environmental Audio' : 'Situated Speech'}</strong></div>
+              <audio controls preload="none" src="../../audio/${esc(ex.dir)}_${esc(ex.id)}_input.mp3"></audio>
+              <p class="slot-text">${esc(isA2s ? ex.caption : `“${ex.text}”`)}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:16px">
+              <h3 style="margin:0">Matched reference, models &amp; mismatched low anchor</h3>
+              <span class="small-note">Human ratings on 0–100 scale (20 raters total, 6 per clip)</span>
+            </div>
+            <div class="systems-row cols-2" style="margin-top:12px">
+              ${orderedSys.map(s => renderHumanCard(ex, s)).join('')}
+            </div>
+          </div>`;
+        bindExclusiveAudio(explorerStage);
+        $('#ex-prev')?.addEventListener('click', () => { if (activeIdx > 0) { selectedId = entries[activeIdx - 1].sample.sample_id; renderExplorer(); } });
+        $('#ex-next')?.addEventListener('click', () => { if (activeIdx < entries.length - 1) { selectedId = entries[activeIdx + 1].sample.sample_id; renderExplorer(); } });
         syncUrl();
         return;
       }
