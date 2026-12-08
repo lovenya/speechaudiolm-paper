@@ -1,8 +1,221 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Research supplement for SpeechAudioLM. Explore paired audio and speech, compare systems, and inspect criterion-level evaluation evidence."><title>Research supplement · SpeechAudioLM</title><link rel="stylesheet" href="style.css?v=20261206b"></head>
-<body class="page-index"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="index.html">SpeechAudioLM<span>Research supplement</span></a><nav aria-label="Main navigation"><a href="dataset.html">Dataset</a><a href="geval.html">G-Eval Audio</a><a href="model.html">Model</a><a href="results.html">Results</a><a href="examples.html">Explore examples</a><a href="preview/index.html" class="nav-preview">New design preview ↗</a></nav></header>
-<main id="main">
-<div class="reading-width"><section class="intro"><p class="eyebrow">Dataset · Evaluation · Models</p><h1>Contextual Audio–Speech Co-Synthesis</h1><p class="lead">A bidirectional task: generate plausible speech from an acoustic scene, or a plausible soundscape from situated speech.</p><p>This companion to the paper brings together paired examples, system comparisons, and the evidence behind each evaluation.</p><section class="task-intro" aria-labelledby="task-intro-title"><div class="task-intro-heading"><p class="eyebrow">Hear the task</p><h2 id="task-intro-title">Two directions, two examples.</h2><p class="quiet">Each input sits beside one paired reference from the test set. The reference is a plausible target, not a model generation.</p></div><div id="task-previews" class="task-preview-grid"><p class="quiet">Loading paired examples…</p></div></section><div class="actions"><a class="button primary" href="examples.html">Explore matched examples <span aria-hidden="true">↗</span></a><a class="button" href="results.html">Read the results</a></div><nav class="actions" aria-label="Code repositories"><a class="button" href="https://github.com/lovenya/SALM-model">Model training &amp; inference code <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/lovenya/SpeechAudioLM">Evaluation suite (G-Eval &amp; other evaluations) <span aria-hidden="true">↗</span></a></nav><p class="paper-authors">Lovenya Jain · Pooneh Mousavi · Yingzhi Wang · Mirco Ravanelli · Cem Subakan</p><p class="quiet">Contact: <a href="mailto:lovenya2002@gmail.com">lovenya2002@gmail.com</a></p></section>
-<section class="contribution-grid" aria-label="Three contributions"><a class="contribution" href="dataset.html"><span class="number">01 / DATASET</span><h2>A pair, in context</h2><p>Listen to audio and speech, read the pairing rationale, and see how direction-specific clean splits were built.</p><span class="text-link">Meet the dataset →</span></a><a class="contribution" href="geval.html"><span class="number">02 / EVALUATION</span><h2>A score, explained</h2><p>Compare five criterion means and matched/mismatched controls, then hear examples behind high and low ratings.</p><span class="text-link">Understand G-Eval Audio →</span></a><a class="contribution" href="model.html"><span class="number">03 / MODEL</span><h2>Across both directions</h2><p>Follow waveform generation, renderer training, and the flat and hierarchical acoustic content LMs.</p><span class="text-link">See the architecture →</span></a></section>
-<section class="section getting-started"><div><p class="eyebrow">A place to start</p><h2>Follow one example all the way through.</h2><p>Keep the same pair while switching direction or comparing systems. Listen first, inspect the five scores, and follow the feedback down to the exact evaluation prompt.</p></div><ol class="reading-path"><li><span>1</span>Input & paired reference</li><li><span>2</span>Model & cascade outputs</li><li><span>3</span>Five ratings → feedback → prompt</li></ol></section>
-<section class="section compact-note"><strong><span data-count>100</span> shared test IDs.</strong><p>The listening subset uses the same IDs in both directions and across systems. Aggregate results use the complete direction-specific test splits.</p><a class="text-link" href="results.html">View full-test results →</a></section></div></main><footer class="site-footer"><span>SpeechAudioLM · Environmental audio ↔ speech</span><span>Test examples · <span data-version>G-Eval Audio</span></span></footer><noscript><p class="notice">Enable JavaScript to load the result tables and example workspace.</p></noscript><script src="site-data.js?v=20261206b"></script><script src="app.js?v=20261206b"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contextual Audio-Speech Co-Synthesis</title>
+<meta name="claude:search" content="Project page for contextual audio-speech co-synthesis. Five tabs: an overview with the main figure and the three contributions, the task and dataset, the models benchmarked with architecture figures and results, the CoSyn-Judge evaluation metric, a large audio-language model used as a judge, and listening examples with play buttons, human rater scores and automatic scores. A plain research paper companion site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="simple.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Contextual Audio–Speech Co-Synthesis</h1>
+    <p class="lead">Hear a sound and generate what someone there would say. Hear someone speak and generate the sound around them.</p>
+    <p class="links"><a class="ico" href="paper.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Paper</a><a class="ico" href="https://github.com/lovenya/SALM-model"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a><a class="ico" data-dataset><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Dataset</a></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="overview">Overview</button>
+    <button role="tab" data-tab="dataset">Task and dataset</button>
+    <button role="tab" data-tab="models">Models</button>
+    <button role="tab" data-tab="evaluation">Evaluation</button>
+    <button role="tab" data-tab="examples">Examples</button>
+  </nav>
+
+  <section class="block" data-panel="overview">
+    <figure class="fig"><img src="figures/main.png" alt="Two samples from the dataset: an audio caption, the paired spoken text, and the reasoning that links them."></figure>
+    <h2>Contributions</h2>
+    <div class="cards">
+      <button class="card" data-go="dataset"><span class="n">1</span><b>A new task and dataset</b><span>Generate speech from an acoustic scene and a scene from speech, with about 20K paired examples per direction.</span></button>
+      <button class="card" data-go="models"><span class="n">2</span><b>A benchmark of models</b><span>A text cascade and end-to-end diffusion models, compared with objective metrics and a listening test.</span></button>
+      <button class="card" data-go="evaluation"><span class="n">3</span><b>A new evaluation metric</b><span>CoSyn-Judge, a large audio-language model (LALM) used as a judge. It needs no reference and scores quality and contextual fit separately.</span></button>
+    </div>
+  </section>
+
+  <section class="block" data-panel="dataset" hidden>
+    <h2>The task</h2>
+    <div class="cards two">
+      <div class="card static"><b>Audio → Speech</b><span>Input: an environmental sound. Output: a spoken utterance that fits the scene. Heavy rain might give “Don’t forget your umbrella!”</span></div>
+      <div class="card static"><b>Speech → Audio</b><span>Input: a spoken utterance. Output: a background sound that fits what was said.</span></div>
+    </div>
+    <p>The speech should not describe the sound. It should be something a person in that scene could say. Many outputs are valid for one input.</p>
+    <h2>Example pairs</h2>
+    <div class="pairs" id="pairs"></div>
+    <h2>The dataset</h2>
+    <p class="links"><a class="ico" data-dataset><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Dataset</a></p>
+    <figure class="fig"><img src="figures/dataset.svg" alt="How the dataset is built: an AudioCaps clip and caption go to Qwen3-32B, which writes an utterance and a rationale; XTTS-v2 speaks it; CoSyn-Judge filters weak pairs; the result is the paired dataset."></figure>
+    <div class="scroll"><table class="compact">
+      <tr><th>Direction</th><th class="num">Pairs</th><th class="num">Train</th><th class="num">Validation</th><th class="num">Test</th></tr>
+      <tr><td>Audio → Speech</td><td class="num">21,999</td><td class="num">17,596</td><td class="num">2,206</td><td class="num">2,197</td></tr>
+      <tr><td>Speech → Audio</td><td class="num">18,798</td><td class="num">15,033</td><td class="num">1,887</td><td class="num">1,878</td></tr>
+    </table></div>
+  </section>
+
+  <section class="block" data-panel="models" hidden>
+    <h2>Cascaded baseline</h2>
+    <p>Pretrained models chained through text. Nothing is trained.</p>
+    <figure class="fig"><img src="figures/cascade.svg" alt="Cascaded baseline. Audio to speech: Audio Flamingo 3 captions the sound, Llama 3.3 70B writes an utterance, CosyVoice 3 synthesizes it. Speech to audio: Whisper large-v3 transcribes, Llama 3.3 70B describes a scene, Audio-Omni generates the sound."></figure>
+    <h2>End-to-end diffusion</h2>
+    <p>Waveform to waveform, with no text in between. Audio → Speech has two variants, E2E (base) and E2E (hier.), which differ in how the content LM orders its predictions.</p>
+    <figure class="fig"><img src="figures/generation.svg" alt="Two generation paths. Speech goes through a frozen Whisper encoder and a learned conditioner into an AudioLDM U-Net to produce environmental audio. Environmental audio goes through CLAP to a scene conditioner and a content LM, whose output is fed to the diffusion model to produce speech."></figure>
+    <h2>Results</h2>
+    <div class="scroll"><table class="compact" id="res-a2s"></table></div>
+    <div class="scroll"><table class="compact" id="res-s2a"></table></div>
+    <p class="muted small">Raters: listening test, 0–100, mean ± 95% confidence interval. CoSyn-Judge: 1–5. ↑ higher is better, ↓ lower is better.</p>
+  </section>
+
+  <section class="block" data-panel="evaluation" hidden>
+    <h2>CoSyn-Judge: an audio-language model as the judge</h2>
+    <p>CoSyn-Judge uses a large audio-language model (LALM), Qwen3-Omni, as the judge. It listens to the clips and scores each output from 1 to 5 on five criteria. No reference output is needed, so any plausible answer can score well.</p>
+    <figure class="fig"><img src="figures/cosyn-judge.svg" alt="CoSyn-Judge. For quality, the audio LLM judge hears only the generated output and scores modality success and perceptual quality. For fit, it hears the input and the output and scores scenario plausibility, controlled detail, and expressive delivery fit or contextual acoustic fit. Each criterion gets a score from 1 to 5 with written feedback."></figure>
+    <div class="scroll"><table class="compact">
+      <tr><th>Criterion</th><th>Question</th><th>Judge hears</th></tr>
+      <tr><td class="sys">MS · Modality success</td><td>Is the output usable speech, or usable environmental audio?</td><td>output</td></tr>
+      <tr><td class="sys">PQ · Perceptual quality</td><td>Does it sound natural and free of artifacts?</td><td>output</td></tr>
+      <tr><td class="sys">SP · Scenario plausibility</td><td>Do input and output fit one believable situation?</td><td>input + output</td></tr>
+      <tr><td class="sys">CD · Controlled detail</td><td>Is the detail helpful, without unsupported specifics?</td><td>input + output</td></tr>
+      <tr><td class="sys">EF · Expressive delivery fit</td><td>Audio → Speech: do voice, pace and emotion fit the scene?</td><td>input + output</td></tr>
+      <tr><td class="sys">AF · Contextual acoustic fit</td><td>Speech → Audio: do mood, intensity and timing fit the speech?</td><td>input + output</td></tr>
+    </table></div>
+    <p>The judge prompts and scoring code are in the <a href="https://github.com/lovenya/SpeechAudioLM">evaluation repository</a>.</p>
+    <h2>Does the judge use the input?</h2>
+    <p>We score each ground-truth output with its own input and with the input of another sample. The fit scores drop; the quality scores do not.</p>
+    <div class="scroll"><table class="compact">
+      <tr><th>Direction</th><th>Input</th><th class="num">MS</th><th class="num">PQ</th><th class="num">SP</th><th class="num">CD</th><th class="num">EF / AF</th></tr>
+      <tr><td>Audio → Speech</td><td>Matched</td><td class="num">5.00</td><td class="num">4.88</td><td class="num">4.83</td><td class="num">4.94</td><td class="num">4.46</td></tr>
+      <tr><td>Audio → Speech</td><td>Mismatched</td><td class="num">4.98</td><td class="num">4.93</td><td class="num hl">2.53</td><td class="num hl">3.42</td><td class="num hl">3.64</td></tr>
+      <tr><td>Speech → Audio</td><td>Matched</td><td class="num">4.83</td><td class="num">3.43</td><td class="num">4.63</td><td class="num">4.66</td><td class="num">4.78</td></tr>
+      <tr><td>Speech → Audio</td><td>Mismatched</td><td class="num">4.94</td><td class="num">3.83</td><td class="num hl">1.93</td><td class="num hl">2.15</td><td class="num hl">3.15</td></tr>
+    </table></div>
+  </section>
+
+  <section class="block" data-panel="examples" hidden>
+    <p>Examples from the listening test, with the average rater score for each output. Explanations will be added once all scores are in.</p>
+    <div class="dirs" role="tablist" aria-label="Direction">
+      <button role="tab" data-dir="a2s">Audio → Speech</button>
+      <button role="tab" data-dir="s2a">Speech → Audio</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+const NAME = {gt:'Ground truth', cascaded:'Cascaded', model_a:'E2E (base)', model_b:'E2E (hier.)', ours:'E2E (base)', anchor:'Mismatched (low anchor)'};
+const HASH = {a2s:'audio-to-speech', s2a:'speech-to-audio'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dash = '<span class="dash">–</span>';
+const f = (x, d=1) => x == null ? dash : x.toFixed(d);
+
+const play = src => `<button class="play" data-src="${src}" aria-label="Play"><span>▶</span></button>`;
+
+function row(ex, s){
+  const g = s.judge, fit = ex.dir==='a2s' ? 'EF' : 'AF';
+  const sub = s.k==='gt' ? (ex.dir==='a2s' ? `“${esc(ex.text)}”` : esc(ex.caption))
+            : s.k==='anchor' ? (ex.dir==='a2s' ? `From another sample: “${esc(ex.anchorText)}”` : `From another sample: ${esc(ex.anchorCaption)}`) : '';
+  const ge = g.overall == null ? dash :
+    `<b>${g.overall.toFixed(1)}</b><div>MS ${f(g.ms,0)} · PQ ${f(g.pq,0)} · SP ${f(g.sp,0)}</div><div>CD ${f(g.cd,0)} · ${fit} ${f(g.fit,0)}</div>`;
+  return `<tr class="${s.k==='anchor'?'anchor':''}">
+    <td><div class="sys">${NAME[s.k]}</div>${sub?`<div class="sys-sub">${sub}</div>`:''}</td>
+    <td>${play(`audio/${ex.dir}_${ex.id}_${s.k}.mp3`)}</td>
+    <td class="rate"><b>${s.mean.toFixed(1)}</b> <span class="muted">± ${s.sd.toFixed(1)}</span><div class="bar"><i style="width:${s.mean}%"></i></div><div class="small muted">${s.n} raters</div></td>
+    <td class="ge">${ge}</td>
+    ${ex.dir==='a2s' ? `<td class="num">${f(s.utmos,2)}</td><td class="num">${f(s.dnsmos,2)}</td>` : ''}
+    <td class="note">${s.note ? esc(s.note) : dash}</td></tr>`;
+}
+
+function render(dir){
+  const list = D.examples.filter(e => e.dir === dir);
+  document.getElementById('list').innerHTML = list.map((ex, i) => `
+    <article class="ex">
+      <div class="ex-head">
+        ${play(`audio/${ex.dir}_${ex.id}_input.mp3`)}
+        <div><div class="label">Example ${i+1} · ${dir==='a2s' ? 'Input sound' : 'Input speech'}</div>
+        <div class="content">${dir==='a2s' ? esc(ex.caption) : '“'+esc(ex.text)+'”'}</div></div>
+      </div>
+      <div class="explain"><b>What this example shows</b><span class="${ex.explain ? '' : 'dash'}">${ex.explain ? esc(ex.explain) : 'To be added.'}</span></div>
+      <div class="scroll"><table class="ex-table">
+        <tr><th>${dir==='a2s' ? 'Generated speech' : 'Generated audio'}</th><th>Listen</th><th>Raters, mean ± SD (0–100)</th><th>CoSyn-Judge (1–5)</th>
+        ${dir==='a2s' ? '<th class="num">UTMOS</th><th class="num">DNSMOS</th>' : ''}<th>What goes wrong</th></tr>
+        ${ex.systems.map(s => row(ex, s)).join('')}
+      </table></div>
+    </article>`).join('');
+  for (const b of document.querySelectorAll('.dirs button')) b.setAttribute('aria-selected', b.dataset.dir === dir);
+}
+
+// one shared player
+const audio = new Audio(); let current = null;
+function reset(){ if (current){ current.style.setProperty('--p', 0); current.firstElementChild.textContent = '▶'; current.setAttribute('aria-label','Play'); } current = null; }
+audio.addEventListener('timeupdate', () => { if (current && audio.duration) current.style.setProperty('--p', 100 * audio.currentTime / audio.duration); });
+audio.addEventListener('ended', reset);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.play'); if (!b) return;
+  if (b === current){ audio.pause(); reset(); return; }
+  audio.pause(); reset(); current = b;
+  b.firstElementChild.textContent = '❚❚'; b.setAttribute('aria-label','Stop');
+  audio.src = b.dataset.src; audio.play().catch(() => reset());
+});
+
+
+// results tables (objective and CoSyn-Judge numbers from the paper; rater numbers from the listening test)
+(function(){
+  const r = (dir, k) => { const v = D.overall[dir][k]; return `${v[0].toFixed(1)} ± ${v[1].toFixed(1)}`; };
+  const tr = c => '<tr>' + c.map((x, i) => i ? `<td class="num">${x}</td>` : `<td class="sys">${x}</td>`).join('') + '</tr>';
+  document.getElementById('res-a2s').innerHTML =
+    '<tr><th>Audio → Speech</th><th class="num">Raters ↑</th><th class="num">CoSyn-Judge ↑</th><th class="num">UTMOS ↑</th><th class="num">DNSMOS ↑</th></tr>' +
+    tr(['Ground truth', r('a2s','gt'), dash, '3.35', '3.39']) + tr(['Cascaded', r('a2s','cascaded'), '4.73', '3.49', '3.34']) +
+    tr(['E2E (base)', r('a2s','model_a'), '3.86', '1.55', '3.28']) + tr(['E2E (hier.)', r('a2s','model_b'), '4.00', '1.41', '3.21']) +
+    tr(['Mismatched (low anchor)', r('a2s','anchor'), dash, dash, dash]);
+  document.getElementById('res-s2a').innerHTML =
+    '<tr><th>Speech → Audio</th><th class="num">Raters ↑</th><th class="num">CoSyn-Judge ↑</th><th class="num">FAD ↓</th><th class="num">KAD ↓</th><th class="num">IS ↑</th></tr>' +
+    tr(['Ground truth', r('s2a','gt'), dash, dash, dash, '13.73']) + tr(['Cascaded', r('s2a','cascaded'), '4.15', '7.32', '2.86', '8.25']) +
+    tr(['E2E (base)', r('s2a','ours'), '4.29', '1.58', '2.07', '8.14']) +
+    tr(['Mismatched (low anchor)', r('s2a','anchor'), dash, dash, dash, dash]);
+})();
+
+// dataset pairs, laid out like Figure 1 of the paper
+const WAVE = '<svg class="wave" viewBox="0 0 60 24" aria-hidden="true">' + [6,12,18,9,22,14,7,16,10,5].map((v, i) => `<rect x="${i*6+1}" y="${12-v/2}" width="3" height="${v}" rx="1.5"/>`).join('') + '</svg>';
+const ART = {
+  EyiYrffEcac: '<svg viewBox="0 0 96 64" aria-hidden="true"><path class="a" d="M30 14a14 14 0 1 0 14 22a11 11 0 0 1-14-22z"/><rect class="b" x="14" y="46" width="68" height="8" rx="3"/><rect class="b" x="14" y="38" width="20" height="8" rx="3"/><text x="56" y="30" font-size="13">z</text><text x="66" y="22" font-size="16">z</text><text x="78" y="13" font-size="19">z</text></svg>',
+  Nx7jrBIvxw4: '<svg viewBox="0 0 96 64" aria-hidden="true"><path class="a" d="M48 6c7 10 11 15 11 21a11 11 0 0 1-22 0c0-6 4-11 11-21z"/><path class="a" d="M22 20c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12zM74 20c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z"/><path class="l" d="M8 52q10-8 20 0t20 0t20 0t20 0"/></svg>',
+  '6Md7FDWMm3o': '<svg viewBox="0 0 96 64" aria-hidden="true"><ellipse class="w" cx="42" cy="20" rx="13" ry="8" transform="rotate(-20 42 20)"/><ellipse class="w" cx="58" cy="20" rx="13" ry="8" transform="rotate(20 58 20)"/><ellipse class="a" cx="50" cy="38" rx="20" ry="13"/><path class="s" d="M43 26v24M51 25v26M59 27v22"/><path class="l" d="M10 46q6-8 14-2M74 14q8 2 12 10"/></svg>'
+};
+document.getElementById('pairs').innerHTML = D.pairs.map((p, i) => `
+  <article class="sample">
+    <div class="sample-art"><span class="badge"><i>${i+1}</i>Sample ${i+1}</span>${ART[p.id] || ''}${WAVE}</div>
+    <div class="sample-rows">
+      <div class="srow cap">${play(`audio/pair_${p.id}_audio.mp3`)}<b>Audio caption</b><span>${esc(p.caption)}</span></div>
+      <div class="srow txt">${play(`audio/pair_${p.id}_speech.mp3`)}<b>Spoken text</b><span>${esc(p.text)}</span></div>
+      <div class="srow why"><i></i><b>Reasoning</b><span>${esc(p.why)}</span></div>
+    </div>
+  </article>`).join('');
+
+// dataset link: paste the URL here once the dataset is public
+const DATASET_URL = '';
+for (const a of document.querySelectorAll('[data-dataset]')) {
+  if (DATASET_URL) a.href = DATASET_URL;
+  else { a.classList.add('off'); a.append(' (coming soon)'); }
+}
+
+// tabs
+const TABS = ['overview','dataset','models','evaluation','examples'];
+let dir = 'a2s';
+function show(){
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  audio.pause(); reset();
+  for (const p of document.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== t;
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', b.dataset.tab === t);
+}
+function go(t){ if (location.hash.slice(1) === t) return; location.hash = t; show(); }
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => go(b.dataset.tab));
+for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => { go(b.dataset.go); window.scrollTo(0, 0); });
+for (const b of document.querySelectorAll('.dirs button')) b.addEventListener('click', () => { audio.pause(); reset(); dir = b.dataset.dir; render(dir); });
+window.addEventListener('hashchange', show);
+render(dir); show();
+</script>
+</body>
+</html>

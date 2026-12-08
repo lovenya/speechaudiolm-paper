@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-labelledby="t d"><title id="t">Cascaded baseline</title><desc id="d">Both directions pass through text using frozen pretrained models. Audio to speech: Audio Flamingo 3 captions the sound, Llama 3.3 70B writes an utterance, CosyVoice 3 synthesizes it. Speech to audio: Whisper large-v3 transcribes, Llama 3.3 70B describes a scene, Audio-Omni generates the sound.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#747684"/></marker></defs><style>text{font-family:'DejaVu Sans',sans-serif}</style><rect width="1280" height="470" fill="#fff"/>
+<text x="26" y="31" font-size="24" text-anchor="start" fill="#292936" font-weight="600">Cascaded baseline</text>
+<rect x="898" y="16" width="22" height="18" rx="3" fill="#edf5f5" stroke="#527f82" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="929" y="31" font-size="17" text-anchor="start" fill="#333344" font-weight="400">Frozen, pretrained</text>
+<rect x="1120" y="16" width="22" height="18" rx="3" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.6"/>
+<text x="1151" y="31" font-size="17" text-anchor="start" fill="#333344" font-weight="400">Text</text>
+<text x="26" y="84" font-size="23" text-anchor="start" fill="#79559a" font-weight="700">(a)</text>
+<text x="75" y="84" font-size="24" text-anchor="start" fill="#292936" font-weight="600">Environmental audio → speech</text>
+<rect x="26" y="142" width="120" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="86.0" y="181.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Input</text>
+<text x="86.0" y="206.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">audio</text>
+<rect x="176" y="142" width="190" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="271.0" y="181.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Audio Flamingo 3</text>
+<text x="271.0" y="206.5" font-size="15.5" text-anchor="middle" fill="#575867" font-weight="400">audio captioning</text>
+<rect x="396" y="142" width="130" height="90" rx="7" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.8"/>
+<text x="461.0" y="194.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Caption</text>
+<rect x="556" y="142" width="190" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="651.0" y="181.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Llama 3.3 70B</text>
+<text x="651.0" y="206.5" font-size="15.5" text-anchor="middle" fill="#575867" font-weight="400">writes an utterance</text>
+<rect x="776" y="142" width="130" height="90" rx="7" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.8"/>
+<text x="841.0" y="194.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Utterance</text>
+<rect x="936" y="142" width="190" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="1031.0" y="181.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">CosyVoice 3</text>
+<text x="1031.0" y="206.5" font-size="15.5" text-anchor="middle" fill="#575867" font-weight="400">text-to-speech</text>
+<rect x="1156" y="142" width="98" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="1205.0" y="194.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Speech</text>
+<line x1="146" y1="187" x2="174" y2="187" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="366" y1="187" x2="394" y2="187" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="526" y1="187" x2="554" y2="187" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="746" y1="187" x2="774" y2="187" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="906" y1="187" x2="934" y2="187" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1126" y1="187" x2="1154" y2="187" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="26" y="292" font-size="23" text-anchor="start" fill="#79559a" font-weight="700">(b)</text>
+<text x="75" y="292" font-size="24" text-anchor="start" fill="#292936" font-weight="600">Speech → environmental audio</text>
+<rect x="26" y="350" width="120" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="86.0" y="389.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Input</text>
+<text x="86.0" y="414.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">speech</text>
+<rect x="176" y="350" width="190" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="271.0" y="389.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Whisper large-v3</text>
+<text x="271.0" y="414.5" font-size="15.5" text-anchor="middle" fill="#575867" font-weight="400">speech recognition</text>
+<rect x="396" y="350" width="130" height="90" rx="7" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.8"/>
+<text x="461.0" y="402.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Transcript</text>
+<rect x="556" y="350" width="190" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="651.0" y="389.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Llama 3.3 70B</text>
+<text x="651.0" y="414.5" font-size="15.5" text-anchor="middle" fill="#575867" font-weight="400">describes a scene</text>
+<rect x="776" y="350" width="130" height="90" rx="7" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.8"/>
+<text x="841.0" y="402.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Scene text</text>
+<rect x="936" y="350" width="190" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="1031.0" y="389.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Audio-Omni</text>
+<text x="1031.0" y="414.5" font-size="15.5" text-anchor="middle" fill="#575867" font-weight="400">text-to-audio</text>
+<rect x="1156" y="350" width="98" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="1205.0" y="402.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Audio</text>
+<line x1="146" y1="395" x2="174" y2="395" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="366" y1="395" x2="394" y2="395" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="526" y1="395" x2="554" y2="395" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="746" y1="395" x2="774" y2="395" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="906" y1="395" x2="934" y2="395" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1126" y1="395" x2="1154" y2="395" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

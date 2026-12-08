@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="t d"><title id="t">CoSyn-Judge</title><desc id="d">A large audio-language model acts as the judge. For quality criteria it hears only the generated output and scores modality success and perceptual quality. For fit criteria it hears the input and the output and scores scenario plausibility, controlled detail, and expressive delivery fit or contextual acoustic fit. Each criterion gets a score from 1 to 5 with written feedback.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#747684"/></marker></defs><style>text{font-family:'DejaVu Sans',sans-serif}</style><rect width="1280" height="440" fill="#fff"/>
+<text x="26" y="31" font-size="24" text-anchor="start" fill="#292936" font-weight="600">CoSyn-Judge: an audio-language model as the judge</text>
+<text x="26" y="88" font-size="22" text-anchor="start" fill="#79559a" font-weight="700">(a)</text>
+<text x="72" y="88" font-size="22" text-anchor="start" fill="#292936" font-weight="600">Quality: the judge hears only the output</text>
+<rect x="26" y="110" width="104" height="90" rx="7" fill="#fff" stroke="#c9ccd6" stroke-dasharray="4 4" stroke-width="1.8"/>
+<text x="78.0" y="150.5" font-size="21" text-anchor="middle" fill="#9a9dab" font-weight="600">Input</text>
+<text x="78.0" y="173.5" font-size="15" text-anchor="middle" fill="#9a9dab" font-weight="400">withheld</text>
+<rect x="142" y="110" width="104" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="194.0" y="162.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Output</text>
+<line x1="246" y1="155" x2="288" y2="155" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="290" y="110" width="220" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="400.0" y="150.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Audio LLM judge</text>
+<text x="400.0" y="173.5" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Qwen3-Omni, frozen</text>
+<line x1="510" y1="155" x2="552" y2="155" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="554.0" y="110" width="234.0" height="90" rx="7" fill="#f1ebf8" stroke="#79559a" stroke-width="1.8"/>
+<text x="671.0" y="150.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">MS</text>
+<text x="671.0" y="173.5" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Modality success</text>
+<rect x="800.0" y="110" width="234.0" height="90" rx="7" fill="#f1ebf8" stroke="#79559a" stroke-width="1.8"/>
+<text x="917.0" y="150.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">PQ</text>
+<text x="917.0" y="173.5" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Perceptual quality</text>
+<line x1="1034" y1="155" x2="1076" y2="155" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1078" y="110" width="176" height="90" rx="7" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.8"/>
+<text x="1166.0" y="150.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Score 1–5</text>
+<text x="1166.0" y="173.5" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">+ written feedback</text>
+<text x="26" y="278" font-size="22" text-anchor="start" fill="#79559a" font-weight="700">(b)</text>
+<text x="72" y="278" font-size="22" text-anchor="start" fill="#292936" font-weight="600">Fit: the judge hears the input and the output</text>
+<rect x="26" y="300" width="104" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="78.0" y="352.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Input</text>
+<rect x="142" y="300" width="104" height="90" rx="7" fill="#fff" stroke="#bbc0cc" stroke-width="1.8"/>
+<text x="194.0" y="352.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Output</text>
+<line x1="246" y1="345" x2="288" y2="345" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="290" y="300" width="220" height="90" rx="7" fill="#edf5f5" stroke="#527f82" stroke-dasharray="6 4" stroke-width="1.8"/>
+<text x="400.0" y="340.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Audio LLM judge</text>
+<text x="400.0" y="363.5" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Qwen3-Omni, frozen</text>
+<line x1="510" y1="345" x2="552" y2="345" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="554.0" y="300" width="152.0" height="90" rx="7" fill="#f1ebf8" stroke="#79559a" stroke-width="1.8"/>
+<text x="630.0" y="329.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">SP</text>
+<text x="630.0" y="352.0" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Scenario</text>
+<text x="630.0" y="375.0" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">plausibility</text>
+<rect x="718.0" y="300" width="152.0" height="90" rx="7" fill="#f1ebf8" stroke="#79559a" stroke-width="1.8"/>
+<text x="794.0" y="329.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">CD</text>
+<text x="794.0" y="352.0" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Controlled</text>
+<text x="794.0" y="375.0" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">detail</text>
+<rect x="882.0" y="300" width="152.0" height="90" rx="7" fill="#f1ebf8" stroke="#79559a" stroke-width="1.8"/>
+<text x="958.0" y="329.0" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">EF / AF</text>
+<text x="958.0" y="352.0" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">Delivery or</text>
+<text x="958.0" y="375.0" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">acoustic fit</text>
+<line x1="1034" y1="345" x2="1076" y2="345" stroke="#747684" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1078" y="300" width="176" height="90" rx="7" fill="#fbf6e9" stroke="#b08a2e" stroke-width="1.8"/>
+<text x="1166.0" y="340.5" font-size="21" text-anchor="middle" fill="#292936" font-weight="600">Score 1–5</text>
+<text x="1166.0" y="363.5" font-size="15" text-anchor="middle" fill="#575867" font-weight="400">+ written feedback</text>
+</svg>
