@@ -284,8 +284,8 @@ document.getElementById('pairs').innerHTML = D.pairs.map((p, i) => `
     </div>
   </article>`).join('');
 
-// paper and dataset links: paste URLs here once public
-const PAPER_URL = '';
+// paper and dataset links
+const PAPER_URL = 'paper.pdf';
 for (const a of document.querySelectorAll('[data-paper]')) {
   if (PAPER_URL) a.href = PAPER_URL;
   else { a.classList.add('off'); a.append(' (coming soon)'); }
