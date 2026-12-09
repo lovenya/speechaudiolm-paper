@@ -166,8 +166,8 @@
   </section>
 </main>
 
-<script src="data.js?v=20261209"></script>
-<script src="prompts.js?v=20261209"></script>
+<script src="data.js?v=20261209b"></script>
+<script src="prompts.js?v=20261209b"></script>
 <script>
 const D = window.DATA;
 const PROMPTS = window.GEVAL_PROMPTS || {};
@@ -229,9 +229,10 @@ function renderPrompts(pdir){
   const map = PROMPTS[pdir] || {};
   const list = document.getElementById('prompt-list');
   if (!list) return;
-  list.innerHTML = PROMPT_ORDER[pdir].map(k => {
-    const txt = map[k] || 'Prompt unavailable.';
-    return `<details class="prompt-box"><summary>${esc(PROMPT_LABELS[k] || k)}</summary><pre class="prompt-pre">${esc(txt)}</pre></details>`;
+  list.innerHTML = PROMPT_ORDER[pdir].map((k, i) => {
+    const item = map[k];
+    const txt = typeof item === 'string' ? item : (item?.text || 'Prompt unavailable.');
+    return `<details class="prompt-box"${i === 0 ? ' open' : ''}><summary>${esc(PROMPT_LABELS[k] || k)}</summary><pre class="prompt-pre">${esc(txt)}</pre></details>`;
   }).join('');
   for (const b of document.querySelectorAll('[data-pdir]')) b.setAttribute('aria-selected', b.dataset.pdir === pdir);
 }
