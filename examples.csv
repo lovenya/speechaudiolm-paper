@@ -1,21 +1,21 @@
 direction,sample,input,explanation
-a2s,0axKgORkskQ,A motorcycle starts and the engine revs,
-a2s,4dzwpnunIdY,Wind is blowing hard,
-a2s,L4rQFeb7mow,A gun fires and echoes in the distance,
-a2s,qRhXW0D4HXs,Heavy wind and distant music with some clanking,
-a2s,6Md7FDWMm3o,Bees are flying and whipping around then suddenly a man with an accent says something,
-a2s,ssVwhVuG_24,Humming and vibrating of an engine,
-a2s,2hJBV9mb1CA,Water in toilet is being flushed and draining sound,
-a2s,2jQJdIr1aQw,Sirens mixed with passing traffic,
-a2s,c9OnubhhvZY,"A gun is adjusted, and then multiple gunshots fire nearby",
-a2s,rfqqBv3eriU,Water flowing followed by rustling,
-s2a,0axKgORkskQ,"Stupid thing won’t start! Turn over, already!",
-s2a,2jQJdIr1aQw,"Hey, you gotta pull over! That siren's getting closer—let's move or we're stuck!",
-s2a,QmTsIucO9P0,"Hey, hurry up! That siren’s getting closer—let’s move or we’ll be stuck here!",
-s2a,c9OnubhhvZY,Got to tweak the sights... better hold steady... Fire! Fire! Fire!,
-s2a,Nx7jrBIvxw4,"Look at you, little one! Splash, splash—oh, you’re such a giggler! More water, okay? Don’t make a mess!",
-s2a,lpm7DP9TB1g,"I tiptoed closer, but the stick snapped, and the goat went 'Baaa!'",
-s2a,66Sl9ixB_5U,"Hold on tight, the winds are really picking up! We’ll ride this out!",
-s2a,6Md7FDWMm3o,"These bees won't leave me alone! Hey, you with the bees?!",
-s2a,U_hCUuJzRDc,"Hey, this soda's way too cold—*slurp*—oh! Did you just set off that firework? *pop*—Whoa, it’s fizzy now! *fizz*—Let’s dance before the music starts!",
-s2a,sEw7DFq8QVo,"I’m trying to finish this quilt for Sarah’s birthday, but the needle keeps getting stuck. Let me oil the machine again.",
+a2s,0axKgORkskQ,A motorcycle starts and the engine revs,"E2E (hier.) wins among listeners (81.3) even over cascaded (72.7) and ground truth (49.8), while E2E (base) drops to 24.0; mismatched speech is rated 9.5."
+a2s,4dzwpnunIdY,Wind is blowing hard,"Both E2E variants match the cascaded baseline with listeners (68–70) and stay well below ground truth (80.3), while the mismatched anchor collapses to 3.5."
+a2s,L4rQFeb7mow,A gun fires and echoes in the distance,"Clear cascaded strength: listeners rate cascaded (90.3) alongside ground truth (87.5), while E2E naturalness lags (17.5–25.2)."
+a2s,qRhXW0D4HXs,Heavy wind and distant music with some clanking,Both E2E models (62.8 / 56.5) beat the cascaded baseline (36.7) with human raters when the cascade misreads the complex wind-and-music scene.
+a2s,6Md7FDWMm3o,Bees are flying and whipping around then suddenly a man with an accent says something,Cascaded fails badly on both human (11.8) and G-Eval Audio (2.2) ratings; E2E (hier.) and E2E (base) both recover coherent situated speech (67.6 / 60.6).
+a2s,ssVwhVuG_24,Humming and vibrating of an engine,"Listeners strongly prefer cascaded (67.6) and ground truth (70.0) over E2E (18.0–35.0), matching the lower G-Eval Audio scores (2.8–3.4)."
+a2s,2hJBV9mb1CA,Water in toilet is being flushed and draining sound,"High naturalness gap: cascaded (91.5) nearly matches ground truth (94.8), whereas E2E outputs sound degraded to listeners (10.0–38.0) despite high judge scores."
+a2s,2jQJdIr1aQw,Sirens mixed with passing traffic,"Cascaded (89.2) tracks ground truth (91.2), E2E (hier.) improves over E2E (base) (56.5 vs. 46.0), and raters unanimously give the mismatched anchor 0.0."
+a2s,c9OnubhhvZY,"A gun is adjusted, and then multiple gunshots fire nearby","Hierarchical planning helps clearly here: E2E (hier.) reaches 65.8 vs. 34.2 for E2E (base), behind cascaded (85.5); mismatched anchor scores 0.0."
+a2s,rfqqBv3eriU,Water flowing followed by rustling,"Listeners favor cascaded (85.5) and ground truth (83.8) over both E2E models (14.5–28.8), illustrating the speech-naturalness gap in Audio → Speech."
+s2a,0axKgORkskQ,"Stupid thing won’t start! Turn over, already!",Both raters (64.7 vs. 36.7) and ground truth (72.8) favor sharper engine-rev realism over E2E; mismatched audio drops to 6.3 (G-Eval Audio 3.0).
+s2a,2jQJdIr1aQw,"Hey, you gotta pull over! That siren's getting closer—let's move or we're stuck!","Strong direct Speech → Audio result: E2E generates realistic passing sirens (74.7 human, 5.0 G-Eval Audio), close to cascaded (84.5) and ground truth (85.7)."
+s2a,QmTsIucO9P0,"Hey, hurry up! That siren’s getting closer—let’s move or we’ll be stuck here!","Both systems produce fitting emergency sirens (83.5 cascaded, 67.0 E2E) far above the mismatched anchor (3.5 human, 2.6 G-Eval Audio)."
+s2a,c9OnubhhvZY,Got to tweak the sights... better hold steady... Fire! Fire! Fire!,"Challenging rapid-event scene (gunshots): both cascaded (45.3) and E2E (16.3) trail ground truth (62.7), with E2E missing crisp gunshot transients."
+s2a,Nx7jrBIvxw4,"Look at you, little one! Splash, splash—oh, you’re such a giggler! More water, okay? Don’t make a mess!","Exact tie between E2E and cascaded on both human ratings (58.0 each) and G-Eval Audio (5.0 each), far above the mismatched anchor (4.0)."
+s2a,lpm7DP9TB1g,"I tiptoed closer, but the stick snapped, and the goat went 'Baaa!'","Multi-event speech cue (snapping stick + goat bleat) is hard for both baselines (34.6 cascaded, 28.8 E2E) compared to real ground truth (74.4)."
+s2a,66Sl9ixB_5U,"Hold on tight, the winds are really picking up! We’ll ride this out!",Standout E2E win: listeners unanimously rate E2E 100.0 (beating cascaded 93.2 and ground truth 52.2) on strong wind gusts; mismatched anchor gets 0.0.
+s2a,6Md7FDWMm3o,"These bees won't leave me alone! Hey, you with the bees?!","Both cascaded (77.2) and E2E (68.8, G-Eval Audio 5.0) synthesize plausible buzzing bees, while the mismatched train horn collapses to 4.2."
+s2a,U_hCUuJzRDc,"Hey, this soda's way too cold—*slurp*—oh! Did you just set off that firework? *pop*—Whoa, it’s fizzy now! *fizz*—Let’s dance before the music starts!","E2E (55.0) outperforms cascaded (45.0) with human listeners on a complex multi-sound scene, while mismatched audio scores 2.2."
+s2a,sEw7DFq8QVo,"I’m trying to finish this quilt for Sarah’s birthday, but the needle keeps getting stuck. Let me oil the machine again.","E2E (75.0 human, 5.0 G-Eval Audio) beats cascaded (69.8 human, 4.4 G-Eval Audio) on rhythmic sewing-machine audio, approaching ground truth (95.5)."

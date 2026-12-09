@@ -4,17 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contextual Audio-Speech Co-Synthesis</title>
-<meta name="claude:search" content="Project page for contextual audio-speech co-synthesis. Five tabs: an overview with the main figure and the three contributions, the task and dataset, the models benchmarked with architecture figures and results, the CoSyn-Judge evaluation metric, a large audio-language model used as a judge, and listening examples with play buttons, human rater scores and automatic scores. A plain research paper companion site.">
+<meta name="description" content="Project page for Contextual Audio-Speech Co-Synthesis: dataset, cascaded and end-to-end diffusion models with full architecture and training details, G-Eval Audio protocol with verbatim prompts, and 20-rater listening examples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="simple.css">
+<link rel="stylesheet" href="simple.css?v=20261209">
 </head>
 <body>
 <main>
   <header class="hero">
     <h1>Contextual Audio–Speech Co-Synthesis</h1>
     <p class="lead">Hear a sound and generate what someone there would say. Hear someone speak and generate the sound around them.</p>
-    <p class="links"><a class="ico" href="paper.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Paper</a><a class="ico" href="https://github.com/lovenya/SALM-model"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a><a class="ico" data-dataset><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Dataset</a></p>
+    <p class="links">
+      <a class="ico" data-paper><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Paper</a>
+      <a class="ico" href="https://github.com/lovenya/SALM-model" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Model &amp; Training Code</a>
+      <a class="ico" href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>G-Eval Audio &amp; Metrics Code</a>
+      <a class="ico" data-dataset><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Dataset</a>
+    </p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
@@ -31,7 +36,7 @@
     <div class="cards">
       <button class="card" data-go="dataset"><span class="n">1</span><b>A new task and dataset</b><span>Generate speech from an acoustic scene and a scene from speech, with about 20K paired examples per direction.</span></button>
       <button class="card" data-go="models"><span class="n">2</span><b>A benchmark of models</b><span>A text cascade and end-to-end diffusion models, compared with objective metrics and a listening test.</span></button>
-      <button class="card" data-go="evaluation"><span class="n">3</span><b>A new evaluation metric</b><span>CoSyn-Judge, a large audio-language model (LALM) used as a judge. It needs no reference and scores quality and contextual fit separately.</span></button>
+      <button class="card" data-go="evaluation"><span class="n">3</span><b>A new evaluation metric</b><span>G-Eval Audio, a large audio-language model (LALM) used as a judge. It needs no reference and scores quality and contextual fit separately.</span></button>
     </div>
   </section>
 
@@ -46,67 +51,127 @@
     <div class="pairs" id="pairs"></div>
     <h2>The dataset</h2>
     <p class="links"><a class="ico" data-dataset><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Dataset</a></p>
-    <figure class="fig"><img src="figures/dataset.svg" alt="How the dataset is built: an AudioCaps clip and caption go to Qwen3-32B, which writes an utterance and a rationale; XTTS-v2 speaks it; CoSyn-Judge filters weak pairs; the result is the paired dataset."></figure>
+    <figure class="fig"><img src="figures/dataset.svg?v=20261209" alt="How the dataset is built: an AudioCaps clip and caption go to Qwen3-32B, which writes an utterance and a rationale; XTTS-v2 speaks it; G-Eval Audio filters weak pairs; the result is the paired dataset."></figure>
     <div class="scroll"><table class="compact">
-      <tr><th>Direction</th><th class="num">Pairs</th><th class="num">Train</th><th class="num">Validation</th><th class="num">Test</th></tr>
-      <tr><td>Audio → Speech</td><td class="num">21,999</td><td class="num">17,596</td><td class="num">2,206</td><td class="num">2,197</td></tr>
-      <tr><td>Speech → Audio</td><td class="num">18,798</td><td class="num">15,033</td><td class="num">1,887</td><td class="num">1,878</td></tr>
+      <tr><th>Direction</th><th class="num">Pairs</th><th class="num">Train</th><th class="num">Validation</th><th class="num">Test</th><th class="num">Split overlap</th></tr>
+      <tr><td>Audio → Speech</td><td class="num">21,999</td><td class="num">17,596</td><td class="num">2,206</td><td class="num">2,197</td><td class="num">0</td></tr>
+      <tr><td>Speech → Audio</td><td class="num">18,798</td><td class="num">15,033</td><td class="num">1,887</td><td class="num">1,878</td><td class="num">0</td></tr>
     </table></div>
+    <p class="callout"><b>Zero clip leakage &amp; filtering rules:</b> Splits are strictly disjoint at the clip level both <b>within</b> and <b>across</b> directions (<code>train ∩ val = train ∩ test = val ∩ test = 0</code>, including <code>a2s_train ∩ s2a_test = 0</code> and <code>s2a_train ∩ a2s_test = 0</code>). Starting from ~22.8K candidate pairs (AudioCaps training clips, Qwen3-32B utterances with LLM-assigned gender/emotion selecting the XTTS-v2 speaker voice), we filter each direction independently and drop pairs with weighted G-Eval Audio score ≤ 3.0, Scenario Plausibility SP ≤ 2, or Modality Success MS = 1.</p>
   </section>
 
   <section class="block" data-panel="models" hidden>
     <h2>Cascaded baseline</h2>
-    <p>Pretrained models chained through text. Nothing is trained.</p>
+    <p>Pretrained models chained through text. Nothing is trained (Audio → Speech: Audio Flamingo 3 → Llama 3.3 70B Instruct → CosyVoice 3; Speech → Audio: Whisper large-v3 → Llama 3.3 70B Instruct → Audio-Omni).</p>
     <figure class="fig"><img src="figures/cascade.svg" alt="Cascaded baseline. Audio to speech: Audio Flamingo 3 captions the sound, Llama 3.3 70B writes an utterance, CosyVoice 3 synthesizes it. Speech to audio: Whisper large-v3 transcribes, Llama 3.3 70B describes a scene, Audio-Omni generates the sound."></figure>
-    <h2>End-to-end diffusion</h2>
-    <p>Waveform to waveform, with no text in between. Audio → Speech has two variants, E2E (base) and E2E (hier.), which differ in how the content LM orders its predictions.</p>
-    <figure class="fig"><img src="figures/generation.svg" alt="Two generation paths. Speech goes through a frozen Whisper encoder and a learned conditioner into an AudioLDM U-Net to produce environmental audio. Environmental audio goes through CLAP to a scene conditioner and a content LM, whose output is fed to the diffusion model to produce speech."></figure>
+
+    <h2>End-to-end diffusion (separate model per direction)</h2>
+    <p>Waveform-to-waveform latent diffusion built on <code>cvssp/audioldm-s-full-v2</code> (10.24 s fixed canvas, <code>8 × 256 × 16</code> latent grid at 40 ms/frame, frozen AudioLDM VAE decoder + HiFi-GAN vocoder, 100 DDIM sampling steps). Each direction trains its own separate model (not a single shared-τ network). Full training and inference code is in <a href="https://github.com/lovenya/SALM-model" target="_blank" rel="noopener">github.com/lovenya/SALM-model</a>.</p>
+    <figure class="fig">
+      <img src="figures/generation.svg" alt="Two generation paths. Speech goes through a frozen Whisper encoder and a learned conditioner into an AudioLDM U-Net to produce environmental audio. Environmental audio goes through CLAP to a scene conditioner and a content LM, whose output is fed to the diffusion model to produce speech.">
+      <figcaption><b>Inference paths:</b> Speech → Audio pools frozen Whisper-large-v3 encoder frames into a 512-D global condition. Audio → Speech sends frozen LAION-CLAP (HTSAT unfused) scene frames (32 × 768) to both a global conditioner and an acoustic Content LM whose expanded 256-frame centroids concatenate frame-by-frame with the 8-channel noisy latent (16-channel U-Net input).</figcaption>
+    </figure>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+        <b>Speech → Audio · E2E (base)</b>
+        <p>Frozen <b>Whisper-large-v3 encoder</b> → 2-layer Transformer + attention pooling (512-D) → AudioLDM U-Net cross-attention. <b>217.32M</b> learned parameters (Conditioner 32.28M, U-Net 185.04M).</p>
+      </div>
+      <div class="spec-card">
+        <b>Audio → Speech · E2E (base) &amp; E2E (hier.)</b>
+        <p>Frozen <b>LAION-CLAP (HTSAT unfused)</b> → global conditioner + 6-layer, 512-wide, 8-head causal Content LM over a frozen <b>K = 2048</b> k-means codebook fitted to a 2.39M-param Conv+BiGRU character-CTC speech encoder. <b>245.01M / 245.02M</b> learned parameters (Renderer 216.87M, Content LM 28.15M).</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <img src="figures/content-lm.svg" loading="lazy" alt="Flat vs hierarchical acoustic content language model diagram">
+      <figcaption><b>Flat vs. Hierarchical Content LM (Audio → Speech):</b> Both share the same K = 2048 codebook, 6-layer Transformer, and frozen diffusion renderer. <b>E2E (base)</b> predicts run-length <code>(code, duration)</code> pairs straight from <code>[BOS]</code>; <b>E2E (hier.)</b> first generates a coarse sketch (every 12th token) + <code>[SEP]</code>, then predicts the fine <code>(code, duration)</code> sequence while attending back to its own coarse plan.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <img src="figures/training.svg" loading="lazy" alt="Renderer training objectives for Speech-to-Audio and Audio-to-Speech">
+      <figcaption><b>Staged training &amp; auxiliary alignment loss:</b> Renderers optimize denoising diffusion MSE plus a cosine alignment loss (weight 1.0) between the conditioner output and a frozen CLAP-text embedding of the paired caption/transcript (training supervision only; never provided at inference). The A2S renderer uses oracle continuous CTC features during training, then freezes while the Content LM trains with teacher-forced code and duration cross-entropy.</figcaption>
+    </figure>
+
+    <h2>Training settings &amp; parameter counts</h2>
+    <div class="scroll"><table class="compact">
+      <tr><th>Component</th><th class="num">Learned params</th><th class="num">Eff. batch</th><th class="num">Epochs</th><th class="num">Updates</th><th>Optimizer &amp; LR</th></tr>
+      <tr><td class="sys">E2E S2A renderer</td><td class="num">217.32M</td><td class="num">128</td><td class="num">70</td><td class="num">8,175</td><td>AdamW (wd 0.01), 1e-4 cond / 1e-5 U-Net, cosine</td></tr>
+      <tr><td class="sys">E2E A2S renderer</td><td class="num">216.87M</td><td class="num">256</td><td class="num">200</td><td class="num">13,600</td><td>AdamW (wd 0.01), 1e-4 cond / 1e-5 U-Net, cosine</td></tr>
+      <tr><td class="sys">A2S Content LM (base)</td><td class="num">28.15M</td><td class="num">64</td><td class="num">11</td><td class="num">3,014</td><td>AdamW (wd 0.01), one-cycle peak 3e-4</td></tr>
+      <tr><td class="sys">A2S Content LM (hier.)</td><td class="num">28.15M</td><td class="num">64</td><td class="num">12</td><td class="num">3,288</td><td>AdamW (wd 0.01), one-cycle peak 3e-4</td></tr>
+      <tr><td class="sys">CTC speech encoder</td><td class="num">2.39M</td><td class="num">64</td><td class="num">48</td><td class="num">13,152</td><td>AdamW, 3e-4 with warmup + cosine</td></tr>
+    </table></div>
+
     <h2>Results</h2>
     <div class="scroll"><table class="compact" id="res-a2s"></table></div>
     <div class="scroll"><table class="compact" id="res-s2a"></table></div>
-    <p class="muted small">Raters: listening test, 0–100, mean ± 95% confidence interval. CoSyn-Judge: 1–5. ↑ higher is better, ↓ lower is better.</p>
+    <p class="muted small">Raters: 20-rater listening test (graduate students in speech/audio ML and generative AI), 0–100, mean ± 95% confidence interval (120 ratings/system/direction). G-Eval Audio: 1–5 over the full test splits (2,197 A2S; 1,878 S2A; *ground truth passed dataset filtering). ↑ higher is better, ↓ lower is better. On A2S intelligibility (2,197 clips), wav2vec2-CTC (no LM) real-word rates are 97.6% for E2E (hier.) and 96.4% for E2E (base); trimming trailing silence from E2E’s fixed 10.24 s canvas raises UTMOS to 2.25 (hier.) and 2.32 (base) vs. 3.34 for ground truth.</p>
   </section>
 
   <section class="block" data-panel="evaluation" hidden>
-    <h2>CoSyn-Judge: an audio-language model as the judge</h2>
-    <p>CoSyn-Judge uses a large audio-language model (LALM), Qwen3-Omni, as the judge. It listens to the clips and scores each output from 1 to 5 on five criteria. No reference output is needed, so any plausible answer can score well.</p>
-    <figure class="fig"><img src="figures/cosyn-judge.svg" alt="CoSyn-Judge. For quality, the audio LLM judge hears only the generated output and scores modality success and perceptual quality. For fit, it hears the input and the output and scores scenario plausibility, controlled detail, and expressive delivery fit or contextual acoustic fit. Each criterion gets a score from 1 to 5 with written feedback."></figure>
+    <h2>G-Eval Audio: an audio-language model as the judge</h2>
+    <p>G-Eval Audio uses a large audio-language model (LALM), <b>Qwen3-Omni-30B-A3B-Instruct</b> (at <code>T = 0</code>), as a reference-free judge. It listens directly to the raw audio clips (no captions or transcripts supplied) and scores each output from 1 to 5 on five criteria across two pillars: output quality and input–output fit.</p>
+    <figure class="fig"><img src="figures/geval-audio.svg?v=20261209" alt="G-Eval Audio. For quality, the audio LLM judge hears only the generated output and scores modality success and perceptual quality. For fit, it hears the input and the output and scores scenario plausibility, controlled detail, and expressive delivery fit or contextual acoustic fit. Each criterion gets a score from 1 to 5 with written feedback."></figure>
     <div class="scroll"><table class="compact">
-      <tr><th>Criterion</th><th>Question</th><th>Judge hears</th></tr>
-      <tr><td class="sys">MS · Modality success</td><td>Is the output usable speech, or usable environmental audio?</td><td>output</td></tr>
-      <tr><td class="sys">PQ · Perceptual quality</td><td>Does it sound natural and free of artifacts?</td><td>output</td></tr>
-      <tr><td class="sys">SP · Scenario plausibility</td><td>Do input and output fit one believable situation?</td><td>input + output</td></tr>
-      <tr><td class="sys">CD · Controlled detail</td><td>Is the detail helpful, without unsupported specifics?</td><td>input + output</td></tr>
-      <tr><td class="sys">EF · Expressive delivery fit</td><td>Audio → Speech: do voice, pace and emotion fit the scene?</td><td>input + output</td></tr>
-      <tr><td class="sys">AF · Contextual acoustic fit</td><td>Speech → Audio: do mood, intensity and timing fit the speech?</td><td>input + output</td></tr>
+      <tr><th>Criterion</th><th>Definition</th><th>Judge hears</th></tr>
+      <tr><td class="sys">MS · Modality success</td><td>Did the model produce usable speech (A2S) or usable environmental audio (S2A) rather than silence, noise, or the wrong modality?</td><td>output</td></tr>
+      <tr><td class="sys">PQ · Perceptual quality</td><td>Does the output sound clean, natural, and free of harsh distortion or synthesis artifacts? Scored with the input withheld.</td><td>output</td></tr>
+      <tr><td class="sys">SP · Scenario plausibility</td><td>Could the input and generated output realistically belong to one coherent, believable real-world situation?</td><td>input + output</td></tr>
+      <tr><td class="sys">CD · Controlled detail</td><td>Does the output add useful, grounded situational detail without being overly vague or inventing unsupported specifics?</td><td>input + output</td></tr>
+      <tr><td class="sys">EF · Expressive delivery fit</td><td>Audio → Speech: do the speaker’s tone, pace, emotion, and vocal delivery fit the acoustic scene?</td><td>input + output</td></tr>
+      <tr><td class="sys">AF · Contextual acoustic fit</td><td>Speech → Audio: do the background audio’s intensity, mood, and timing fit the spoken utterance?</td><td>input + output</td></tr>
     </table></div>
-    <p>The judge prompts and scoring code are in the <a href="https://github.com/lovenya/SpeechAudioLM">evaluation repository</a>.</p>
-    <h2>Does the judge use the input?</h2>
-    <p>We score each ground-truth output with its own input and with the input of another sample. The fit scores drop; the quality scores do not.</p>
+    <p>Full scoring code, rubrics, and scripts are in the <a href="https://github.com/lovenya/SpeechAudioLM" target="_blank" rel="noopener">G-Eval Audio &amp; Metrics repository</a>.</p>
+
+    <h2>Full test-split G-Eval Audio criterion scores (1–5)</h2>
     <div class="scroll"><table class="compact">
-      <tr><th>Direction</th><th>Input</th><th class="num">MS</th><th class="num">PQ</th><th class="num">SP</th><th class="num">CD</th><th class="num">EF / AF</th></tr>
-      <tr><td>Audio → Speech</td><td>Matched</td><td class="num">5.00</td><td class="num">4.88</td><td class="num">4.83</td><td class="num">4.94</td><td class="num">4.46</td></tr>
-      <tr><td>Audio → Speech</td><td>Mismatched</td><td class="num">4.98</td><td class="num">4.93</td><td class="num hl">2.53</td><td class="num hl">3.42</td><td class="num hl">3.64</td></tr>
-      <tr><td>Speech → Audio</td><td>Matched</td><td class="num">4.83</td><td class="num">3.43</td><td class="num">4.63</td><td class="num">4.66</td><td class="num">4.78</td></tr>
-      <tr><td>Speech → Audio</td><td>Mismatched</td><td class="num">4.94</td><td class="num">3.83</td><td class="num hl">1.93</td><td class="num hl">2.15</td><td class="num hl">3.15</td></tr>
+      <tr><th>Direction</th><th>System</th><th class="num">MS</th><th class="num">PQ</th><th class="num">SP</th><th class="num">CD</th><th class="num">EF / AF</th><th class="num">Overall</th></tr>
+      <tr><td>Audio → Speech</td><td class="sys">Ground truth*</td><td class="num">4.99</td><td class="num">4.90</td><td class="num">4.61</td><td class="num">4.84</td><td class="num">4.39</td><td class="num">4.75</td></tr>
+      <tr><td>Audio → Speech</td><td class="sys">Cascaded</td><td class="num">4.99</td><td class="num">4.92</td><td class="num">4.52</td><td class="num">4.73</td><td class="num">4.50</td><td class="num">4.73</td></tr>
+      <tr><td>Audio → Speech</td><td class="sys">E2E (hier.)</td><td class="num">4.87</td><td class="num">4.11</td><td class="num">3.64</td><td class="num">4.09</td><td class="num">3.28</td><td class="num">4.00</td></tr>
+      <tr><td>Audio → Speech</td><td class="sys">E2E (base)</td><td class="num">4.80</td><td class="num">3.99</td><td class="num">3.46</td><td class="num">3.96</td><td class="num">3.07</td><td class="num">3.86</td></tr>
+      <tr><td>Speech → Audio</td><td class="sys">Ground truth*</td><td class="num">4.89</td><td class="num">3.70</td><td class="num">4.45</td><td class="num">4.62</td><td class="num">4.57</td><td class="num">4.45</td></tr>
+      <tr><td>Speech → Audio</td><td class="sys">E2E (base)</td><td class="num">4.72</td><td class="num">3.46</td><td class="num">4.30</td><td class="num">4.46</td><td class="num">4.49</td><td class="num">4.29</td></tr>
+      <tr><td>Speech → Audio</td><td class="sys">Cascaded</td><td class="num">4.40</td><td class="num">3.45</td><td class="num">4.17</td><td class="num">4.31</td><td class="num">4.43</td><td class="num">4.15</td></tr>
     </table></div>
+    <p class="muted small">*Ground truth passed dataset filtering and serves as an upper reference rather than an independent judge test. Validating with an independent second judge (<b>Kimi-Audio-7B-Instruct</b>) preserves system rankings overall in both directions and on 9/10 individual criteria.</p>
+
+    <h2>Does the judge use the input? (Matched vs. mismatched &amp; determinism)</h2>
+    <p>We score 120 matched ground-truth pairs against 120 class-disjoint mismatched pairs per direction using <b>disjoint output clips</b> (0/120 overlap between matched and mismatched output pools). Because the two conditions evaluate different output audio clips, output-only PQ can differ slightly, while cross-modal alignment scores (SP, CD, EF/AF) drop sharply. At <code>T = 0</code>, re-evaluating 1,000 test clips (5,000 judge calls) reproduces <b>100% identical scores (0.00 variance)</b>.</p>
+    <div class="scroll"><table class="compact">
+      <tr><th>Direction</th><th>Pairing</th><th class="num">MS</th><th class="num">PQ</th><th class="num">SP</th><th class="num">CD</th><th class="num">EF / AF</th></tr>
+      <tr><td>Audio → Speech</td><td>Matched (120 pairs)</td><td class="num">5.00</td><td class="num">4.88</td><td class="num">4.83</td><td class="num">4.94</td><td class="num">4.46</td></tr>
+      <tr><td>Audio → Speech</td><td>Mismatched (120 disjoint outputs)</td><td class="num">4.98</td><td class="num">4.93</td><td class="num hl">2.53</td><td class="num hl">3.42</td><td class="num hl">3.64</td></tr>
+      <tr><td>Speech → Audio</td><td>Matched (120 pairs)</td><td class="num">4.83</td><td class="num">3.43</td><td class="num">4.63</td><td class="num">4.66</td><td class="num">4.78</td></tr>
+      <tr><td>Speech → Audio</td><td>Mismatched (120 disjoint outputs)</td><td class="num">4.94</td><td class="num">3.83</td><td class="num hl">1.93</td><td class="num hl">2.15</td><td class="num hl">3.15</td></tr>
+    </table></div>
+
+    <h2>Verbatim G-Eval Audio prompts</h2>
+    <p>Expand any criterion below to inspect the exact audio-only prompt and 1–5 scoring rubric sent to <b>Qwen3-Omni-30B-A3B-Instruct</b>.</p>
+    <div class="dirs" role="tablist" aria-label="Prompt direction" id="prompt-dirs">
+      <button role="tab" data-pdir="a2s" aria-selected="true">Audio → Speech prompts (5)</button>
+      <button role="tab" data-pdir="s2a" aria-selected="false">Speech → Audio prompts (5)</button>
+    </div>
+    <div class="prompt-group" id="prompt-list"></div>
   </section>
 
   <section class="block" data-panel="examples" hidden>
-    <p>Examples from the listening test, with the average rater score for each output. Explanations will be added once all scores are in.</p>
+    <p>20 user-study trials (10 Audio → Speech, 10 Speech → Audio) with 20-rater MUSHRA scores (0–100), full 5-criterion G-Eval Audio scores (1–5), UTMOS/DNSMOS, and per-clip notes — comparing matched ground truth, our models, and the mismatched low anchor.</p>
     <div class="dirs" role="tablist" aria-label="Direction">
-      <button role="tab" data-dir="a2s">Audio → Speech</button>
-      <button role="tab" data-dir="s2a">Speech → Audio</button>
+      <button role="tab" data-dir="a2s">Audio → Speech (10)</button>
+      <button role="tab" data-dir="s2a">Speech → Audio (10)</button>
     </div>
     <div id="list"></div>
   </section>
 </main>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261209"></script>
+<script src="prompts.js?v=20261209"></script>
 <script>
 const D = window.DATA;
+const PROMPTS = window.GEVAL_PROMPTS || {};
 const NAME = {gt:'Ground truth', cascaded:'Cascaded', model_a:'E2E (base)', model_b:'E2E (hier.)', ours:'E2E (base)', anchor:'Mismatched (low anchor)'};
-const HASH = {a2s:'audio-to-speech', s2a:'speech-to-audio'};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dash = '<span class="dash">–</span>';
 const f = (x, d=1) => x == null ? dash : x.toFixed(d);
@@ -137,15 +202,41 @@ function render(dir){
         <div><div class="label">Example ${i+1} · ${dir==='a2s' ? 'Input sound' : 'Input speech'}</div>
         <div class="content">${dir==='a2s' ? esc(ex.caption) : '“'+esc(ex.text)+'”'}</div></div>
       </div>
-      <div class="explain"><b>What this example shows</b><span class="${ex.explain ? '' : 'dash'}">${ex.explain ? esc(ex.explain) : 'To be added.'}</span></div>
+      <div class="explain"><b>What this example shows</b><span>${ex.explain ? esc(ex.explain) : ''}</span></div>
       <div class="scroll"><table class="ex-table">
-        <tr><th>${dir==='a2s' ? 'Generated speech' : 'Generated audio'}</th><th>Listen</th><th>Raters, mean ± SD (0–100)</th><th>CoSyn-Judge (1–5)</th>
-        ${dir==='a2s' ? '<th class="num">UTMOS</th><th class="num">DNSMOS</th>' : ''}<th>What goes wrong</th></tr>
+        <tr><th>${dir==='a2s' ? 'Generated speech' : 'Generated audio'}</th><th>Listen</th><th>Raters, mean ± SD (0–100)</th><th>G-Eval Audio (1–5)</th>
+        ${dir==='a2s' ? '<th class="num">UTMOS</th><th class="num">DNSMOS</th>' : ''}<th>Notes</th></tr>
         ${ex.systems.map(s => row(ex, s)).join('')}
       </table></div>
     </article>`).join('');
-  for (const b of document.querySelectorAll('.dirs button')) b.setAttribute('aria-selected', b.dataset.dir === dir);
+  for (const b of document.querySelectorAll('[data-dir]')) b.setAttribute('aria-selected', b.dataset.dir === dir);
 }
+
+// Verbatim prompts explorer
+const PROMPT_LABELS = {
+  target_modality_success: 'MS · Target Modality Success (output only)',
+  perceptual_audio_quality: 'PQ · Perceptual Audio Quality (output only)',
+  scenario_plausibility: 'SP · Scenario Plausibility (input + output)',
+  controlled_detail: 'CD · Controlled Detail (input + output)',
+  expressive_delivery_fit: 'EF · Expressive Delivery Fit (input + output)',
+  contextual_acoustic_fit: 'AF · Contextual Acoustic Fit (input + output)',
+};
+const PROMPT_ORDER = {
+  a2s: ['target_modality_success','perceptual_audio_quality','scenario_plausibility','controlled_detail','expressive_delivery_fit'],
+  s2a: ['target_modality_success','perceptual_audio_quality','scenario_plausibility','controlled_detail','contextual_acoustic_fit'],
+};
+function renderPrompts(pdir){
+  const map = PROMPTS[pdir] || {};
+  const list = document.getElementById('prompt-list');
+  if (!list) return;
+  list.innerHTML = PROMPT_ORDER[pdir].map(k => {
+    const txt = map[k] || 'Prompt unavailable.';
+    return `<details class="prompt-box"><summary>${esc(PROMPT_LABELS[k] || k)}</summary><pre class="prompt-pre">${esc(txt)}</pre></details>`;
+  }).join('');
+  for (const b of document.querySelectorAll('[data-pdir]')) b.setAttribute('aria-selected', b.dataset.pdir === pdir);
+}
+for (const b of document.querySelectorAll('[data-pdir]')) b.addEventListener('click', () => renderPrompts(b.dataset.pdir));
+renderPrompts('a2s');
 
 // one shared player
 const audio = new Audio(); let current = null;
@@ -160,19 +251,18 @@ document.addEventListener('click', e => {
   audio.src = b.dataset.src; audio.play().catch(() => reset());
 });
 
-
-// results tables (objective and CoSyn-Judge numbers from the paper; rater numbers from the listening test)
+// results tables (objective and G-Eval Audio numbers from the paper; rater numbers from the listening test)
 (function(){
   const r = (dir, k) => { const v = D.overall[dir][k]; return `${v[0].toFixed(1)} ± ${v[1].toFixed(1)}`; };
   const tr = c => '<tr>' + c.map((x, i) => i ? `<td class="num">${x}</td>` : `<td class="sys">${x}</td>`).join('') + '</tr>';
   document.getElementById('res-a2s').innerHTML =
-    '<tr><th>Audio → Speech</th><th class="num">Raters ↑</th><th class="num">CoSyn-Judge ↑</th><th class="num">UTMOS ↑</th><th class="num">DNSMOS ↑</th></tr>' +
-    tr(['Ground truth', r('a2s','gt'), dash, '3.35', '3.39']) + tr(['Cascaded', r('a2s','cascaded'), '4.73', '3.49', '3.34']) +
+    '<tr><th>Audio → Speech</th><th class="num">Raters ↑</th><th class="num">G-Eval Audio ↑</th><th class="num">UTMOS ↑</th><th class="num">DNSMOS ↑</th></tr>' +
+    tr(['Ground truth', r('a2s','gt'), '4.75*', '3.35', '3.39']) + tr(['Cascaded', r('a2s','cascaded'), '4.73', '3.49', '3.34']) +
     tr(['E2E (base)', r('a2s','model_a'), '3.86', '1.55', '3.28']) + tr(['E2E (hier.)', r('a2s','model_b'), '4.00', '1.41', '3.21']) +
     tr(['Mismatched (low anchor)', r('a2s','anchor'), dash, dash, dash]);
   document.getElementById('res-s2a').innerHTML =
-    '<tr><th>Speech → Audio</th><th class="num">Raters ↑</th><th class="num">CoSyn-Judge ↑</th><th class="num">FAD ↓</th><th class="num">KAD ↓</th><th class="num">IS ↑</th></tr>' +
-    tr(['Ground truth', r('s2a','gt'), dash, dash, dash, '13.73']) + tr(['Cascaded', r('s2a','cascaded'), '4.15', '7.32', '2.86', '8.25']) +
+    '<tr><th>Speech → Audio</th><th class="num">Raters ↑</th><th class="num">G-Eval Audio ↑</th><th class="num">FAD ↓</th><th class="num">KAD ↓</th><th class="num">IS ↑</th></tr>' +
+    tr(['Ground truth', r('s2a','gt'), '4.45*', dash, dash, '13.73']) + tr(['Cascaded', r('s2a','cascaded'), '4.15', '7.32', '2.86', '8.25']) +
     tr(['E2E (base)', r('s2a','ours'), '4.29', '1.58', '2.07', '8.14']) +
     tr(['Mismatched (low anchor)', r('s2a','anchor'), dash, dash, dash, dash]);
 })();
@@ -194,7 +284,12 @@ document.getElementById('pairs').innerHTML = D.pairs.map((p, i) => `
     </div>
   </article>`).join('');
 
-// dataset link: paste the URL here once the dataset is public
+// paper and dataset links: paste URLs here once public
+const PAPER_URL = '';
+for (const a of document.querySelectorAll('[data-paper]')) {
+  if (PAPER_URL) a.href = PAPER_URL;
+  else { a.classList.add('off'); a.append(' (coming soon)'); }
+}
 const DATASET_URL = '';
 for (const a of document.querySelectorAll('[data-dataset]')) {
   if (DATASET_URL) a.href = DATASET_URL;
@@ -213,7 +308,7 @@ function show(){
 function go(t){ if (location.hash.slice(1) === t) return; location.hash = t; show(); }
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => go(b.dataset.tab));
 for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => { go(b.dataset.go); window.scrollTo(0, 0); });
-for (const b of document.querySelectorAll('.dirs button')) b.addEventListener('click', () => { audio.pause(); reset(); dir = b.dataset.dir; render(dir); });
+for (const b of document.querySelectorAll('[data-dir]')) b.addEventListener('click', () => { audio.pause(); reset(); dir = b.dataset.dir; render(dir); });
 window.addEventListener('hashchange', show);
 render(dir); show();
 </script>

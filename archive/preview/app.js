@@ -2,6 +2,7 @@
   'use strict';
   const data = window.PAPER_DATA;
   const humanStudy = window.DATA || null;
+  const studyJudge = window.STUDY_JUDGE_DATA || null;
   if (!data) return;
 
   const $ = sel => document.querySelector(sel);
@@ -120,15 +121,6 @@
         { id: 'HIn9yehxHUA', note: 'SALM-A2S-hier 4.20 vs SALM-A2S-base 2.40. Creaking door closing.' },
         { id: '4eRNFP10zjk', note: 'Reverse case: SALM-A2S-base scores 5.00 while SALM-A2S-hier drops to 2.40 (buzzing with piano).' },
       ],
-    },
-    {
-      id: 'matched_mismatch',
-      label: 'Matched vs. Mismatched User Study',
-      tone: 'highlight',
-      defaultDirection: 'a2s',
-      tagline: 'Matched vs. Mismatched User Study',
-      description: 'We asked 20 human raters to score matched ground truth, SALM outputs, the text cascade, and deliberately mismatched low anchors (0–100 scale) across both directions.',
-      items: [],
     },
     {
       id: 'geval_failures',
@@ -350,8 +342,7 @@
   if (homeClusterGrid) {
     const tagTone = t => t === 'low' ? 'low' : t === 'teal' ? 'teal' : (t === 'compare' || t === 'highlight') ? 'ochre' : '';
     const cardTone = t => t === 'low' ? 'failure' : t === 'teal' ? 'win' : t === 'compare' ? 'compare' : t === 'highlight' ? 'featured' : 'strong';
-    const regular = CLUSTERS.filter(c => c.id !== 'all' && c.id !== 'matched_mismatch');
-    const featured = humanStudy?.examples?.length ? CLUSTERS.find(c => c.id === 'matched_mismatch') : null;
+    const regular = CLUSTERS.filter(c => c.id !== 'all');
     const regularHtml = regular.map(c => `
       <a class="cluster-card ${cardTone(c.tone)}" href="examples.html?cluster=${c.id}&direction=${c.defaultDirection}">
         <span class="cluster-tag ${tagTone(c.tone)}">${esc(c.label)} · ${c.items.length} clips</span>
@@ -359,19 +350,19 @@
         <span class="cluster-foot">Listen →</span>
       </a>
     `).join('');
-    const featuredHtml = featured ? `
-      <a class="cluster-card featured" href="examples.html?cluster=${featured.id}&direction=${featured.defaultDirection}">
+    const featuredHtml = humanStudy?.examples?.length ? `
+      <a class="cluster-card featured" href="study.html">
         <div class="featured-row">
           <div class="featured-main">
             <div class="featured-meta">
-              <span class="cluster-tag ochre">User Study · ${humanStudy.examples.length} clips · ${humanStudy.raters || 20} raters</span>
+              <span class="cluster-tag ochre">Dedicated Page · ${humanStudy.raters || 20} Human Raters + SALM-Eval</span>
               <span class="featured-hint">Hover for study details</span>
             </div>
-            <h3 style="font-size:19px;margin:2px 0 0">Matched vs. Mismatched User Study</h3>
+            <h3 style="font-size:19px;margin:2px 0 0">Matched vs. Mismatched: Human Study &amp; SALM-Eval</h3>
           </div>
-          <span class="cluster-foot">Explore user study clips →</span>
+          <span class="cluster-foot">Open dedicated page →</span>
         </div>
-        <div class="featured-hover-brief">${esc(featured.description)}</div>
+        <div class="featured-hover-brief">Compare 20 human raters (0–100 MUSHRA, Table 6) alongside Qwen3-Omni SALM-Eval (1–5) across matched ground truth, SALM models, the text cascade, and deliberately mismatched low anchors — with 20 side-by-side listening clips.</div>
       </a>
     ` : '';
     homeClusterGrid.innerHTML = regularHtml + featuredHtml;
@@ -582,10 +573,253 @@
   if ($('#home-results-a2s')) $('#home-results-a2s').innerHTML = renderBenchmarkTable('a2s');
   if ($('#home-results-s2a')) $('#home-results-s2a').innerHTML = renderBenchmarkTable('s2a');
 
+  // ==================== 4B. DEDICATED MATCHED VS MISMATCHED PAGE ====================
+  const studyHumanOverview = $('#study-human-overview');
+  if (studyHumanOverview && humanStudy?.overall) {
+    const renderHumanOverviewCard = dir => {
+      const ov = humanStudy.overall[dir];
+      if (!ov) return '';
+      const order = dir === 'a2s'
+        ? [['gt', 'Ground truth (Matched)', ''], ['cascaded', 'Text cascade', 'teal'], ['model_b', 'SALM-A2S-hier', 'terra'], ['model_a', 'SALM-A2S-base', 'mid'], ['anchor', 'Mismatched (Low Anchor)', 'anchor']]
+        : [['gt', 'Ground truth (Matched)', ''], ['cascaded', 'Text cascade', 'teal'], ['ours', 'SALM-S2A', 'terra'], ['anchor', 'Mismatched (Low Anchor)', 'anchor']];
+      return `<div class="bar-card">
+        <div class="task-card-top" style="margin-bottom:14px">
+          <span class="dir-pill ${dir === 's2a' ? 's2a' : ''}">${dir === 'a2s' ? 'Audio → Speech' : 'Speech → Audio'}</span>
+          <span class="small-note">20 raters · 120 ratings / system</span>
+        </div>
+        ${order.map(([k, label, cls]) => {
+          const entry = ov[k];
+          if (!entry) return '';
+          const [mean, ci] = entry;
+          return `<div style="margin-bottom:13px">
+            <div class="human-meter-head">
+              <span><strong>${esc(label)}</strong></span>
+              <strong>${mean.toFixed(1)} <span style="font-weight:500;color:var(--muted);font-size:12px">± ${ci.toFixed(1)}</span></strong>
+            </div>
+            <span class="human-track"><span class="human-fill ${cls}" style="width:${Math.max(0, Math.min(100, mean)).toFixed(1)}%"></span></span>
+          </div>`;
+        }).join('')}
+      </div>`;
+    };
+    studyHumanOverview.innerHTML = renderHumanOverviewCard('a2s') + renderHumanOverviewCard('s2a');
+  }
+
+  const studyJudgeBars = $('#study-judge-bars');
+  if (studyJudgeBars) {
+    studyJudgeBars.innerHTML = `<div class="pair-grid" style="margin-top:18px">${renderMismatchVisual('a2s')}${renderMismatchVisual('s2a')}</div>`;
+  }
+
+  const studyJudgeTable = $('#study-judge-table');
+  if (studyJudgeTable && data.geval?.matchedMismatch) {
+    const buildDirRows = dir => {
+      const sc = data.geval.matchedMismatch[dir]?.scores;
+      if (!sc) return '';
+      const order = criteriaFor(dir);
+      const mVals = order.map(k => sc.matched[k]);
+      const mmVals = order.map(k => sc.mismatched[k]);
+      const mOv = mVals.reduce((a, b) => a + b, 0) / order.length;
+      const mmOv = mmVals.reduce((a, b) => a + b, 0) / order.length;
+      const dLabel = dir === 'a2s' ? 'Audio → Speech' : 'Speech → Audio';
+      const fmtD = v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
+      return `
+        <tr><th scope="row">${dLabel} · Matched<span class="cell-sub">120 real pairs</span></th>${mVals.map(v => `<td>${fmt2(v)}</td>`).join('')}<td><span class="cell-strong">${fmt2(mOv)}</span></td></tr>
+        <tr><th scope="row">${dLabel} · Mismatched<span class="cell-sub">120 class-disjoint pairs</span></th>${mmVals.map(v => `<td>${fmt2(v)}</td>`).join('')}<td><span class="cell-strong">${fmt2(mmOv)}</span></td></tr>
+        <tr><th scope="row">${dLabel} · Δ (Mis − Mat)</th>${order.map((k, i) => {
+          const d = mmVals[i] - mVals[i];
+          const strong = d <= -0.3 ? ' style="color:#f2b49e;font-weight:700"' : '';
+          return `<td${strong}>${fmtD(d)}</td>`;
+        }).join('')}<td style="color:#f2b49e;font-weight:700">${fmtD(mmOv - mOv)}</td></tr>`;
+    };
+    studyJudgeTable.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th scope="col">Condition (Qwen3-Omni · 1–5)</th><th scope="col"><abbr title="Target Modality Success">MS</abbr></th><th scope="col"><abbr title="Perceptual Quality (output-only)">PQ</abbr></th><th scope="col"><abbr title="Scenario Plausibility">SP</abbr></th><th scope="col"><abbr title="Controlled Detail">CD</abbr></th><th scope="col"><abbr title="Expressive Delivery (A2S) / Acoustic Fit (S2A)">EF / AF</abbr></th><th scope="col">Overall</th></tr></thead>
+      <tbody>${buildDirRows('a2s')}${buildDirRows('s2a')}</tbody>
+    </table></div>`;
+  }
+
+  const studyStage = $('#study-stage');
+  if (studyStage && humanStudy?.examples?.length) {
+    const sparams = new URLSearchParams(location.search);
+    let sDir = sparams.get('direction') === 's2a' ? 's2a' : 'a2s';
+    let sSelectedId = sparams.get('sample') || '';
+    let sQuery = sparams.get('q') || '';
+    const sSearchInput = $('#study-search');
+    if (sSearchInput) sSearchInput.value = sQuery;
+
+    function studySysMeta(dir, k) {
+      if (k === 'gt') return ['Matched Reference', 'Ground truth', 'matched-gt-card'];
+      if (k === 'anchor') return ['Deliberate Mismatch', 'Mismatched (low anchor)', 'anchor-card'];
+      if (k === 'cascaded') return ['Text Cascade', 'Text cascade', ''];
+      if (k === 'model_b') return ['Direct SALM', 'SALM-A2S-hier', ''];
+      if (k === 'model_a') return ['Direct SALM', 'SALM-A2S-base', ''];
+      if (k === 'ours') return ['Direct SALM', 'SALM-S2A', ''];
+      return ['', k, ''];
+    }
+
+    function studyEntries() {
+      const q = sQuery.trim().toLowerCase();
+      let list = humanStudy.examples.filter(ex => ex.dir === sDir);
+      if (q) {
+        list = list.filter(ex => [ex.id, ex.caption, ex.text, ex.anchorCaption, ex.anchorText].join(' ').toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function renderStudyCard(ex, s) {
+      const [role, name, extraCls] = studySysMeta(ex.dir, s.k);
+      const isAnchor = s.k === 'anchor';
+      const isA2s = ex.dir === 'a2s';
+      const lo = s.scores?.length ? Math.min(...s.scores) : null;
+      const hi = s.scores?.length ? Math.max(...s.scores) : null;
+      const fillCls = isAnchor ? 'anchor' : (s.mean < 50 ? 'mid' : '');
+      const sub = s.k === 'gt'
+        ? (isA2s ? `“${ex.text}”` : ex.caption)
+        : isAnchor
+        ? `Wrong source: ${isA2s ? `“${ex.anchorText}”` : ex.anchorCaption}`
+        : '';
+      const hCls = s.mean >= 65 ? 'high' : s.mean >= 35 ? 'mid' : 'low';
+      const jRec = studyJudge?.byClip?.[`${ex.dir}:${ex.id}`]?.[s.k] || null;
+      const jScore = jRec?.score;
+      const crits = criteriaFor(ex.dir);
+      const dataSysAttr = s.k === 'cascaded' ? ' data-sys="cascade"' : s.k === 'model_a' ? ' data-sys="flat"' : '';
+
+      const critHtml = jRec ? `
+        <div class="judge-crit-strip" aria-label="SALM-Eval criterion scores">
+          ${crits.map(c => {
+            const sc = jRec.criteria?.[c]?.score;
+            return `<div class="judge-crit-chip" title="${esc(CRIT_NAMES[c])}"><span>${CRIT_SHORT[c]}</span><strong class="s-${scoreClass(sc)}">${Number.isFinite(sc) ? sc : '—'}</strong></div>`;
+          }).join('')}
+        </div>
+        <details class="study-fb-details">
+          <summary>Read SALM-Eval (Qwen3-Omni) criterion feedback${isAnchor ? ' · mismatch control' : ''}</summary>
+          <ul class="study-fb-list">
+            ${crits.map(c => {
+              const it = jRec.criteria?.[c];
+              return `<li><strong>${esc(CRIT_NAMES[c])} (${CRIT_SHORT[c]} · ${it?.score ?? '—'}/5):</strong> ${esc(it?.feedback || 'Feedback unavailable.')}</li>`;
+            }).join('')}
+          </ul>
+        </details>` : '';
+
+      return `<article class="sys-card ${extraCls}"${dataSysAttr}>
+        <div class="sys-head">
+          <div>
+            <span class="small-note" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${esc(role)}</span>
+            <h3>${esc(name)}</h3>
+            ${sub ? `<p class="sys-sub">${esc(sub)}</p>` : ''}
+          </div>
+          <div class="dual-badges">
+            <span class="score-pill ${hCls}" title="Human MUSHRA mean (0–100)"><span>Human</span><strong>${s.mean.toFixed(1)}</strong></span>
+            ${Number.isFinite(jScore) ? `<span class="score-pill ${scoreClass(jScore)}" title="SALM-Eval Qwen3-Omni overall (1–5)"><span>SALM-Eval</span><strong>${fmt2(jScore)}</strong></span>` : ''}
+          </div>
+        </div>
+        <audio controls preload="none" src="../../audio/${esc(ex.dir)}_${esc(ex.id)}_${esc(s.k)}.mp3"></audio>
+        <div class="human-meter">
+          <div class="human-meter-head">
+            <span>Human rating (${s.n} raters${lo !== null ? ` · range ${lo}–${hi}` : ''})</span>
+            <strong>${s.mean.toFixed(1)} / 100</strong>
+          </div>
+          <span class="human-track"><span class="human-fill ${fillCls}" style="width:${Math.max(0, Math.min(100, s.mean)).toFixed(1)}%"></span></span>
+        </div>
+        ${critHtml}
+      </article>`;
+    }
+
+    function renderStudyExplorer() {
+      $$('audio').forEach(a => a.pause());
+      const entries = studyEntries();
+      if (!entries.some(e => e.id === sSelectedId)) sSelectedId = entries[0]?.id || '';
+      const active = entries.find(e => e.id === sSelectedId);
+      const activeIdx = entries.indexOf(active);
+
+      $$('[data-study-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.studyDir === sDir)));
+      const cntEl = $('#study-count');
+      if (cntEl) cntEl.textContent = `${entries.length} clip${entries.length === 1 ? '' : 's'}`;
+
+      const rail = $('#study-rail-list');
+      if (rail) {
+        rail.innerHTML = entries.map((ex, i) => {
+          const title = sDir === 'a2s' ? ex.caption : `“${ex.text}”`;
+          const hGt = ex.systems.find(x => x.k === 'gt')?.mean;
+          const hAnc = ex.systems.find(x => x.k === 'anchor')?.mean;
+          const jMap = studyJudge?.byClip?.[`${ex.dir}:${ex.id}`];
+          const jGt = jMap?.gt?.score;
+          const jAnc = jMap?.anchor?.score;
+          return `<button type="button" class="rail-item" data-study-pick="${esc(ex.id)}" aria-current="${ex.id === sSelectedId}">
+            <strong>${String(i + 1).padStart(2, '0')} · ${esc(title.length > 74 ? title.slice(0, 74) + '…' : title)}</strong>
+            <span class="rail-scores">
+              <span>Human ${Number.isFinite(hGt) ? hGt.toFixed(0) : '—'} vs ${Number.isFinite(hAnc) ? hAnc.toFixed(0) : '—'}</span>
+              ${Number.isFinite(jGt) && Number.isFinite(jAnc) ? `<span>SALM-Eval ${jGt.toFixed(1)} vs ${jAnc.toFixed(1)}</span>` : ''}
+            </span>
+          </button>`;
+        }).join('');
+        $$('[data-study-pick]').forEach(b => b.addEventListener('click', () => {
+          sSelectedId = b.dataset.studyPick;
+          renderStudyExplorer();
+        }));
+      }
+
+      if (!active) {
+        studyStage.innerHTML = `<div class="stage-card"><p class="muted">No study clips match that search. Clear the filter to see all clips.</p></div>`;
+        return;
+      }
+
+      const isA2s = sDir === 'a2s';
+      const order = isA2s ? ['gt', 'model_b', 'model_a', 'cascaded', 'anchor'] : ['gt', 'ours', 'cascaded', 'anchor'];
+      const orderedSys = order.map(k => active.systems.find(x => x.k === k)).filter(Boolean);
+
+      studyStage.innerHTML = `
+        <div class="stage-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <span class="chapter-badge ${isA2s ? '' : 'teal'}" style="margin:0">${isA2s ? 'Audio → Speech' : 'Speech → Audio'} · User Study Clip ${activeIdx + 1} / ${entries.length}</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn subtle" id="study-prev" ${activeIdx <= 0 ? 'disabled' : ''}>← Prev</button>
+              <button type="button" class="btn subtle" id="study-next" ${activeIdx >= entries.length - 1 ? 'disabled' : ''}>Next →</button>
+            </div>
+          </div>
+          <h2 style="font-size:24px;margin-bottom:14px">${esc(isA2s ? active.caption : `“${active.text}”`)}</h2>
+          <div class="audio-slot" style="margin-bottom:18px">
+            <div class="audio-slot-head"><span class="slot-role">Conditioning Input</span><strong>${isA2s ? 'Environmental Audio' : 'Situated Speech'}</strong></div>
+            <audio controls preload="none" src="../../audio/${esc(active.dir)}_${esc(active.id)}_input.mp3"></audio>
+            <p class="slot-text">${esc(isA2s ? active.caption : `“${active.text}”`)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:16px">
+            <h3 style="margin:0">Matched reference, models &amp; mismatched low anchor</h3>
+            <span class="small-note">Human (0–100, ${active.systems[0]?.n || ''} raters) · SALM-Eval Qwen3-Omni (1–5)</span>
+          </div>
+          <div class="systems-row cols-2" style="margin-top:12px">
+            ${orderedSys.map(s => renderStudyCard(active, s)).join('')}
+          </div>
+        </div>`;
+
+      bindExclusiveAudio(studyStage);
+      $('#study-prev')?.addEventListener('click', () => { if (activeIdx > 0) { sSelectedId = entries[activeIdx - 1].id; renderStudyExplorer(); } });
+      $('#study-next')?.addEventListener('click', () => { if (activeIdx < entries.length - 1) { sSelectedId = entries[activeIdx + 1].id; renderStudyExplorer(); } });
+
+      const q = new URLSearchParams({ direction: sDir });
+      if (sSelectedId) q.set('sample', sSelectedId);
+      if (sQuery.trim()) q.set('q', sQuery.trim());
+      history.replaceState(null, '', `?${q}`);
+    }
+
+    $$('[data-study-dir]').forEach(b => b.addEventListener('click', () => {
+      sDir = b.dataset.studyDir;
+      sSelectedId = '';
+      renderStudyExplorer();
+    }));
+    sSearchInput?.addEventListener('input', () => { sQuery = sSearchInput.value; renderStudyExplorer(); });
+    $('#study-reset')?.addEventListener('click', () => { sQuery = ''; if (sSearchInput) sSearchInput.value = ''; renderStudyExplorer(); });
+    $('#study-pause-btn')?.addEventListener('click', () => $$('audio').forEach(a => a.pause()));
+    renderStudyExplorer();
+  }
+
   // ==================== 5. CLUSTERED EXAMPLE EXPLORER ====================
   const explorerStage = $('#explorer-stage');
   if (explorerStage) {
     const params = new URLSearchParams(location.search);
+    if (params.get('cluster') === 'matched_mismatch') {
+      const d = params.get('direction') === 's2a' ? '?direction=s2a' : '';
+      location.replace(`study.html${d}#study-listen`);
+      return;
+    }
     let clusterId = CLUSTERS.some(c => c.id === params.get('cluster')) ? params.get('cluster') : 'strong_both';
     const initCluster = CLUSTERS.find(c => c.id === clusterId);
     let direction = params.get('direction') === 's2a' ? 's2a' : (params.get('direction') === 'a2s' ? 'a2s' : initCluster.defaultDirection);

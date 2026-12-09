@@ -114,3 +114,18 @@ td.hl{color:var(--accent);font-weight:600}
 .ico:hover{text-decoration:underline}
 .ico.off{color:var(--muted);cursor:default;text-decoration:none}
 .links{gap:18px}
+.callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;font-size:14.5px;max-width:none}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.spec-grid{grid-template-columns:1fr}}
+.spec-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.spec-card b{font-size:15.5px}
+.spec-card p{color:var(--muted);max-width:none}
+.prompt-group{display:flex;flex-direction:column;gap:8px}
+details.prompt-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details.prompt-box summary{padding:11px 14px;font-weight:500;font-size:14.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}
+details.prompt-box summary::-webkit-details-marker{display:none}
+details.prompt-box summary::after{content:"+";color:var(--accent);font-weight:600;font-size:17px;line-height:1}
+details.prompt-box[open] summary::after{content:"−"}
+details.prompt-box[open] summary{border-bottom:1px solid var(--line);background:var(--accent-soft)}
+pre.prompt-pre{margin:0;padding:14px 16px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;color:var(--text)}
+figure.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:74ch}

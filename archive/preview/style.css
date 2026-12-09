@@ -953,6 +953,77 @@ tbody tr:hover { background: var(--ivory); }
 .human-fill { display: block; height: 100%; border-radius: 99px; background: var(--good); }
 .human-fill.anchor { background: var(--low); }
 .human-fill.mid { background: var(--ochre); }
+.human-fill.teal { background: var(--teal); }
+.human-fill.terra { background: var(--terra); }
+
+/* Dedicated Matched vs. Mismatched study cards */
+.dual-badges { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.score-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  border: 1px solid transparent;
+}
+.score-pill span { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .82; }
+.score-pill strong { font-size: 13.5px; font-weight: 750; }
+.score-pill.high { background: var(--good-bg); color: var(--good); border-color: #c6e2d5; }
+.score-pill.mid { background: var(--mid-bg); color: var(--mid); border-color: #e6d4ad; }
+.score-pill.low { background: var(--low-bg); color: var(--low); border-color: #ebc2c3; }
+.judge-crit-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.judge-crit-chip {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 4px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.judge-crit-chip span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+.judge-crit-chip strong { display: block; font-size: 13px; margin-top: 1px; }
+.judge-crit-chip strong.s-high { color: var(--good); }
+.judge-crit-chip strong.s-mid { color: var(--mid); }
+.judge-crit-chip strong.s-low { color: var(--low); }
+.study-fb-details { margin-top: 10px; }
+.study-fb-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--terra-dark);
+  padding: 4px 0;
+}
+.study-fb-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  overflow: hidden;
+}
+.study-fb-list li {
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.study-fb-list li + li { border-top: 1px solid var(--line); }
+.study-fb-list li strong { color: var(--ink); }
+.band-dark .table-wrap { border-color: var(--dark-line); background: var(--dark-card); }
+.band-dark table th, .band-dark table td { border-color: var(--dark-line); color: var(--dark-ink); }
+.band-dark table thead th { background: #26242c; color: var(--dark-muted); }
+.band-dark table tbody th { color: var(--dark-ink); }
+.band-dark .cell-sub { color: var(--dark-muted); }
+.sys-card.matched-gt-card { border-top-color: var(--good); }
+.sys-card.anchor-card { border-top-color: var(--low); background: #fdf6f6; }
 
 @media (max-width: 900px) {
   .contrib-grid, .dir-compare-grid, .vs-split { grid-template-columns: 1fr; }
